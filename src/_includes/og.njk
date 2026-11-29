@@ -1,0 +1,42 @@
+{#- Vorschaubild für Link-Vorschauen (LinkedIn, Slack, Messenger), 1200 × 630, in einer Sprache.
+    scripts/cv.mjs fotografiert diese Seite beim Build nach _site/assets/og.png (Deutsch) und og-en.png (Englisch).
+    Eingebunden von src/og.njk und src/en/og.njk. Gestaltung: Vorschlag im Look der Seite (dunkel, Linie wie im Zeitstrahl). -#}
+{%- set L = l10n[lang] %}
+{%- set site = L.site %}
+{%- set T = L.t %}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>{{ site.name }}: og:image</title>
+<style>
+@font-face{font-family:"Archivo";src:url({{ L.rel }}../assets/fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:block}
+@font-face{font-family:"Doto";src:url({{ L.rel }}../assets/fonts/doto.woff2) format("woff2");font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:#14110e;color:#f3eee8;font-family:"Archivo",system-ui,sans-serif}
+.card{position:relative;width:1200px;height:630px;padding:60px 80px 56px 136px;display:flex;flex-direction:column;justify-content:space-between}
+/* Linie und Punkt wie im Zeitstrahl: erst Ich (rot), dann Arbeit (petrol) */
+.card::before{content:"";position:absolute;left:72px;top:0;bottom:0;width:5px;background:linear-gradient(#ff5a2b 0 34%,#4cc2cc 34% 100%)}
+.dot{position:absolute;left:58px;top:66px;width:33px;height:33px;border-radius:50%;background:#f3eee8;border:9px solid #ff5a2b}
+.name{font-size:34px;font-weight:650;letter-spacing:-.01em}
+.claim{font-size:{{ "112" if lang == "en" else "124" }}px;font-weight:800;font-stretch:112%;line-height:.98;letter-spacing:-.035em}
+.px{font-family:"Doto","Archivo",sans-serif;font-weight:900;letter-spacing:0;color:#ff5a2b}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;font-size:24px;line-height:1.35;color:#b5aba2}
+.foot b{display:block;color:#f3eee8;font-weight:650}
+.url{color:#4cc2cc;font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="card">
+<span class="dot"></span>
+<p class="name">{{ site.name }}</p>
+<p class="claim">{{ T.claim[0] }} <span class="px">{{ T.claim[1] }}</span><br>{{ T.claim[2] }} {{ T.claim[3] }}</p>
+<div class="foot">
+<p><b>{{ site.jobTitle }}</b>{% for k in site.knowsAbout %}{% if loop.index <= 3 %}{{ " · " if loop.index > 1 }}{{ k }}{% endif %}{% endfor %}</p>
+<p class="url">{{ (site.url + L.path) | replace("https://", "") | replace(r/\/$/, "") }}</p>
+</div>
+</div>
+</body>
+</html>

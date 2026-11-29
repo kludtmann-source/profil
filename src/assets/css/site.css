@@ -29,7 +29,10 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--line);outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .ic{width:1.1em;height:1.1em;flex:none}
-.wrap{width:min(1240px,100% - 2 * var(--g));margin-inline:auto}
+/* Inhalt bis 1680 px Fensterbreite zentriert, darüber bleibt er links stehen (linker Rand höchstens 220 px).
+   --wl ist der linke Rand; die vollflächigen Bänder der Stationen rechnen damit, statt Zentrierung anzunehmen. */
+:root{--wl:clamp(var(--g),(100vw - 1240px) / 2,220px)}
+.wrap{width:min(1240px,100% - 2 * var(--g));margin-left:var(--wl);margin-right:auto}
 .js:not(.go) .claim,.js:not(.go) [data-in]{visibility:hidden}
 html:not(.js) .token{display:none}
 
@@ -131,7 +134,7 @@ html:not(.js) .theme{display:none}
    Oben der Kopf (Knoten, Jahr, Titel, Rolle), darunter die Bühne mit Aussage, Belegen und Icon; sie rastet mit der Oberkante ein */
 .halt{--cols:var(--rail) clamp(170px,19vw,300px) minmax(0,1fr) minmax(0,1.1fr);--c:var(--b-ich);position:relative;display:flex;flex-direction:column;--next:calc(var(--kz) + max(var(--t) * 1.05 * var(--nl,1),var(--t) * .525 + 15px) + var(--pb));min-height:calc(100vh - var(--next));min-height:calc(100svh - var(--next));scroll-snap-align:start;scroll-snap-stop:always;overflow-x:visible;overflow-y:clip}
 .halt[data-bereich=arbeit]{--c:var(--b-arbeit)}
-.halt::before{content:"";position:absolute;inset:0 calc(50% - 50vw);background:var(--zb,transparent);z-index:-1}
+.halt::before{content:"";position:absolute;inset:0 calc(100% + var(--wl) - 100vw) 0 calc(-1 * var(--wl));background:var(--zb,transparent);z-index:-1}
 .halt[data-zone=system]{--zb:var(--z1)}
 .halt[data-zone=code]{--zb:var(--z2)}
 .halt[data-zone=gestaltung]{--zb:var(--z3)}
@@ -203,7 +206,7 @@ html:not(.js) .pic *{vector-effect:non-scaling-stroke}
 /* Ebenen hinter dem Inhalt: Jahreszahl als Kontur, Punktraster, schwebende Punkte und Ringe um den Knoten.
    Sie bauen sich auf, wenn die Station aktiv wird, und verschieben sich beim Scrollen und mit dem Zeiger gegeneinander */
 .dots,.motes,.pulse{position:absolute;z-index:-1;pointer-events:none}
-.dots{inset:var(--peek) calc(50% - 50vw) 0;background:radial-gradient(circle,color-mix(in oklab,var(--c) 38%,transparent) 1.2px,transparent 1.8px) 0 0 / 28px 28px;-webkit-mask-image:radial-gradient(ellipse 62% 78% at 80% 44%,#000,transparent 74%);mask-image:radial-gradient(ellipse 62% 78% at 80% 44%,#000,transparent 74%);opacity:0;transition:opacity .3s}
+.dots{inset:var(--peek) calc(100% + var(--wl) - 100vw) 0 calc(-1 * var(--wl));background:radial-gradient(circle,color-mix(in oklab,var(--c) 38%,transparent) 1.2px,transparent 1.8px) 0 0 / 28px 28px;-webkit-mask-image:radial-gradient(ellipse 62% 78% at 80% 44%,#000,transparent 74%);mask-image:radial-gradient(ellipse 62% 78% at 80% 44%,#000,transparent 74%);opacity:0;transition:opacity .3s}
 .halt.here .dots{opacity:.6;transition:opacity 1.8s .15s}
 .motes{inset:var(--peek) 0 0 0}
 .motes i{position:absolute;left:var(--x);top:var(--y);width:var(--sz);height:var(--sz);border-radius:50%;background:var(--c);opacity:0;animation:drift var(--t) ease-in-out infinite alternate;animation-play-state:paused;transition:opacity .3s}

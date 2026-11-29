@@ -93,7 +93,8 @@
 <div class="more">
 <p class="lede">{{ s.data.teaser }}</p>
 <p class="when">{{ s | zeitraumLang(lang) }}{% if dauer %}, {{ dauer }}{% endif %}</p>
-{%- if s.data.bewertung %}
+{#- Solange skala.yml "vorlaeufig: true" sagt, sind die Werte Platzhalter: dann nicht öffentlich zeigen (wie in llms-full.txt) #}
+{%- if s.data.bewertung and not skala.vorlaeufig %}
 {% include "bewertung.njk" %}
 {%- endif %}
 {{ s.content | ebenen | safe }}

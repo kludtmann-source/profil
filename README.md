@@ -56,7 +56,18 @@ Icons: [Lucide](https://lucide.dev), ISC-Lizenz.
 
 Jede Station kann zeigen, was du daraus mitgenommen hast: pro Dimension ein einzelnes Icon, das sich von unten bis zu deinem Wert füllt (5 von 5 ganz, 3 von 5 knapp zur Hälfte), darüber der Titel „Mitgenommen“. Gemeint ist nicht, wie gut die Station war, sondern wie viel davon bei dir geblieben ist. Die Dimensionen (Resilienz mit Herz, Handwerk, Systemdenken, Haltung) und ihre Icons stehen in `src/_data/skala.yml`; die letzten drei sind ein Vorschlag von mir. Dort lassen sich weitere Dimensionen ergänzen, sie erscheinen dann in jeder Station, die einen Wert dafür hat. Der Wert steht zusätzlich als Text für Screenreader da („4 von 5“).
 
-**Die Werte in den Stationen sind Platzhalter von mir.** Solange `vorlaeufig: true` in `skala.yml` steht, zeigt die Seite an jeder Bewertung „Platzhalter“, und `llms.txt` gibt die Werte nicht aus. Eigene Werte eintragen, dann `vorlaeufig` auf `false` setzen.
+**Die Werte in den Stationen sind Platzhalter von mir.** Solange `vorlaeufig: true` in `skala.yml` steht, blenden die Seite (beide Sprachen) und `llms-full.txt` die Bewertung aus. Eigene Werte eintragen, dann `vorlaeufig` auf `false` setzen.
+
+## Englische Fassung
+
+Die Seite gibt es unter `/en/` auch auf Englisch, mit Lebenslauf (`Knut-Ludtmann-CV.pdf`), `llms.txt` und Vorschaubild. Was wo steht:
+
+- `src/_data/ui.yml`: Texte der Oberfläche in beiden Sprachen (Navigation, Knöpfe, Tabellenköpfe).
+- `src/_data/en.yml`: englische Fassung von `site.yml`, `skala.yml` und `spec.yml`. Was dort fehlt, kommt aus dem Deutschen.
+- `src/en/stationen/`: je Station eine gleichnamige Datei mit den englischen Texten. Daten, Zone, Icon und Bewertung kommen immer aus der deutschen Datei.
+- `src/_data/l10n.js` führt alles zusammen, `src/_includes/profil.njk` ist die Startseite für beide Sprachen.
+
+Der Schalter oben wechselt die Sprache, daneben Hell und Dunkel (folgt ohne eigene Wahl dem System).
 
 ## Für KI-Agenten
 
@@ -77,7 +88,7 @@ Alles stammt aus denselben Daten (`site.yml` und `src/stationen/`), es gibt nich
 
 - Der Abschnitt **Kurzprofil** steht nach den Stationen. Sein Text ist `lead` in `site.yml`, die Schwerpunkte sind `knowsAbout`.
 - Welche Station in welche Tabelle kommt, steuert das Feld `art` in der Station: `beruf` (Standard), `ausbildung` oder `projekt` (Standard bei `bereich: ich`).
-- Das PDF entsteht beim Build aus der Druckseite `src/lebenslauf.njk` (Gestaltung in `src/assets/css/cv.css`). `npm run build` ruft dafür `scripts/cv.mjs` auf. Das Skript braucht einen installierten Chrome (auf GitHub-Runnern ist einer da). Lokal ohne Chrome gibt es nur eine Warnung, in CI bricht der Build ab. Ein anderer Browser lässt sich mit `CHROME_PATH=/pfad/zu/chrome npm run build` angeben. Nur die Seite ohne PDF baut `npm run seite`.
+- Das PDF entsteht beim Build aus der Druckseite `src/lebenslauf.njk` (Gestaltung in `src/assets/css/cv.css`). `npm run build` ruft dafür `scripts/cv.mjs` auf, es erzeugt das deutsche und das englische PDF. Im selben Lauf entstehen aus `src/_includes/og.njk` die Vorschaubilder `assets/og.png` und `assets/og-en.png` (1200 × 630) für Link-Vorschauen auf LinkedIn, Slack und in Messengern. Das Skript braucht einen installierten Chrome (auf GitHub-Runnern ist einer da). Lokal ohne Chrome gibt es nur eine Warnung, in CI bricht der Build ab. Ein anderer Browser lässt sich mit `CHROME_PATH=/pfad/zu/chrome npm run build` angeben. Nur die Seite ohne PDF baut `npm run seite`.
 - Die E-Mail-Adresse erscheint in PDF, `llms.txt` und JSON-LD erst, wenn die Zeile `hinweis` in `site.yml` gelöscht ist.
 - Die Zeilen in den Tabellen sind die `role`, der `teaser` und der Titel der Stationen. Wer die Texte schärft, schärft damit auch den Lebenslauf.
 

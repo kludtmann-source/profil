@@ -284,12 +284,26 @@ function frame() {
   }
 }
 const ask = () => { if (!fraf) fraf = requestAnimationFrame(frame); };
+/* Anker beim Laden (#kontakt, #kurzprofil, #verlauf): Der Browser springt hin, bevor relayout() die Höhen setzt.
+   Danach stimmt die Position nicht mehr und der Anker liegt außerhalb des Bildschirms.
+   Deshalb nach jedem relayout() ohne Animation nachziehen, bis jemand selbst scrollt, tippt oder klickt.
+   Stationen (#cronos) öffnet weiterhin start(). */
+let anker = location.hash.length > 1 && byId(location.hash.slice(1)) < 0 ? location.hash.slice(1) : '';
+for (const ev of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(ev, () => { anker = ''; }, {passive: true, once: true});
+function zumAnker() {
+  const t = anker && d.getElementById(anker);
+  if (!t) return;
+  root.style.scrollBehavior = 'auto';
+  t.scrollIntoView({block: 'start'});
+  root.style.scrollBehavior = '';
+}
 function relayout() {
   if (dlg.open || busy) return;
   // Kopfzeile kann umbrechen: Startseite füllt genau den Rest bis zur Überschrift "Der Verlauf"
   root.style.setProperty('--top', $('.top').offsetHeight + 'px');
   fit(); heroFit(); peeks(); squeeze(); iconStroke(); layout(); if (!RM.matches) pxMeasure();
   lastY = -1; frame();
+  zumAnker();
 }
 addEventListener('scroll', ask, {passive: true});
 /* Das Einrasten an den Stationen übernimmt allein CSS (scroll-snap). Mausrad, Tasten, Touch und Scrollbalken bleiben beim Browser,

@@ -12,7 +12,7 @@ titel: Mitgenommen
 erklaerung: Was ich aus dieser Station mitgenommen habe, von 0 bis 5
 
 # ACHTUNG: Solange hier "true" steht, sind die Werte in den Stationen nur Platzhalter.
-# llms.txt gibt sie dann nicht aus (auf der Seite selbst gibt es keinen Hinweis mehr).
+# Seite und llms-full.txt blenden die Bewertung dann aus (in beiden Sprachen).
 # Erst auf "false" setzen, wenn die Werte in allen Stationen von dir sind.
 vorlaeufig: true
 

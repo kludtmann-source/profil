@@ -27,7 +27,7 @@ export default function () {
   // Der Platzhalter-Hinweis gilt nur, solange er auch im Deutschen steht
   if (!site.hinweis) siteEn.hinweis = null;
   return {
-    de: { lang: "de", locale: "de_DE", rel: "", path: "", coll: "stationen", site, skala, spec, t: ui.de, other: { lang: "en", href: "en/", label: "EN", name: "English version" } },
-    en: { lang: "en", locale: "en_GB", rel: "../", path: "en/", coll: "stationen_en", site: siteEn, skala: mix(skala, en.skala), spec: en.spec || spec, t: ui.en, other: { lang: "de", href: "../", label: "DE", name: "Deutsche Fassung" } }
+    de: { lang: "de", locale: "de_DE", rel: "", path: "", og: "assets/og.png", coll: "stationen", site, skala, spec, t: ui.de, other: { lang: "en", href: "en/", label: "EN", name: "English version" } },
+    en: { lang: "en", locale: "en_GB", rel: "../", path: "en/", og: "assets/og-en.png", coll: "stationen_en", site: siteEn, skala: mix(skala, en.skala), spec: en.spec || spec, t: ui.en, other: { lang: "de", href: "../", label: "DE", name: "Deutsche Fassung" } }
   };
 }
