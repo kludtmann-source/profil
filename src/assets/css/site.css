@@ -21,6 +21,13 @@ html.lock{overflow:hidden;scroll-snap-type:none}
    und die Dauer-Animationen darunter pausieren, solange der Dialog offen ist. */
 html.lock #world{will-change:transform,opacity}
 html.lock #world *,html.lock #world *::before,html.lock #world *::after{animation-play-state:paused!important}
+/* Weiter Sprung (site.js, hop): Inhalt blendet kurz aus und wird leicht unscharf, rollt dann ein kurzes Stück smooth hinein (scroll-behavior) und wird dabei im Takt der Scrollposition (--hp) wieder scharf.
+   Die Übergänge gelten nur in diesen Zuständen, damit sie den Kamerafahrten von GSAP auf #world nicht in die Quere kommen.
+   Solange es rollt, ist das Einrasten aus, sonst zieht der Browser die Zwischenstände an die nächste Station. */
+html.hop #world{opacity:.12;filter:blur(7px);transition:opacity .17s ease-in,filter .17s ease-in}
+html.hop-in #world{opacity:calc(.12 + .88 * var(--hp,1));filter:blur(calc(7px * (1 - var(--hp,1))))}
+html.hop{scroll-behavior:auto;scroll-snap-type:none}
+html.hop-in{scroll-behavior:smooth;scroll-snap-type:none}
 #verlauf,#kontakt{scroll-margin-top:24px}
 #kontakt{scroll-snap-align:start}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -32,6 +39,9 @@ a:hover{text-decoration-thickness:2px}
 /* Inhalt bis 1680 px Fensterbreite zentriert, darüber bleibt er links stehen (linker Rand höchstens 220 px).
    --wl ist der linke Rand; die vollflächigen Bänder der Stationen rechnen damit, statt Zentrierung anzunehmen. */
 :root{--wl:clamp(var(--g),(100vw - 1240px) / 2,220px)}
+/* Sprechblase der Titel: Polster oben (ragt in den Abstand darüber, verschiebt die Schrift nicht) und unten (macht den Titel höher),
+   Textfarbe auf der vollen Farbe: hell weiß, dunkel Tinte (die Linienfarben sind dort hell). */
+:root{--bt:.12em;--bb:calc(var(--t) * .16);--b-text:light-dark(#ffffff,#14110e)}
 .wrap{width:min(1240px,100% - 2 * var(--g));margin-left:var(--wl);margin-right:auto}
 .js:not(.go) .claim,.js:not(.go) [data-in]{visibility:hidden}
 html:not(.js) .token{display:none}
@@ -132,7 +142,7 @@ html:not(.js) .theme{display:none}
    gesetzt wie "Der Verlauf" auf der Startseite: Abstand oben (--kz), die Headline, derselbe Abstand nach unten (--pb).
    --nl ist die Zeilenzahl des nächsten Titels (JS: peeks), damit ein umbrechender Titel nicht angeschnitten wird.
    Oben der Kopf (Knoten, Jahr, Titel, Rolle), darunter die Bühne mit Aussage, Belegen und Icon; sie rastet mit der Oberkante ein */
-.halt{--cols:var(--rail) clamp(170px,19vw,300px) minmax(0,1fr) minmax(0,1.1fr);--c:var(--b-ich);position:relative;display:flex;flex-direction:column;--next:calc(var(--kz) + max(var(--t) * 1.05 * var(--nl,1),var(--t) * .525 + 15px) + var(--pb));min-height:calc(100vh - var(--next));min-height:calc(100svh - var(--next));scroll-snap-align:start;scroll-snap-stop:always;overflow-x:visible;overflow-y:clip}
+.halt{--cols:var(--rail) clamp(170px,19vw,300px) minmax(0,1fr) minmax(0,1.1fr);--c:var(--b-ich);position:relative;display:flex;flex-direction:column;--next:calc(var(--kz) + max(var(--t) * 1.05 * var(--nl,1) + var(--bb),var(--t) * .525 + 15px) + var(--pb));min-height:calc(100vh - var(--next));min-height:calc(100svh - var(--next));scroll-snap-align:start;scroll-snap-stop:always;overflow-x:visible;overflow-y:clip}
 .halt[data-bereich=arbeit]{--c:var(--b-arbeit)}
 .halt::before{content:"";position:absolute;inset:0 calc(100% + var(--wl) - 100vw) 0 calc(-1 * var(--wl));background:var(--zb,transparent);z-index:-1}
 .halt[data-zone=system]{--zb:var(--z1)}
@@ -148,6 +158,11 @@ html:not(.js) .theme{display:none}
 .node::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--c);opacity:0;pointer-events:none}
 .ttl{grid-column:3 / -1}
 .t{margin:0;font-size:var(--t);line-height:1.05;letter-spacing:-.02em;font-weight:750;overflow-wrap:break-word;hyphens:auto}
+/* Titel als kantige Sprechblase (Bauhaus): harte Fläche in der Farbe des Bereichs, links eine spitze Ecke zur Jahreszahl und zur Linie.
+   Inaktiv nur zart getönt, aktiv, beim Zeigen und mit Fokus in voller Farbe. */
+.t{position:relative;width:fit-content;max-width:100%;margin-top:calc(-1 * var(--bt));padding:var(--bt) .32em var(--bb);background:color-mix(in oklab,var(--c) 13%,transparent);transition:color .5s,background-color .5s}
+.t::before{content:"";position:absolute;right:100%;top:0;width:.36em;height:.62em;background:inherit;clip-path:polygon(100% 0,100% 100%,0 0)}
+.halt:is(.here,:hover,:focus-within) .t.t{background:var(--c);color:var(--b-text)}
 .sub{margin:8px 0 0;color:var(--mut);font-weight:500}
 /* In der Vorschau unten steht nur Knoten und Headline; die Rolle kommt erst dazu, wenn die Station aktiv wird */
 .js .halt:not(.here):not(:focus-within) .sub{opacity:0;transition:opacity .2s}
@@ -231,11 +246,10 @@ html:not(.js) .pic *{vector-effect:non-scaling-stroke}
 .motes i{translate:calc(var(--mx,0) * var(--dp) * 14px) calc(var(--p,0) * var(--dp) * 90px)}
 }
 /* Nicht aktive Einträge treten zurück, damit der gewählte leuchtet; Hover und Tastaturfokus heben es auf */
-.y,.t{transition:color .5s}
+.y{transition:color .5s}
 .halt:not(.here) :is(.y,.t){color:color-mix(in oklab,var(--ink) calc(var(--dim) * 100%),transparent)}
 .halt:not(.here) .node{border-color:color-mix(in oklab,var(--ink) 42%,transparent)}
 .halt:focus-within .y{color:var(--c)}
-.halt:focus-within .t{color:var(--ink)}
 .go{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;letter-spacing:inherit}
 .go:focus-visible{outline:none}
 .js .go::after{content:"";position:absolute;inset:0;z-index:1;cursor:pointer}
@@ -244,7 +258,6 @@ html:not(.js) .pic *{vector-effect:non-scaling-stroke}
 @media (hover:hover){
 .halt:hover .node{transform:scale(1.2);border-color:var(--c)}
 .halt:hover .y{color:var(--c)}
-.halt:hover .t{color:var(--ink)}
 .halt:hover .go{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
 .halt:hover .pic{color:var(--c)}
 .halt:hover .cta{background:color-mix(in oklab,var(--ink) 7%,transparent);border-color:var(--ink)}
@@ -384,7 +397,7 @@ html:not(.js) .pic *{vector-effect:non-scaling-stroke}
 .who{display:block}
 .who p+p{margin-top:4px}
 /* Telefon: Jahr und Titel stehen untereinander, die Vorschau zeigt beides */
-.halt{--cols:var(--rail) minmax(0,1fr);--next:calc(var(--kz) + max(var(--t) * 1.05,var(--t) * .525 + 15px) + 8px + var(--t) * 1.05 * var(--nl,1) + var(--pb))}
+.halt{--cols:var(--rail) minmax(0,1fr);--next:calc(var(--kz) + max(var(--t) * 1.05,var(--t) * .525 + 15px) + 8px + var(--t) * 1.05 * var(--nl,1) + var(--bb) + var(--pb))}
 :root{--kz:32px}
 .hd .ttl{grid-column:2;grid-row:2;margin-top:8px}
 .hd .node{grid-row:1}

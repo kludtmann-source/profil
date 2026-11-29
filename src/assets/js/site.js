@@ -178,7 +178,8 @@ function peeks() {
   stations.forEach(({ li }, i) => {
     const t = stations[i + 1] && $('.t', stations[i + 1].li);
     if (!t) { li.style.removeProperty('--nl'); return; }
-    li.style.setProperty('--nl', Math.max(1, Math.round(t.offsetHeight / parseFloat(getComputedStyle(t).lineHeight))));
+    const cs = getComputedStyle(t), inner = t.offsetHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    li.style.setProperty('--nl', Math.max(1, Math.round(inner / parseFloat(cs.lineHeight))));
   });
 }
 
@@ -274,7 +275,12 @@ function frame() {
   if (!near) hideToken(false);
   else if (Math.abs(dy) > .3) hideToken(true);
   else if (!idleT && !token.classList.contains('rest')) idleT = setTimeout(settle, 120);
-  lit.style.height = Math.max(0, Math.min(+lit.dataset.max || 0, ty - targets[0].y)).toFixed(1) + 'px';
+  /* Farbige Linie: reicht bis zum Knoten der nächsten Station, damit der Abschnitt der aktiven Station selbst farbig ist
+     (nicht der darüber). Zwischen zwei Stationen wächst sie mit dem Scrollen gleichmäßig zum nächsten Abschnitt. */
+  const ny = i => targets[Math.min(i, N - 1)].y;
+  const u = a < 0 ? Math.max(0, Math.min(1, y / Math.max(1, S[0]))) : a >= N - 1 ? 1 : (y - S[a]) / (S[a + 1] - S[a]);
+  const lt = a < 0 ? ny(0) + (ny(1) - ny(0)) * u : ny(a + 1) + (ny(a + 2) - ny(a + 1)) * u;
+  lit.style.height = Math.max(0, Math.min(+lit.dataset.max || 0, lt - targets[0].y)).toFixed(1) + 'px';
   activate(bd < vh * .3 ? best : -1);
   qSync(y, vh);
   // Parallax der Ebenen jeder Station (Abstand zur Rastlage, -1 bis 1)
@@ -311,8 +317,59 @@ addEventListener('scroll', ask, {passive: true});
 for (const a of $$('a[href="#verlauf"]')) a.addEventListener('click', e => {
   if (dlg.open || busy || !N) return;
   e.preventDefault();
-  scrollTo(0, S[0]);
+  hop(S[0]);
 });
+/* Weite Sprünge (Schnellnavigation, Nach oben, Links auf Abschnitte): statt durch den ganzen Verlauf zu rollen,
+   blendet der Inhalt kurz aus und wird leicht unscharf. Unsichtbar springt die Seite bis kurz vor das Ziel,
+   die letzte kurze Strecke (HOP_ANLAUF Bildschirmhöhen) rollt mit dem Smooth-Scrolling des Browsers (CSS scroll-behavior) hinein.
+   Deckkraft und Schärfe hängen dabei direkt an der Scrollposition (--hp von 0 bis 1): der Inhalt blendet genau so ein, wie er hereinrollt.
+   Wege unter anderthalb Bildschirmhöhen rollen wie gewohnt smooth. Bei reduzierter Bewegung wird nur gesprungen. */
+const HOP_WEIT = 1.5, HOP_AUS = 170, HOP_ANLAUF = .3;
+let hopT = 0, hopN = 0, hopFrom = 0, hopTo = 0;
+const hopEnd = () => { clearTimeout(hopT); hopN++; root.classList.remove('hop', 'hop-in'); root.style.removeProperty('--hp'); };
+addEventListener('scroll', () => {
+  if (!root.classList.contains('hop-in') || hopFrom === hopTo) return;
+  const p = Math.max(0, Math.min(1, (scrollY - hopFrom) / (hopTo - hopFrom)));
+  root.style.setProperty('--hp', p.toFixed(3));
+}, {passive: true});
+function hop(y) {
+  y = Math.max(0, Math.min(maxScroll(), Math.round(y)));
+  const dist = y - scrollY;
+  if (Math.abs(dist) < innerHeight * HOP_WEIT) { scrollTo({top: y, behavior: 'smooth'}); return; }
+  if (still()) { jump(y); return; }
+  hopEnd();
+  const n = hopN;
+  root.classList.add('hop');
+  hopT = setTimeout(() => {
+    hopFrom = Math.max(0, Math.min(maxScroll(), Math.round(y - Math.sign(dist) * innerHeight * HOP_ANLAUF)));
+    hopTo = y;
+    jump(hopFrom);
+    root.style.setProperty('--hp', hopFrom === hopTo ? '1' : '0');
+    root.classList.replace('hop', 'hop-in');
+    scrollTo({top: y, behavior: 'smooth'});
+    // Ende des Rollens: scrollend, wo es das gibt, sonst nach spätestens 1,2 s
+    // (das scrollend des unsichtbaren Sprungs zählt nicht, deshalb erst am Ziel beenden)
+    const amZiel = () => { if (n !== hopN) return; if (Math.abs(scrollY - y) > 2) addEventListener('scrollend', amZiel, {once: true}); else hopEnd(); };
+    addEventListener('scrollend', amZiel, {once: true});
+    hopT = setTimeout(hopEnd, 1200);
+  }, HOP_AUS);
+}
+/* Links auf Abschnitte der Seite (#kurzprofil, #kontakt, #top) nutzen denselben Sprung. Per Tastatur kommt der Fokus mit. */
+for (const a of $$('a[href^="#"]:not([href="#verlauf"])')) {
+  const t = d.getElementById(a.getAttribute('href').slice(1));
+  if (!t || byId(t.id) > -1) continue;
+  a.addEventListener('click', e => {
+    if (dlg.open || busy) return;
+    e.preventDefault();
+    const y = t === $('#top') ? 0 : t.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(t).scrollMarginTop) || 0);
+    hop(y);
+    if (e.detail === 0) setTimeout(() => {
+      const f = t.matches('[tabindex], a, button') ? t : $('h2', t) || t;
+      if (!f.hasAttribute('tabindex') && !f.matches('a, button')) f.setAttribute('tabindex', '-1');
+      f.focus({preventScroll: true});
+    }, RM.matches ? 0 : HOP_AUS + 20);
+  });
+}
 /* Schnellnavigation (auf allen Bildschirmen): ein schwebender Knopf. Gedrückt poppt ein kleines Menü auf. Mit gedrücktem Finger auf einen Eintrag ziehen
    und loslassen springt dorthin, ein kurzer Tipp lässt das Menü offen. Per Tastatur und Screenreader ist es ein ganz normales Menü aus Knöpfen. */
 const QI = [
@@ -338,7 +395,7 @@ qt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6
 d.body.append(qt);
 qt.addEventListener('click', e => {
   qSet(false);
-  scrollTo(0, 0);
+  hop(0);
   // Per Tastatur ausgelöst: Fokus an den Seitenanfang, damit es dort weitergeht
   if (e.detail === 0) $('.brand').focus({preventScroll: true});
 });
@@ -366,7 +423,7 @@ function qSet(open) {
 }
 function qGo(i) {
   qSet(false);
-  scrollTo(0, Math.max(0, Math.min(maxScroll(), QI[i].to())));
+  hop(QI[i].to());
 }
 function qSync(y, vh) {
   const show = y > vh * .35 && y < FY - vh * .6;
