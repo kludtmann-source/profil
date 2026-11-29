@@ -1,0 +1,35 @@
+# Was ich aus einer Station mitgenommen habe: Dimensionen, Icons und Skala.
+# Jede Dimension zeigt ein Icon, von unten gefüllt nach deinem Wert (0 bis max): bei max ganz, bei der Hälfte von max halb.
+# Gemeint ist nicht, wie gut die Station war, sondern wie viel davon bei dir geblieben ist.
+# Die Reihenfolge hier ist die Reihenfolge auf der Seite. Neue Dimension: Eintrag ergänzen,
+# dann in den Stationen unter "bewertung" einen Wert dafür setzen. Fehlt er, erscheint die Dimension dort nicht.
+# Icons: Name von lucide.dev/icons
+
+max: 5
+
+# Kurzer Titel über jeder Reihe und der ausgeschriebene Satz für Screenreader.
+titel: Mitgenommen
+erklaerung: Was ich aus dieser Station mitgenommen habe, von 0 bis 5
+
+# ACHTUNG: Solange hier "true" steht, sind die Werte in den Stationen nur Platzhalter.
+# llms.txt gibt sie dann nicht aus (auf der Seite selbst gibt es keinen Hinweis mehr).
+# Erst auf "false" setzen, wenn die Werte in allen Stationen von dir sind.
+vorlaeufig: true
+
+# Vorschlag von Claude, bitte nach Gefühl ändern. Nur Resilienz (Herz) kommt von dir.
+dimensionen:
+  - key: resilienz
+    label: Resilienz
+    icon: heart
+    voll: true      # Icon wird ganz ausgefüllt, sonst nur getönt
+    warm: true      # immer in warmem Rot, sonst in der Farbe des Bereichs
+    puls: true      # schlägt ab und zu ganz leise
+  - key: handwerk
+    label: Handwerk
+    icon: hammer
+  - key: systemdenken
+    label: Systemdenken
+    icon: network
+  - key: haltung
+    label: Haltung
+    icon: compass

@@ -1,0 +1,51 @@
+# Texte rund um den Zeitstrahl. Die Stationen selbst liegen in src/stationen/.
+
+name: Knut Ludtmann
+url: https://www.knut-ludtmann.de/
+description: Knut Ludtmann, UI Design Engineer. Design-Systeme, DTCG-Token-Architektur, Barrierefreiheit und agentische Entwicklung. Der Verlauf vom Pixel zum Prinzip.
+
+# Unter dem Claim: ein Satz in deiner Stimme, darunter Rolle und Wohnort (ohne Anführungszeichen schreiben, die setzt das Design)
+quote: "Ein Mock zeigt, wie etwas aussieht, nicht was es ist. Seit Agenten mitbauen, entsteht Qualität woanders: in Regeln, Skills und Prüfungen, die im Code leben."
+role: UI Design Engineer bei SIGNAL IDUNA
+home: Zu Hause zwischen Dortmund und Münster
+# Sachlicher Kurztext: steht im Kurzprofil, im Lebenslauf und in llms.txt für KI-Agenten
+lead: Seit 2008 arbeite ich dort, wo Gestaltung zu Code wird, von Kampagnen und einem eShop für 28 Märkte bis zu Enterprise-Plattformen im SAP- und Versicherungsumfeld. Heute baue ich Design-Systeme und die Regeln, nach denen Teams und ihre KI-Agenten barrierefreie Oberflächen bauen.
+
+# Bereiche im Zeitstrahl: Überschrift beim Wechsel (Farbe: ich = rot, arbeit = petrol)
+bereiche:
+  ich: Ich
+  arbeit: Arbeit
+
+# Zonen: Farbbänder im Zeitstrahl, Name erscheint in der Detailansicht
+zones:
+  gestaltung: Gestaltung
+  code: Code
+  system: Systeme
+
+# Lebenslauf als PDF: wird beim Bauen aus der Seite lebenslauf.html erzeugt (npm run cv)
+cv: Knut-Ludtmann-Lebenslauf.pdf
+
+# Kontakt
+email: hallo@knut-ludtmann.de
+hinweis: Die E-Mail-Adresse ist noch ein Platzhalter.   # Zeile löschen, sobald alles stimmt
+links:
+  - text: GitHub
+    url: https://github.com/kludtmann-source
+  - text: AXDS
+    url: https://kludtmann-source.github.io/axds/
+
+# Strukturierte Daten für Suchmaschinen und KI-Agenten (schema.org/Person)
+jobTitle: UI Design Engineer
+worksFor: SIGNAL IDUNA
+alumniOf: Mediadesign Hochschule für Design und Informatik
+credential: Diplom-Designer (FH)
+region: Nordrhein-Westfalen
+knowsAbout:
+  - Design-Systeme
+  - Design Tokens (DTCG)
+  - Barrierefreiheit
+  - Frontend-Architektur
+  - Angular
+  - DesignOps
+  - Agentische Softwareentwicklung
+  - Model Context Protocol

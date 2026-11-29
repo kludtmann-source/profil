@@ -1,0 +1,21 @@
+{#- Berufserfahrung, Ausbildung und Projekte als Tabellen. Wird im Kurzprofil und im Lebenslauf (PDF) gleich benutzt. -#}
+{%- set arten = [
+  { key: "beruf", titel: "Berufserfahrung", org: "Arbeitgeber" },
+  { key: "ausbildung", titel: "Ausbildung", org: "Hochschule" },
+  { key: "projekt", titel: "Eigene Projekte", org: "Projekt" }
+] %}
+{%- for a in arten %}
+{%- set liste = collections.stationen | art(a.key) %}
+{%- if liste.length %}
+<h3 class="kp-h" id="kp-h-{{ a.key }}">{{ a.titel }}</h3>
+<table class="cv" role="table" aria-labelledby="kp-h-{{ a.key }}">
+<colgroup><col class="c-z"><col class="c-b"><col class="c-o"></colgroup>
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Zeitraum</th><th role="columnheader" scope="col">Rolle</th><th role="columnheader" scope="col">{{ a.org }}</th></tr></thead>
+<tbody role="rowgroup">
+{%- for s in liste %}
+<tr role="row"><th role="rowheader" scope="row" class="cv-z">{{ s | zeitraumKurz | safe }}</th><td role="cell" class="cv-b"><span class="cv-r">{{ s.data.role }}</span><span class="cv-t">{{ s.data.teaser }}</span></td><td role="cell" class="cv-o">{{ s.data.title }}{% if s.data.place %}, {{ s.data.place }}{% endif %}</td></tr>
+{%- endfor %}
+</tbody>
+</table>
+{%- endif %}
+{%- endfor %}

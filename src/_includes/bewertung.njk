@@ -1,0 +1,9 @@
+<ul class="rate" aria-label="{{ skala.erklaerung }}">
+<li class="cap" aria-hidden="true">{{ skala.titel }}</li>
+{%- for dim in skala.dimensionen %}
+{%- set v = s.data.bewertung[dim.key] %}
+{%- if v is defined %}
+<li class="rd{{ ' voll' if dim.voll }}{{ ' warm' if dim.warm }}{{ ' puls' if dim.puls }}{{ ' vm' if v >= skala.max }}" style="--r:{{ loop.index0 }};--f:{{ (v / skala.max) | round(3) }}"><span class="rn">{{ dim.label }}</span><span class="ri" aria-hidden="true"><svg class="base"><use href="#d-{{ dim.key }}"/></svg>{% if v > 0 %}<svg class="lvl"><use href="#d-{{ dim.key }}"/></svg>{% endif %}</span><span class="sr">{{ v }} von {{ skala.max }}</span></li>
+{%- endif %}
+{%- endfor %}
+</ul>

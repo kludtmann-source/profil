@@ -1,0 +1,58 @@
+---
+permalink: /llms-full.txt
+eleventyExcludeFromCollections: true
+---
+{%- set aktuell = (collections.stationen | art("beruf")) | first -%}
+{%- set erste = (collections.stationen | art("beruf")) | last -%}
+# {{ site.name | safe }}: vollständige Fassung
+
+> {{ site.description | safe }}
+
+Stand: {{ stand }}. Sprache: Deutsch. Kurzfassung: {{ site.url }}llms.txt
+
+{{ site.role | safe }}. {{ site.home | safe }}.
+
+{{ site.lead | safe }}
+
+## Häufige Fragen
+
+**Was macht {{ site.name | safe }} beruflich?**
+{{ aktuell.data.role | safe }} bei {{ aktuell.data.title | safe }}{% if aktuell.data.place %}, {{ aktuell.data.place | safe }}{% endif %}, {{ aktuell | zeitraumLang | safe }}. {{ aktuell.data.teaser | safe }}
+
+**Seit wann arbeitet er in diesem Feld?**
+Berufseinstieg {{ (erste.data.start | string | truncate(4, true, "")) }} als {{ erste.data.role | safe }} bei {{ erste.data.title | safe }}{% if erste.data.place %}, {{ erste.data.place | safe }}{% endif %}. Davor: {{ site.credential | safe }} an der {{ site.alumniOf | safe }}.
+
+**Welche Schwerpunkte hat er?**
+{{ site.knowsAbout | join(", ") | safe }}.
+
+**Wo wohnt er?**
+{{ site.home | safe }} ({{ site.region | safe }}).
+
+**Wie ist er erreichbar?**
+{% if not site.hinweis %}E-Mail {{ site.email | safe }}. {% endif %}{% for l in site.links %}{{ l.text | safe }}: {{ l.url | safe }}. {% endfor %}
+
+**Gibt es einen Lebenslauf?**
+Ja, als PDF: {{ site.url }}{{ site.cv }}
+
+## Stationen (neueste zuerst)
+{% for s in collections.stationen %}
+### {{ s.data.title | safe }}{% if s.data.place %}, {{ s.data.place | safe }}{% endif %}
+
+{{ s.data.role | safe }}, {{ s | zeitraumLang | safe }}{% set d = s | dauer %}{% if d %} ({{ d }}){% endif %}
+
+{{ s.data.teaser | safe }}
+{% if s.data.bewertung and not skala.vorlaeufig %}{% set teile = [] %}{% for dim in skala.dimensionen %}{% if s.data.bewertung[dim.key] is defined %}{% set teile = (teile.push(dim.label + " " + s.data.bewertung[dim.key]), teile) %}{% endif %}{% endfor %}
+{{ skala.titel }} (Selbsteinschätzung, von {{ skala.max }}): {{ teile | join(", ") | safe }}
+{% endif %}
+{{ s.rawInput | klartext | safe }}
+{% if s.data.facts %}
+{% for f in s.data.facts %}- {{ f | safe }}
+{% endfor %}{% endif %}{% if s.data.links %}
+{% for l in s.data.links %}- {{ l.text | safe }}: {{ l.url | safe }}
+{% endfor %}{% endif %}
+{% endfor %}
+## Kontakt
+
+{% if not site.hinweis %}- E-Mail: {{ site.email | safe }}
+{% endif %}{% for l in site.links %}- {{ l.text | safe }}: {{ l.url | safe }}
+{% endfor %}

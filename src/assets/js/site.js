@@ -1,0 +1,653 @@
+{
+const d = document, root = d.documentElement, G = window.gsap;
+const $ = (s, c = d) => c.querySelector(s);
+const $$ = (s, c = d) => [...c.querySelectorAll(s)];
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+const still = () => !G || RM.matches;
+
+const world = $('#world'), claim = $('.claim'), route = $('.route');
+const line = $('.line'), lit = $('.lit'), dash = $('.dash'), token = $('.token');
+const dlg = $('#station'), ap = $('.ap', dlg), sc = $('.st', dlg), closeBtn = $('.close', dlg);
+const main = $('.main', dlg), mid = $('.mid', dlg), countEl = $('.count', dlg), zoneEl = $('.zl', dlg), periodEl = $('.pl', dlg);
+const bigSr = $('.big .sr', dlg), bigV = $('.big .v', dlg), titleEl = $('#st-title'), subEl = $('.sub', main), bodyEl = $('.body', main);
+const prevBtn = $('.prev', dlg), nextBtn = $('.next', dlg), strip = $('.strip', dlg), live = $('.live', dlg);
+
+const stations = $$('.halt').map((li, i) => ({
+  i, li, id: li.dataset.id, short: li.dataset.short, period: li.dataset.period || '', dur: li.dataset.dur || '',
+  years: $('.y', li).textContent.trim(), zone: li.dataset.zoneLabel || '', bereich: li.dataset.bereich || 'arbeit',
+  title: $('.go', li).textContent.trim(), sub: $('.sub', li).textContent.trim(),
+  more: $('.more', li), btn: $('.go', li), node: $('.node', li)
+}));
+const N = stations.length;
+const byId = id => stations.findIndex(s => s.id === id);
+let started = false, cur = -1, busy = false, wantClose = false, fraf = 0, k = -1, scr, FY = 1e9, PY = 1e9;
+
+/* Rastpunkte: jede Station rastet mit ihrer Oberkante oben ein (S = Scrollposition), der Punkt sitzt auf ihrem Knoten (y, ab Oberkante der Strecke) */
+const targets = stations.map(s => ({node: s.node, s, y: 0}));
+const S = stations.map(() => 0);
+
+/* Icons: jede Linie ist eine eigene Ebene mit Tiefe. Beim Einrasten baut sich das Bild Strich für Strich auf und fliegt von allen Seiten ein,
+   dahinter schwebt ein blasses Echo. Beim Scrollen und mit dem Zeiger schieben sich die Ebenen gegeneinander (Parallax). */
+const SVGNS = 'http://www.w3.org/2000/svg', GHOST = .5;
+const g2 = cls => { const g = d.createElementNS(SVGNS, 'g'); g.setAttribute('class', cls); return g; };
+for (const s of stations) {
+  const svg = $('.pic', s.li);
+  if (!svg) continue;
+  const ic = s.ic = {svg, shapes: [], echo: null, tl: null, float: null, on: false};
+  $$('path,line,circle,rect,polyline,polygon,ellipse', svg).forEach((el, i) => {
+    const par = g2('par');
+    par.style.setProperty('--d', (((i * 7) % 5 - 2) / 2 || .4).toFixed(2));
+    el.replaceWith(par); par.append(el);
+    el._len = el.getTotalLength ? el.getTotalLength() : 24;
+    const dd = +par.style.getPropertyValue('--d'), a = (s.i * 57 + i * 137.5) * Math.PI / 180, r = 5 + Math.abs(dd) * 5 + (i % 2) * 2;
+    el._fly = {x: Math.cos(a) * r, y: Math.sin(a) * r, rot: dd * 22};
+    ic.shapes.push(el);
+  });
+  const par = g2('par'), echo = g2('echo');
+  par.style.setProperty('--d', '-1.8');
+  ic.shapes.forEach(el => echo.append(el.cloneNode(false)));
+  par.append(echo); svg.prepend(par);
+  ic.echo = echo;
+  // Ruhezustand: die Linien sind weg, nur die blasse Punktkontur steht da wie ein Bauplan
+  if (!still()) { G.set(ic.shapes, {opacity: 0}); G.set(echo, {opacity: GHOST, scale: 1, svgOrigin: '12 12'}); }
+}
+let mx = 0, my = 0;
+function iconStroke() {
+  for (const s of stations) {
+    if (!s.ic) continue;
+    const sc = s.ic.svg.getBoundingClientRect().width / 24 || 1;
+    s.ic.svg.style.strokeWidth = (2.25 / sc).toFixed(3);
+    s.ic.echo.style.strokeWidth = (1.1 / sc).toFixed(3);
+  }
+}
+function iconIn(s) {
+  const ic = s.ic;
+  if (!ic || ic.on || still()) return;
+  ic.on = true;
+  ic.tl && ic.tl.kill(); ic.float && ic.float.kill();
+  G.killTweensOf([...ic.shapes, ic.echo, ic.svg]);
+  s.li.style.setProperty('--mx', mx.toFixed(3)); s.li.style.setProperty('--my', my.toFixed(3));
+  const tl = ic.tl = G.timeline({defaults: {ease: 'expo.out'}});
+  ic.shapes.forEach((el, i) => {
+    const f = el._fly;
+    tl.fromTo(el,
+      {strokeDasharray: el._len + ' ' + el._len * 2, strokeDashoffset: el._len, x: f.x, y: f.y, rotation: f.rot, scale: .72, opacity: 0, transformOrigin: '50% 50%'},
+      {strokeDashoffset: 0, x: 0, y: 0, rotation: 0, scale: 1, opacity: 1, duration: 1.15, onComplete: () => G.set(el, {clearProps: 'strokeDasharray,strokeDashoffset'})},
+      i * .09);
+  });
+  // die Punktkontur weitet sich aus dem Bauplan nach außen
+  tl.fromTo(ic.echo, {opacity: GHOST, scale: 1, rotation: 0, svgOrigin: '12 12'}, {opacity: .34, scale: 1.3, rotation: 0, duration: 1.7}, 0)
+    .add(() => { ic.float = G.to(ic.echo, {y: .7, rotation: 1.6, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1}); });
+}
+function iconOut(s) {
+  const ic = s && s.ic;
+  if (!ic || !ic.on) return;
+  ic.on = false;
+  ic.tl && ic.tl.kill(); ic.float && ic.float.kill();
+  G.killTweensOf([...ic.shapes, ic.echo, ic.svg]);
+  // Gegenstück zum Aufbau: die Linien laufen über ihr Ende hinaus, fliegen zur anderen Seite weg, in umgekehrter Reihenfolge
+  const n = ic.shapes.length;
+  const tl = ic.tl = G.timeline({defaults: {ease: 'power3.in'}});
+  ic.shapes.forEach((el, i) => {
+    const f = el._fly;
+    if (!el.style.strokeDasharray) G.set(el, {strokeDasharray: el._len + ' ' + el._len * 2, strokeDashoffset: 0});
+    tl.to(el, {strokeDashoffset: -el._len, x: -f.x, y: -f.y, rotation: -f.rot, scale: .72, opacity: 0, transformOrigin: '50% 50%', duration: .75}, (n - 1 - i) * .06);
+  });
+  tl.to(ic.echo, {opacity: GHOST, scale: 1, rotation: 0, y: 0, duration: .9, ease: 'expo.out'}, 0)
+    .to(s.li, {'--mx': 0, '--my': 0, duration: .6, ease: 'power2.out'}, 0);
+}
+// Parallax beim Scrollen: Abstand der Station zur Rastlage (-1 bis 1) als Variable, die CSS pro Ebene mit der Tiefe verrechnet (siehe frame)
+// Parallax mit dem Zeiger (nur Maus): die Ebenen der aktiven Station folgen weich
+const fine = matchMedia('(hover: hover) and (pointer: fine)');
+let tx = 0, ty = 0, zraf = 0;
+function glide() {
+  zraf = 0;
+  mx += (tx - mx) * .1; my += (ty - my) * .1;
+  const s = k > -1 && stations[k];
+  if (s && s.ic && s.ic.on) { s.li.style.setProperty('--mx', mx.toFixed(3)); s.li.style.setProperty('--my', my.toFixed(3)); }
+  if (Math.abs(tx - mx) > .003 || Math.abs(ty - my) > .003) zraf = requestAnimationFrame(glide);
+}
+addEventListener('pointermove', e => {
+  if (still() || !fine.matches || root.classList.contains('lock')) return;
+  tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1;
+  if (!zraf) zraf = requestAnimationFrame(glide);
+}, {passive: true});
+
+/* Streckenband in der Detailansicht */
+for (const s of stations) {
+  const li = d.createElement('li'), b = d.createElement('button');
+  b.type = 'button';
+  b.innerHTML = '<span class="dot" aria-hidden="true"></span><span class="sy"></span><span class="sn"></span>';
+  $('.sy', b).textContent = s.years;
+  $('.sn', b).textContent = s.short;
+  b.addEventListener('click', () => go(s.i));
+  li.append(b);
+  strip.append(li);
+}
+const stripBtns = $$('button', strip);
+
+/* Claim exakt auf die Breite setzen */
+function fit() {
+  claim.style.fontSize = '';
+  claim.classList.add('measure');
+  const fs = parseFloat(getComputedStyle(claim).fontSize);
+  const w = Math.max(...$$('.ln', claim).map(l => l.getBoundingClientRect().width));
+  claim.classList.remove('measure');
+  const avail = claim.clientWidth;
+  if (w > avail) claim.style.fontSize = Math.floor(fs * avail / w * 0.96) + 'px';
+}
+
+/* Jeder Eintrag soll in eine Bildschirmhöhe abzüglich Vorschau passen, damit die nächste Zeile unten sichtbar bleibt.
+   Passt er nicht, fällt zuerst die Faktenliste weg, dann der Teaser, dann die Tags, dann das Bild, dann wird die Schrift kleiner, dann fällt die Zeile mit Bereich und Zeitraum weg, zuletzt werden die Abstände enger. */
+/* Die Startseite soll bis zur Überschrift "Der Verlauf" genau in den Bildschirm passen. Reicht die Höhe nicht, wird stufenweise enger gesetzt. */
+function heroFit() {
+  const hero = $('.hero'), steps = ['s1', 's2', 's3', 's4', 's5'];
+  hero.classList.remove(...steps);
+  const room = parseFloat(getComputedStyle(hero).minHeight) || 0;
+  for (const k of steps) {
+    if (hero.offsetHeight <= room + 1) break;
+    hero.classList.add(k);
+    if (k === 's3') claim.style.fontSize = Math.floor(parseFloat(getComputedStyle(claim).fontSize) * .76) + 'px';
+  }
+}
+
+/* Die Vorschau unten zeigt den Titel der nächsten Station vollständig: jede Station bekommt dessen Zeilenzahl (--nl), die Höhe rechnet CSS */
+function peeks() {
+  stations.forEach(({ li }, i) => {
+    const t = stations[i + 1] && $('.t', stations[i + 1].li);
+    if (!t) { li.style.removeProperty('--nl'); return; }
+    li.style.setProperty('--nl', Math.max(1, Math.round(t.offsetHeight / parseFloat(getComputedStyle(t).lineHeight))));
+  });
+}
+
+function squeeze() {
+  for (const { li } of stations) {
+    li.classList.remove('t1', 't2', 't3', 't4', 't5', 't6', 't7');
+    // Ein einzelnes langes Wort im Hook (zum Beispiel "Versorgungswirtschaft:") darf nicht über den Rand laufen: die Schrift schrumpft gerade so weit, dass es passt
+    li.style.removeProperty('--hs');
+    const avail = $('.txt', li).clientWidth, widest = Math.max(0, ...$$('.hook .w', li).map(w => w.getBoundingClientRect().width));
+    if (avail && widest > avail) li.style.setProperty('--hs', Math.max(.55, avail / widest * .985).toFixed(3));
+    const room = parseFloat(getComputedStyle(li).minHeight) || 0;
+    for (const k of ['t1', 't2', 't3', 't4', 't5', 't6', 't7']) {
+      if (li.offsetHeight <= room + 1) break;
+      li.classList.add(k);
+    }
+  }
+}
+
+const maxScroll = () => root.scrollHeight - innerHeight;
+
+/* Linie und Rastpunkte vermessen */
+function layout() {
+  const top = route.getBoundingClientRect().top;
+  const cy = el => { const r = el.getBoundingClientRect(); return r.top + r.height / 2 - top; };
+  stations.forEach((st, i) => { S[i] = Math.round(scrollY + st.li.getBoundingClientRect().top); targets[i].y = cy(st.node); });
+  FY = Math.min(maxScroll(), $('#kontakt').offsetTop);
+  PY = Math.min(FY, $('#kurzprofil').offsetTop);
+  // Die Linie beginnt an der ersten Station: davor nur ein kurzer gestrichelter Vorlauf (offen nach vorn), der ausblendet.
+  // Bei einem Bereichswechsel wechselt die Farbe der Linie auf Höhe des Bereichsnamens.
+  const y1 = targets[0].y, yN = targets[N - 1].y;
+  const run = Math.max(0, Math.min(y1 - 4, Math.round(Math.min(130, Math.max(72, innerHeight * .13)))));
+  const colour = b => `var(--b-${b})`;
+  let col = colour(stations[0].bereich), from = 0;
+  const stops = [];
+  for (const c of $$('.kick').slice(1)) {
+    const y = cy(c) - y1;
+    stops.push(`${col} ${from}px ${y}px`);
+    from = y; col = colour(c.dataset.bereich);
+  }
+  stops.push(`${col} ${from}px 100%`);
+  const bg = `linear-gradient(to bottom, ${stops.join(',')})`;
+  Object.assign(dash.style, {top: (y1 - run) + 'px', height: run + 'px'});
+  dash.style.setProperty('--dc', colour(stations[0].bereich));
+  Object.assign(line.style, {top: y1 + 'px', bottom: 'auto', height: (yN - y1) + 'px', background: bg});
+  Object.assign(lit.style, {top: y1 + 'px', background: bg});
+  lit.dataset.max = yN - y1;
+}
+
+/* Der Punkt hängt am Scroll: zwischen zwei Stationen läuft er auf der Linie voraus zur nächsten und zieht die Seite hinterher,
+   an der Rastlage sitzt er genau auf dem Knoten. Alles ergibt sich aus der Scrollposition, deshalb laufen Seite und Punkt immer synchron. */
+let lastY = -1, lead = 0, idleT = 0, near = false;
+/* Beim Scrollen ist der Punkt weg (schrumpft mit Anlauf und blendet aus), im Stillstand federt er an der Rastlage ein.
+   .rest steuert nur diese Ein- und Ausblendung, die Position folgt weiter allein der Scrollposition. */
+function settle() { idleT = 0; if (near && !root.classList.contains('lock')) token.classList.add('rest'); }
+function hideToken(wait, ms = 120) {
+  token.classList.remove('rest');
+  clearTimeout(idleT);
+  idleT = wait ? setTimeout(settle, ms) : 0;
+}
+const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+function activate(j) {
+  if (j === k) return;
+  if (k > -1) { stations[k].li.classList.remove('here'); iconOut(stations[k]); }
+  k = j;
+  if (k > -1) { stations[k].li.classList.add('here'); iconIn(stations[k]); }
+}
+function frame() {
+  fraf = 0;
+  if (root.classList.contains('lock') || !N) return;
+  const y = scrollY, vh = innerHeight;
+  if (lastY < 0) lastY = y;
+  const dy = y - lastY; lastY = y;
+  if (dy) lead += (Math.sign(dy) - lead) * .3;
+  // Segment: a ist die letzte Station, deren Rastlage oben oder darüber liegt
+  let a = -1;
+  for (let i = 0; i < N; i++) if (S[i] <= y + .5) a = i;
+  let ty;
+  if (a < 0) ty = targets[0].y;
+  else if (a >= N - 1) ty = targets[N - 1].y;
+  else {
+    const u = (y - S[a]) / (S[a + 1] - S[a]), g = u + lead * u * (1 - u);
+    ty = targets[a].y + (targets[a + 1].y - targets[a].y) * g;
+  }
+  // nächste Rastlage, Größe und Zustand des Punkts
+  let best = -1, bd = Infinity;
+  for (let i = 0; i < N; i++) { const dd = Math.abs(S[i] - y); if (dd < bd) { bd = dd; best = i; } }
+  const sc = 1 - .4 * smooth(0, vh * .22, bd);
+  token.style.transform = `translate3d(0,${ty.toFixed(1)}px,0)`;
+  token.style.setProperty('--s', sc.toFixed(3));
+  token.classList.toggle('on', bd < 8);
+  /* Sichtbar nur, wenn die Station eingerastet ist und die Seite ruht. Unterwegs und zwischen zwei Stationen bleibt der Punkt weg. */
+  near = bd < 8;
+  if (!near) hideToken(false);
+  else if (Math.abs(dy) > .3) hideToken(true);
+  else if (!idleT && !token.classList.contains('rest')) idleT = setTimeout(settle, 120);
+  lit.style.height = Math.max(0, Math.min(+lit.dataset.max || 0, ty - targets[0].y)).toFixed(1) + 'px';
+  activate(bd < vh * .3 ? best : -1);
+  qSync(y, vh);
+  // Parallax der Ebenen jeder Station (Abstand zur Rastlage, -1 bis 1)
+  if (!still()) for (let i = 0; i < N; i++) {
+    const p = (S[i] - y) / vh;
+    if (Math.abs(p) < 1.3) stations[i].li.style.setProperty('--p', p.toFixed(3));
+  }
+}
+const ask = () => { if (!fraf) fraf = requestAnimationFrame(frame); };
+function relayout() {
+  if (dlg.open || busy) return;
+  // Kopfzeile kann umbrechen: Startseite füllt genau den Rest bis zur Überschrift "Der Verlauf"
+  root.style.setProperty('--top', $('.top').offsetHeight + 'px');
+  fit(); heroFit(); peeks(); squeeze(); iconStroke(); layout(); if (!RM.matches) pxMeasure();
+  lastY = -1; frame();
+}
+addEventListener('scroll', ask, {passive: true});
+/* Das Einrasten an den Stationen übernimmt allein CSS (scroll-snap). Mausrad, Tasten, Touch und Scrollbalken bleiben beim Browser,
+   der Punkt folgt in jedem Bild der echten Scrollposition. Nur der Klick auf "Verlauf" fährt gezielt zur ersten Station. */
+for (const a of $$('a[href="#verlauf"]')) a.addEventListener('click', e => {
+  if (dlg.open || busy || !N) return;
+  e.preventDefault();
+  scrollTo(0, S[0]);
+});
+/* Schnellnavigation (auf allen Bildschirmen): ein schwebender Knopf. Gedrückt poppt ein kleines Menü auf. Mit gedrücktem Finger auf einen Eintrag ziehen
+   und loslassen springt dorthin, ein kurzer Tipp lässt das Menü offen. Per Tastatur und Screenreader ist es ein ganz normales Menü aus Knöpfen. */
+const QI = [
+  {y: '', t: 'Anfang', b: '', to: () => 0},
+  ...stations.map(s => ({y: s.years, t: s.short, b: s.bereich, to: () => snapY(s)})),
+  {y: '', t: 'Kurzprofil', b: '', to: () => PY},
+  {y: '', t: 'Kontakt', b: '', to: () => FY}
+];
+const qn = d.createElement('nav');
+qn.className = 'qn';
+qn.setAttribute('aria-label', 'Schnellnavigation');
+qn.innerHTML = `<button class="qn-b" type="button" aria-expanded="false" aria-controls="qn-m" aria-label="Schnellnavigation">
+<svg class="qs-nav" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g stroke="currentColor" stroke-width="2.2" style="fill:var(--ink)"><circle cx="12" cy="5" r="3"/><circle cx="12" cy="12" r="3" style="fill:currentColor"/><circle cx="12" cy="19" r="3"/></g></svg>
+<svg class="qs-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+<ul class="qn-m" id="qn-m">${QI.map((q, i) => `<li><button class="qi" type="button" data-q="${i}" style="--n:${QI.length - 1 - i};--bc:${q.b ? `var(--b-${q.b})` : 'var(--ink)'}">${q.y ? `<span class="qy">${q.y}</span>` : ''}<span class="qt">${q.t}</span></button></li>`).join('')}</ul>`;
+d.body.append(qn);
+/* Nach oben: kleiner Knopf über der Schnellnavigation. Bleibt bis ganz unten sichtbar; wo die Schnellnavigation ausblendet (Kontakt), rückt er an ihren Platz. */
+const qt = d.createElement('button');
+qt.type = 'button';
+qt.className = 'qup';
+qt.setAttribute('aria-label', 'Nach oben');
+qt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+d.body.append(qt);
+qt.addEventListener('click', e => {
+  qSet(false);
+  scrollTo(0, 0);
+  // Per Tastatur ausgelöst: Fokus an den Seitenanfang, damit es dort weitergeht
+  if (e.detail === 0) $('.brand').focus({preventScroll: true});
+});
+const qb = $('.qn-b', qn), qItems = $$('.qi', qn);
+let qOpen = false, qPress = false, qMoved = false, qWas = false, qx = 0, qy = 0, qy0 = 0, qHot = null, qShown = false;
+const qHit = (x, y) => { const e = d.elementFromPoint(x, y); return e && e.closest ? e.closest('.qi') : null; };
+function qHotAt(x, y) {
+  const it = qHit(x, y);
+  if (it === qHot) return;
+  if (qHot) qHot.classList.remove('hot');
+  qHot = it;
+  if (it) it.classList.add('hot');
+}
+function qSet(open) {
+  if (open === qOpen) return;
+  qOpen = open;
+  qn.classList.toggle('open', open);
+  qt.classList.toggle('show', !open && scrollY > innerHeight * .6);
+  qb.setAttribute('aria-expanded', String(open));
+  if (open) {
+    const y = scrollY, c = y >= FY - 4 ? QI.length - 1 : y >= PY - 4 ? QI.length - 2 : k > -1 ? k + 1 : 0;
+    qItems.forEach((b, i) => i === c ? b.setAttribute('aria-current', 'location') : b.removeAttribute('aria-current'));
+    qy0 = y;
+  } else qHotAt(-1, -1);
+}
+function qGo(i) {
+  qSet(false);
+  scrollTo(0, Math.max(0, Math.min(maxScroll(), QI[i].to())));
+}
+function qSync(y, vh) {
+  const show = y > vh * .35 && y < FY - vh * .6;
+  qn.classList.toggle('show', show || qOpen);
+  qt.classList.toggle('show', y > vh * .6 && !qOpen);
+  qt.classList.toggle('solo', !show && !qOpen);
+  if (show && !qShown) { qShown = true; qn.classList.add('hello'); setTimeout(() => qn.classList.remove('hello'), 4200); }
+}
+qb.addEventListener('pointerdown', e => {
+  if (e.button > 0 || dlg.open || busy) return;
+  qPress = true; qMoved = false; qWas = qOpen; qx = e.clientX; qy = e.clientY;
+  try { qb.setPointerCapture(e.pointerId); } catch (_) {}
+  qSet(true);
+});
+qb.addEventListener('pointermove', e => {
+  if (!qPress) return;
+  if (!qMoved && Math.hypot(e.clientX - qx, e.clientY - qy) > 10) qMoved = true;
+  if (qMoved) qHotAt(e.clientX, e.clientY);
+});
+function qEnd(e, cancel) {
+  if (!qPress) return;
+  qPress = false;
+  if (cancel) { qSet(false); return; }
+  const it = qMoved ? qHit(e.clientX, e.clientY) : null;
+  if (it) { qGo(+it.dataset.q); return; }
+  const el = d.elementFromPoint(e.clientX, e.clientY);
+  const onBtn = !!(el && qb.contains(el));
+  if (qMoved && !onBtn) { qSet(false); return; }   // irgendwo losgelassen: abbrechen
+  if (qWas) qSet(false);                            // zweiter Tipp schließt, der erste lässt das Menü offen
+}
+qb.addEventListener('pointerup', e => qEnd(e, false));
+qb.addEventListener('pointercancel', e => qEnd(e, true));
+qb.addEventListener('contextmenu', e => e.preventDefault());
+qb.addEventListener('click', e => { if (e.detail === 0) qSet(!qOpen); });   // Tastatur und Screenreader
+qn.addEventListener('click', e => { const it = e.target.closest && e.target.closest('.qi'); if (it) qGo(+it.dataset.q); });
+qn.addEventListener('keydown', e => {
+  if (!qOpen) return;
+  const i = qItems.indexOf(d.activeElement);
+  if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); qSet(false); qb.focus(); return; }
+  const nx = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? qItems.length - 1 : null;
+  if (nx == null) return;
+  e.preventDefault();
+  (qItems[(nx + qItems.length) % qItems.length] || qItems[0]).focus();
+});
+d.addEventListener('pointerdown', e => { if (qOpen && !qn.contains(e.target)) qSet(false); }, true);
+addEventListener('scroll', () => { if (qOpen && !qPress && Math.abs(scrollY - qy0) > 48) qSet(false); }, {passive: true});
+
+let rt;
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(relayout, 90); });
+
+/* Kamera */
+const jump = y => { root.style.scrollBehavior = 'auto'; scrollTo(0, y); root.style.scrollBehavior = ''; };
+const snapY = s => Math.max(0, Math.min(maxScroll(), S[s.i]));
+function pan(s) {
+  const to = snapY(s), dist = Math.abs(to - scrollY);
+  if (still() || dist < 2) { jump(to); return Promise.resolve(); }
+  const o = {y: scrollY};
+  return new Promise(res => G.to(o, {y: to, duration: Math.min(1, .3 + dist / 2400), ease: 'power2.inOut',
+    onUpdate: () => jump(o.y), onComplete: res}));
+}
+function geo(s) {
+  const n = s.node.getBoundingClientRect(), w = world.getBoundingClientRect();
+  const x = n.left + n.width / 2, y = n.top + n.height / 2;
+  return {x, y, r: n.width / 2, ox: x - w.left, oy: y - w.top,
+    R: Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 8};
+}
+const circ = (g, r) => `circle(${r}px at ${g.x}px ${g.y}px)`;
+const DEPTH = 2.2;
+function done() { busy = false; if (wantClose) { wantClose = false; close(); } }
+
+function scramble(text, delay) {
+  if (scr) scr.kill();
+  bigV.textContent = text;
+  if (still()) return;
+  const ch = [...text], o = {p: 0};
+  scr = G.to(o, {p: 1, duration: .75, delay, ease: 'power1.inOut',
+    onUpdate() {
+      const k = Math.floor(o.p * ch.length);
+      bigV.textContent = ch.map((c, j) => j < k || !/\d/.test(c) ? c : String(Math.random() * 10 | 0)).join('');
+    },
+    onComplete() { bigV.textContent = text; }});
+}
+
+const toH3 = n => {
+  const c = n.cloneNode(true);
+  if (c.tagName !== 'H4') return c;
+  const h = d.createElement('h3');
+  h.append(...c.childNodes);
+  return h;
+};
+function fill(i, base = .8) {
+  const s = stations[i], p = stations[i - 1], n = stations[i + 1];
+  cur = i;
+  dlg.dataset.bereich = s.bereich;
+  countEl.textContent = `${i + 1} von ${N}`;
+  bigSr.textContent = s.years;
+  bigV.textContent = s.years;
+  zoneEl.textContent = s.zone;
+  periodEl.textContent = s.dur ? `${s.period}\n${s.dur}` : s.period;
+  titleEl.textContent = s.title;
+  subEl.textContent = s.sub;
+  const kids = [...s.more.children].filter(n => !n.classList.contains('when')).map(toH3);
+  // Die Bewertung ("Mitgenommen") steht nur in der Detailansicht; sie füllt sich nach dem Öffnen
+  const rate = kids.find(n => n.classList.contains('rate'));
+  if (rate) rate.style.setProperty('--base', base + 's');
+  bodyEl.replaceChildren(...kids);
+  prevBtn.hidden = !p;
+  if (p) $('b', prevBtn).textContent = p.short;
+  $('small', nextBtn).textContent = n ? 'Früher' : 'Weiter';
+  $('b', nextBtn).textContent = n ? n.short : 'Kontakt';
+  stripBtns.forEach((b, j) => j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+}
+
+async function open(i) {
+  const s = stations[i];
+  if (!s) return;
+  if (dlg.open) { go(i); return; }
+  if (busy) return;
+  busy = true; wantClose = false;
+  root.classList.add('lock');
+  await pan(s);
+  /* Die Seite bekommt durch .lock ihre eigene Ebene. Zwei Bilder Vorlauf, damit sie fertig gezeichnet ist, bevor der Zoom startet. */
+  if (!still()) await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  fill(i);
+  sc.scrollTop = 0;
+  live.textContent = '';
+  const g = geo(s);
+  dlg.showModal();
+  setHash(s.id);
+  if (still()) {
+    if (G) G.fromTo(dlg, {opacity: 0}, {opacity: 1, duration: .2});
+    done();
+    return;
+  }
+  G.set(world, {transformOrigin: `${g.ox}px ${g.oy}px`});
+  G.set(sc, {autoAlpha: 0});
+  G.set(closeBtn, {opacity: 0});
+  G.timeline({onComplete() { G.set(ap, {clearProps: 'clipPath'}); done(); }})
+    .fromTo(ap, {clipPath: circ(g, g.r)}, {clipPath: circ(g, g.R), duration: .85, ease: 'power3.in'}, 0)
+    .to(world, {scale: DEPTH, opacity: .15, duration: .85, ease: 'power3.in'}, 0)
+    .set(sc, {autoAlpha: 1}, .7)
+    .from([countEl, mid, strip], {y: 56, opacity: 0, duration: .9, ease: 'expo.out', stagger: .07}, .7)
+    .from(main, {xPercent: 5, opacity: 0, duration: .8, ease: 'expo.out'}, .74)
+    .from([...main.children], {y: 28, opacity: 0, duration: .7, ease: 'expo.out', stagger: .04}, .8)
+    .to(closeBtn, {opacity: 1, duration: .4}, .95);
+  scramble(s.years, .72);
+}
+
+function go(i) {
+  if (!dlg.open || !stations[i] || i === cur || busy) return;
+  const dir = i > cur ? 1 : -1, had = d.activeElement;
+  setHash(stations[i].id);
+  const swap = () => {
+    fill(i, .35);
+    sc.scrollTop = 0;
+    live.textContent = `${i + 1} von ${N}: ${stations[i].title}`;
+    if (had && had.hidden) titleEl.focus({preventScroll: true});
+  };
+  if (still()) { swap(); return; }
+  busy = true;
+  const els = [mid, titleEl, subEl, bodyEl];
+  G.timeline({onComplete: done})
+    .to(els, {y: -dir * 36, opacity: 0, duration: .24, ease: 'power2.in', stagger: .02})
+    .add(() => { swap(); scramble(stations[i].years, 0); })
+    .fromTo(els, {y: dir * 48, opacity: 0}, {y: 0, opacity: 1, duration: .6, ease: 'expo.out', stagger: .05});
+}
+
+function close(after) {
+  if (!dlg.open) return;
+  if (busy) { wantClose = true; return; }
+  const s = stations[cur];
+  if (still() || !s) { dlg.close(); finish(); if (after) after(); return; }
+  busy = true;
+  hideToken(false);
+  G.set(world, {scale: 1, opacity: 1});
+  fit(); layout();
+  jump(snapY(s));
+  const g = geo(s);
+  G.set(world, {transformOrigin: `${g.ox}px ${g.oy}px`, scale: DEPTH, opacity: .15});
+  G.timeline({onComplete() { dlg.close(); finish(); if (after) after(); }})
+    .to(sc, {autoAlpha: 0, duration: .22, ease: 'power1.in'}, 0)
+    .to(closeBtn, {opacity: 0, duration: .22}, 0)
+    .fromTo(ap, {clipPath: circ(g, g.R)}, {clipPath: circ(g, g.r), duration: .75, ease: 'power3.out'}, .1)
+    .to(world, {scale: 1, opacity: 1, duration: .75, ease: 'power3.out'}, .1);
+}
+
+function finish() {
+  if (!root.classList.contains('lock')) return;
+  if (G) {
+    G.killTweensOf([world, ap, sc, closeBtn, dlg]);
+    G.set([world, ap, sc, closeBtn, dlg], {clearProps: 'all'});
+  }
+  root.classList.remove('lock');
+  clearHash();
+  const s = stations[cur];
+  cur = -1; busy = false; wantClose = false;
+  relayout();
+  hideToken(true, 160);
+  if (s) s.btn.focus({preventScroll: true});
+}
+
+function setHash(id) { try { if (location.hash !== '#' + id) location.replace('#' + id); } catch (e) {} }
+function clearHash() { try { if (byId(location.hash.slice(1)) > -1) history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+addEventListener('hashchange', () => { const i = byId(location.hash.slice(1)); if (i > -1) open(i); });
+
+function toContact() {
+  const k = $('#kontakt');
+  k.scrollIntoView({behavior: still() ? 'auto' : 'smooth'});
+  $('h2', k).focus({preventScroll: true});
+}
+
+for (const s of stations) s.btn.addEventListener('click', () => open(s.i));
+closeBtn.addEventListener('click', () => close());
+prevBtn.addEventListener('click', () => go(cur - 1));
+nextBtn.addEventListener('click', () => { if (cur < N - 1) go(cur + 1); else close(toContact); });
+dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+dlg.addEventListener('close', finish);
+/* Pfeiltasten: erst durch die Station scrollen, am Rand zur nächsten fahren */
+dlg.addEventListener('keydown', e => {
+  const down = e.key === 'ArrowDown';
+  if (!down && e.key !== 'ArrowUp') return;
+  const edge = down ? sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2 : sc.scrollTop <= 2;
+  if (!edge && !e.target.closest('.strip, .stnav')) {
+    if (!sc.contains(e.target)) { e.preventDefault(); sc.scrollBy(0, down ? 64 : -64); }
+    return;
+  }
+  e.preventDefault();
+  go(cur + (down ? 1 : -1));
+});
+
+const copy = $('.copy');
+copy.addEventListener('click', async () => {
+  const t = copy.textContent;
+  try { await navigator.clipboard.writeText(copy.dataset.copy); copy.textContent = 'Kopiert'; }
+  catch (e) { copy.textContent = 'Bitte von Hand kopieren'; }
+  setTimeout(() => { copy.textContent = t; }, 2200);
+});
+
+/* "Pixel" blinkt: Doto setzt jeden Punkt in eine Rasterzelle von 0,1 em (Spalten ab Wortanfang, Zeilen ab der Grundlinie).
+   Hinter dem Wort liegt ein kleines Bild mit genau einem Bildpunkt je Zelle, auf die Schrift beschnitten (background-clip:text, .blink).
+   Ein Takt färbt einzelne Punkte kurz in eine der Farben --px1, --px2, ... und lässt sie wieder in Tinte zurückfallen.
+   Steht still bei reduzierter Bewegung, offenem Dialog, verborgenem Tab und wenn der Startscreen nicht zu sehen ist. */
+const pxEl = $('.px'), pxCv = d.createElement('canvas'), pxCx = pxCv.getContext('2d'), pxProbe = d.createElement('i');
+const PX = {cols: 0, rows: 0, cells: [], seen: true, t: 0, cols0: []};
+const PX_TAKT = 110, PX_RATE = .035, PX_DAUER = [280, 900];
+pxProbe.setAttribute('aria-hidden', 'true');
+pxProbe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
+pxEl.append(pxProbe);
+function pxColours() {
+  const out = [];
+  for (let i = 1; i < 9; i++) {
+    const v = getComputedStyle(pxEl).getPropertyValue(`--px${i}`).trim();
+    if (!v) break;
+    pxProbe.style.color = `var(--px${i})`;
+    out.push(getComputedStyle(pxProbe).color);
+  }
+  pxProbe.style.color = 'var(--ink)';
+  return [getComputedStyle(pxProbe).color, ...out];
+}
+function pxMeasure() {
+  if (!pxCx) return;
+  const cell = parseFloat(getComputedStyle(pxEl).fontSize) * .1;
+  const r = pxEl.getBoundingClientRect(), base = pxProbe.getBoundingClientRect().top - r.top;
+  const above = Math.ceil(base / cell) + 1, cols = Math.ceil(r.width / cell) + 2, rows = above + 2;
+  if (cols !== PX.cols || rows !== PX.rows) { PX.cols = pxCv.width = cols; PX.rows = pxCv.height = rows; PX.cells = Array.from({length: cols * rows}, () => ({c: 0, until: 0})); }
+  Object.assign(pxEl.style, {backgroundSize: `${cols * cell}px ${rows * cell}px`, backgroundPosition: `0 ${base - above * cell}px`});
+  pxPaint();
+}
+function pxPaint() {
+  const pal = PX.cols0 = pxColours();
+  PX.cells.forEach((k, i) => { pxCx.fillStyle = pal[k.c] || pal[0]; pxCx.fillRect(i % PX.cols, Math.floor(i / PX.cols), 1, 1); });
+  pxEl.style.backgroundImage = `url(${pxCv.toDataURL()})`;
+  pxEl.classList.add('blink');
+}
+function pxTick() {
+  PX.t = 0;
+  if (RM.matches) { pxEl.classList.remove('blink'); return; }
+  PX.t = setTimeout(pxTick, PX_TAKT);
+  if (d.hidden || !PX.seen || root.classList.contains('lock') || !PX.cells.length) return;
+  const now = performance.now(), n = PX.cols0.length;
+  let changed = false;
+  for (const k of PX.cells) {
+    if (k.c && now > k.until) { k.c = 0; changed = true; }
+    else if (!k.c && n > 1 && Math.random() < PX_RATE) { k.c = 1 + Math.floor(Math.random() * (n - 1)); k.until = now + PX_DAUER[0] + Math.random() * (PX_DAUER[1] - PX_DAUER[0]); changed = true; }
+  }
+  if (changed) pxPaint();
+}
+function pxStart() { if (pxCx && !RM.matches && !PX.t) pxTick(); }
+if (window.IntersectionObserver) new IntersectionObserver(([e]) => { PX.seen = e.isIntersecting; }).observe($('.hero'));
+RM.addEventListener?.('change', () => { if (RM.matches) { PX.cells.forEach(k => { k.c = 0; }); pxEl.classList.remove('blink'); } else { pxMeasure(); pxStart(); } });
+
+/* Auftakt: Pixel setzen sich, das Prinzip zieht sich auf, die Linie läuft los */
+const unset = (sel, ...p) => () => { const el = $(sel); p.forEach(k => el.style.removeProperty(k)); };
+function intro() {
+  root.classList.add('go');
+  if (still()) { root.classList.add('idle'); settle(); return; }
+  G.timeline({defaults: {ease: 'expo.out'}, onComplete: () => { root.classList.add('idle'); if (!idleT) settle(); }})
+    .from('.claim .w', {yPercent: 45, autoAlpha: 0, duration: 1.1, stagger: .09}, 0)
+    .fromTo('.px', {'--dw': 100, '--rd': 100}, {'--dw': 900, '--rd': 0, duration: 1.8, ease: 'power3.out', onComplete: unset('.px', '--dw', '--rd')}, .15)
+    .fromTo('.pz', {'--w': 62, '--wg': 260}, {'--w': 112, '--wg': 800, duration: 1.7, onComplete: unset('.pz', '--w', '--wg')}, .3)
+    .from('[data-in]', {y: 18, autoAlpha: 0, duration: .9, stagger: .08}, .5)
+    .fromTo([dash, line], {clipPath: 'inset(0 0 100% 0)'}, {clipPath: 'inset(0 0 0% 0)', duration: 1.4, ease: 'power2.inOut', stagger: .3}, .35);
+}
+function start() {
+  relayout();
+  started = true;
+  intro();
+  pxStart();
+  const i = byId(location.hash.slice(1));
+  if (i > -1) setTimeout(() => open(i), still() ? 0 : 1000);
+}
+Promise.race([d.fonts ? d.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 900))]).then(start);
+if (d.fonts) {
+  d.fonts.ready.then(() => setTimeout(relayout, 60));
+  // Schriften von außen (Vorschau) kommen oft nach dem ersten Vermessen: neu einpassen, sobald sie da sind
+  d.fonts.addEventListener('loadingdone', () => setTimeout(relayout, 30));
+}
+addEventListener('load', () => setTimeout(relayout, 30));
+if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(relayout, 90); }).observe($('.hero'));
+}

@@ -1,0 +1,36 @@
+---
+permalink: /lebenslauf/index.html
+eleventyExcludeFromCollections: true
+---
+{%- set aktuell = (collections.stationen | art("beruf")) | first -%}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lebenslauf {{ site.name }}</title>
+<meta name="description" content="Lebenslauf von {{ site.name }} als Druckvorlage für das PDF">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ site.url }}">
+<link rel="stylesheet" href="../assets/css/cv.css">
+</head>
+<body>
+<header class="kopf">
+<h1>{{ site.name }}</h1>
+<p class="rolle">{{ site.jobTitle }}{% if aktuell %}, {{ aktuell.data.title }}{% endif %}</p>
+<p class="kontakt">{{ site.home }} · <a href="{{ site.url }}">{{ site.url | replace("https://", "") | replace(r/\/$/, "") }}</a>{% if not site.hinweis %} · <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}{% for l in site.links %} · <a href="{{ l.url }}">{{ l.text }}</a>{% endfor %}</p>
+<p class="stand">Stand {{ standLang }}</p>
+</header>
+<main>
+<section aria-labelledby="h-kurz">
+<h2 id="h-kurz">Kurzprofil</h2>
+<p class="lead">{{ site.lead }}</p>
+<p class="schwer"><strong>Schwerpunkte:</strong> {{ site.knowsAbout | join(" · ") }}</p>
+</section>
+<section aria-labelledby="h-werdegang">
+<h2 id="h-werdegang">Werdegang</h2>
+{%- include "kp-tabellen.njk" %}
+</section>
+</main>
+</body>
+</html>
