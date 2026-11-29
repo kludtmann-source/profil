@@ -122,7 +122,8 @@ html:not(.js) .theme{display:none}
 .st-r{width:calc(var(--sz) * .26);height:calc(var(--sz) * .186);margin-bottom:calc(var(--sz) * .045);overflow:visible}
 .st-w{font-size:calc(var(--sz) * .168)}
 .st-s{font-size:calc(var(--sz) * .118);margin:calc(var(--sz) * .012) 0}
-@media (max-width:600px){.stoerer{--sz:1.8em;top:calc(1.3em - var(--sz) / 2)}}
+/* Handy: rund 55 px tiefer als neben der zweiten Zeile (bei 412 px Breite), in em, damit es mit dem Claim skaliert */
+@media (max-width:600px){.stoerer{--sz:1.8em;top:calc(2.18em - var(--sz) / 2)}}
 @media (prefers-reduced-motion:no-preference){
 .js .stoerer{transform:rotate(-60deg) scale(0)}
 .js.idle .stoerer{transform:rotate(-14deg);transition:transform .9s cubic-bezier(.3,1.7,.45,1) .15s}
@@ -176,8 +177,10 @@ html:not(.js) .theme{display:none}
 .t{margin:0;font-size:var(--t);line-height:1.05;letter-spacing:-.02em;font-weight:750;overflow-wrap:break-word;hyphens:auto}
 /* Titel als kantige Sprechblase (Bauhaus): harte Fläche in der Farbe des Bereichs, links eine spitze Ecke zur Jahreszahl und zur Linie.
    Inaktiv nur zart getönt, aktiv, beim Zeigen und mit Fokus in voller Farbe. */
-.t{position:relative;width:fit-content;max-width:100%;margin-top:calc(-1 * var(--bt));padding:var(--bt) .32em var(--bb);background:color-mix(in oklab,var(--c) 13%,transparent);transition:color .5s,background-color .5s}
-.t::before{content:"";position:absolute;right:100%;top:0;width:.36em;height:.62em;background:inherit;clip-path:polygon(100% 0,100% 100%,0 0)}
+.t{width:fit-content;max-width:100%;margin-top:calc(-1 * var(--bt));padding:var(--bt) .32em var(--bb);background:color-mix(in oklab,var(--c) 13%,transparent);transition:color .5s,background-color .5s}
+/* Die Ecke sitzt an ihrer statischen Stelle (Anfang der Zeile) und rückt per Rand nach links oben hinaus. .t bleibt unpositioniert,
+   damit die Klickfläche des Knopfs (.go::after) weiter den ganzen Eintrag abdeckt. */
+.t::before{content:"";position:absolute;margin:calc(-1 * var(--bt)) 0 0 -.68em;width:.36em;height:.62em;background:inherit;clip-path:polygon(100% 0,100% 100%,0 0)}
 .halt:is(.here,:hover,:focus-within) .t.t{background:var(--c);color:var(--b-text)}
 .sub{margin:8px 0 0;color:var(--mut);font-weight:500}
 /* In der Vorschau unten steht nur Knoten und Headline; die Rolle kommt erst dazu, wenn die Station aktiv wird */
