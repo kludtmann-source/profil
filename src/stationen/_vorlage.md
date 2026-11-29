@@ -1,6 +1,8 @@
 ---
 # Vorlage für eine neue Station. Kopieren, nach dem Muster JJJJ-name.md benennen, ausfüllen.
 # Der Dateiname ohne Jahr wird zur Adresse der Station: 2024-beispiel.md → #beispiel
+# Englisch: gleichnamige Datei in src/en/stationen/ anlegen, nur mit den Textfeldern (learning, role, teaser, hook, facts, tags, links,
+# bei Bedarf title, place, short) und dem Fließtext. Daten, Zone, Icon und Bewertung kommen immer aus dieser Datei hier.
 learning: Was ich hier gelernt habe   # Headline im Verlauf; fehlt sie, steht dort der Arbeitgeber
 title: Firma oder Projekt      # Pflicht, erscheint klein unter der Headline
 place: Ort                     # optional

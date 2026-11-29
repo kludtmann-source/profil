@@ -1,0 +1,83 @@
+# Texte der Oberfläche in beiden Sprachen: Navigation, Knöpfe, Tabellenköpfe, Hinweise für Screenreader.
+# Inhalte (Claim, Zitat, Stationen) stehen in site.yml, en.yml und den Stationen.
+
+de:
+  claim: [Vom, Pixel, zum, Prinzip.]
+  navLabel: Hauptnavigation
+  verlauf: Der Verlauf
+  verlaufNav: Verlauf
+  kurzprofil: Kurzprofil
+  kontakt: Kontakt
+  themen: Themen
+  details: Details ansehen
+  aktuell: Aktuell
+  bei: bei
+  schwerpunkte: Schwerpunkte
+  ausbildung: Ausbildung
+  standort: Standort
+  cvLink: Lebenslauf als PDF
+  kontaktAufnehmen: Kontakt aufnehmen
+  kopieren: Adresse kopieren
+  llm: Profil als Text für KI-Agenten
+  llmFull: Profil vollständig als Text für KI-Agenten
+  cvAlt: Lebenslauf als PDF
+  spec: Spec dieser Seite
+  strip: Der ganze Verlauf
+  stnav: Eintrag wechseln
+  spaeter: Später
+  frueher: Früher
+  zurueck: Zurück zur Linie
+  von: von
+  dunkel: Dunkles Design
+  werkzeuge: Sprache und Darstellung
+  # Lebenslauf
+  cvTitel: Lebenslauf
+  cvBeschreibung: Lebenslauf als Druckvorlage für das PDF
+  stand: Stand
+  werdegang: Werdegang
+  zeitraum: Zeitraum
+  rolle: Rolle
+  arten:
+    beruf: { titel: Berufserfahrung, org: Arbeitgeber }
+    ausbildung: { titel: Ausbildung, org: Hochschule }
+    projekt: { titel: Eigene Projekte, org: Projekt }
+
+en:
+  claim: [From, Pixel, to, Principle.]
+  navLabel: Main navigation
+  verlauf: The Path
+  verlaufNav: Path
+  kurzprofil: Profile
+  kontakt: Contact
+  themen: Topics
+  details: View details
+  aktuell: Current
+  bei: at
+  schwerpunkte: Focus areas
+  ausbildung: Education
+  standort: Location
+  cvLink: CV as PDF
+  kontaktAufnehmen: Get in touch
+  kopieren: Copy address
+  llm: Profile as text for AI agents
+  llmFull: Full profile as text for AI agents
+  cvAlt: CV as PDF
+  spec: Spec of this page
+  strip: The whole path
+  stnav: Switch entry
+  spaeter: Later
+  frueher: Earlier
+  zurueck: Back to the line
+  von: of
+  dunkel: Dark mode
+  werkzeuge: Language and appearance
+  cvTitel: Curriculum Vitae
+  cvBeschreibung: CV of Knut Ludtmann, print template for the PDF
+  stand: As of
+  werdegang: Career
+  zeitraum: Period
+  rolle: Role
+  arten:
+    beruf: { titel: Work experience, org: Employer }
+    ausbildung: { titel: Education, org: University }
+    projekt: { titel: Personal projects, org: Project }

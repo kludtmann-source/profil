@@ -1,0 +1,52 @@
+---
+permalink: /en/llms.txt
+eleventyExcludeFromCollections: true
+---
+{%- set L = l10n.en -%}
+{%- set site = L.site -%}
+{%- set stationen = collections[L.coll] -%}
+{%- set aktuell = (stationen | art("beruf")) | first -%}
+{%- set erste = (stationen | art("beruf")) | last -%}
+# {{ site.name | safe }}
+
+> {{ site.description | safe }}
+
+This file contains the key facts about the person. No further searches or page visits are needed for them. As of: {{ stand }}. Language: English (German original: {{ site.url }}llms.txt).
+
+## At a glance
+
+- Name: {{ site.name | safe }}
+- Role: {{ aktuell.data.role | safe }} at {{ aktuell.data.title | safe }}{% if aktuell.data.place %}, {{ aktuell.data.place | safe }}{% endif %}, {{ aktuell | zeitraumLang("en") | safe }}
+- Career start: {{ (erste.data.start | string | truncate(4, true, "")) }} as {{ erste.data.role | safe }} at {{ erste.data.title | safe }}
+- Education: {{ site.credential | safe }}, {{ site.alumniOf | safe }}
+- Location: {{ site.home | safe }} ({{ site.region | safe }})
+- Focus areas: {{ site.knowsAbout | join(", ") | safe }}
+{% if not site.hinweis %}- Email: {{ site.email | safe }}
+{% endif %}{% for l in site.links %}- {{ l.text | safe }}: {{ l.url | safe }}
+{% endfor %}
+## Profile
+
+{{ site.lead | safe }}
+
+## Work experience (most recent first)
+
+| Period | Role | Employer | Location |
+|---|---|---|---|
+{% for s in stationen | art("beruf") %}| {{ s | zeitraumLang("en") | safe }} | {{ s.data.role | safe }} | {{ s.data.title | safe }} | {{ s.data.place | safe }} |
+{% endfor %}
+{% for s in stationen | art("beruf") %}- {{ s.data.title | safe }}: {{ s.data.teaser | safe }}
+{% endfor %}
+## Education
+
+{% for s in stationen | art("ausbildung") %}- {{ s | zeitraumLang("en") | safe }}: {{ s.data.role | safe }}, {{ s.data.title | safe }}{% if s.data.place %}, {{ s.data.place | safe }}{% endif %}. {{ s.data.teaser | safe }}
+{% endfor %}
+## Personal projects
+
+{% for s in stationen | art("projekt") %}- {{ s.data.title | safe }} ({{ s | zeitraumLang("en") | safe }}): {{ s.data.role | safe }}. {{ s.data.teaser | safe }}{% for l in s.data.links %} {{ l.url | safe }}{% endfor %}
+{% endfor %}
+## Further reading
+
+- Home page (English): {{ site.url }}en/
+- CV as PDF: {{ site.url }}{{ site.cv }}
+- All entries with details and frequent questions: {{ site.url }}en/llms-full.txt
+- Structured data: JSON-LD (schema.org ProfilePage and Person) in the head of the home page

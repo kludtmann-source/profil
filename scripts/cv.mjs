@@ -1,4 +1,4 @@
-// Erzeugt aus _site/lebenslauf/ das PDF des Lebenslaufs (getaggt, mit Lesezeichen) und legt es neben die Seite.
+// Erzeugt aus _site/lebenslauf/ und _site/en/lebenslauf/ die PDFs des Lebenslaufs (getaggt, mit Lesezeichen) und legt sie ins Wurzelverzeichnis.
 // Braucht einen Chrome oder Chromium. Auf GitHub-Runnern ist Google Chrome vorinstalliert, lokal reicht ein normaler Chrome.
 // Fehlt der Browser, bricht der Build in CI ab (sonst wäre der Download-Link tot), lokal gibt es nur eine Warnung.
 import { readFileSync, existsSync, statSync } from "node:fs";
@@ -8,15 +8,18 @@ import { load } from "js-yaml";
 import { chromium } from "playwright-core";
 
 const site = load(readFileSync("src/_data/site.yml", "utf8"));
-const quelle = resolve("_site/lebenslauf/index.html");
-const ziel = resolve("_site", site.cv);
+const en = load(readFileSync("src/_data/en.yml", "utf8"));
+const fassungen = [
+  { quelle: resolve("_site/lebenslauf/index.html"), datei: site.cv },
+  { quelle: resolve("_site/en/lebenslauf/index.html"), datei: en.site?.cv || "Knut-Ludtmann-CV.pdf" }
+];
 const streng = Boolean(process.env.CI);
 
 function ende(msg) {
   console.error(`[cv] ${msg}`);
   process.exit(streng ? 1 : 0);
 }
-if (!existsSync(quelle)) ende("_site/lebenslauf/index.html fehlt. Erst npm run build ausführen.");
+for (const f of fassungen) if (!existsSync(f.quelle)) ende(`${f.quelle} fehlt. Erst npm run build ausführen.`);
 
 const kandidaten = [
   process.env.CHROME_PATH,
@@ -34,10 +37,13 @@ try {
 }
 try {
   const seite = await browser.newPage();
-  await seite.goto(pathToFileURL(quelle).href, { waitUntil: "load" });
-  await seite.evaluate(() => document.fonts.ready);
-  await seite.pdf({ path: ziel, preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
-  console.log(`[cv] ${site.cv} geschrieben (${Math.round(statSync(ziel).size / 1024)} KB)`);
+  for (const f of fassungen) {
+    const ziel = resolve("_site", f.datei);
+    await seite.goto(pathToFileURL(f.quelle).href, { waitUntil: "load" });
+    await seite.evaluate(() => document.fonts.ready);
+    await seite.pdf({ path: ziel, preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
+    console.log(`[cv] ${f.datei} geschrieben (${Math.round(statSync(ziel).size / 1024)} KB)`);
+  }
 } finally {
   await browser.close();
 }

@@ -3,9 +3,13 @@ permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>{{ site.url }}</loc><lastmod>{{ stand }}</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>{{ site.url }}</loc><lastmod>{{ stand }}</lastmod><xhtml:link rel="alternate" hreflang="de" href="{{ site.url }}"/><xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}en/"/></url>
+  <url><loc>{{ site.url }}en/</loc><lastmod>{{ stand }}</lastmod><xhtml:link rel="alternate" hreflang="de" href="{{ site.url }}"/><xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}en/"/></url>
   <url><loc>{{ site.url }}llms.txt</loc><lastmod>{{ stand }}</lastmod></url>
   <url><loc>{{ site.url }}llms-full.txt</loc><lastmod>{{ stand }}</lastmod></url>
+  <url><loc>{{ site.url }}en/llms.txt</loc><lastmod>{{ stand }}</lastmod></url>
+  <url><loc>{{ site.url }}en/llms-full.txt</loc><lastmod>{{ stand }}</lastmod></url>
   <url><loc>{{ site.url }}{{ site.cv }}</loc><lastmod>{{ stand }}</lastmod></url>
+  <url><loc>{{ site.url }}{{ l10n.en.site.cv }}</loc><lastmod>{{ stand }}</lastmod></url>
 </urlset>

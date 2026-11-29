@@ -4,6 +4,28 @@ const $ = (s, c = d) => c.querySelector(s);
 const $$ = (s, c = d) => [...c.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 const still = () => !G || RM.matches;
+/* Texte, die erst im Script entstehen. Alles andere kommt aus dem HTML der jeweiligen Sprache (src/_data/ui.yml). */
+const TX = root.lang === 'en'
+  ? {qn: 'Quick navigation', anfang: 'Top', kp: 'Profile', kontakt: 'Contact', hoch: 'Back to top', von: 'of', frueher: 'Earlier', weiter: 'Next', kopiert: 'Copied', hand: 'Please copy by hand'}
+  : {qn: 'Schnellnavigation', anfang: 'Anfang', kp: 'Kurzprofil', kontakt: 'Kontakt', hoch: 'Nach oben', von: 'von', frueher: 'Früher', weiter: 'Weiter', kopiert: 'Kopiert', hand: 'Bitte von Hand kopieren'};
+
+/* Hell und dunkel: ohne eigene Wahl gilt das System. Der Schalter setzt data-theme auf html und merkt sich die Wahl;
+   entspricht sie wieder dem System, wird sie vergessen, damit die Seite dem System weiter folgt. aria-pressed heißt: dunkel. */
+const darkQ = matchMedia('(prefers-color-scheme: dark)'), themeBtn = $('.theme');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : darkQ.matches;
+let themeHook = () => {};
+const themeSync = () => { themeBtn?.setAttribute('aria-pressed', String(isDark())); themeHook(); };
+function themeSet(dark) {
+  const apply = () => {
+    if (dark === darkQ.matches) { delete root.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
+    else { root.dataset.theme = dark ? 'dark' : 'light'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {} }
+    themeSync();
+  };
+  if (d.startViewTransition && !RM.matches) d.startViewTransition(apply); else apply();
+}
+themeBtn?.addEventListener('click', () => themeSet(!isDark()));
+darkQ.addEventListener?.('change', themeSync);
+themeSync();
 
 const world = $('#world'), claim = $('.claim'), route = $('.route');
 const line = $('.line'), lit = $('.lit'), dash = $('.dash'), token = $('.token');
@@ -280,15 +302,15 @@ for (const a of $$('a[href="#verlauf"]')) a.addEventListener('click', e => {
 /* Schnellnavigation (auf allen Bildschirmen): ein schwebender Knopf. Gedrückt poppt ein kleines Menü auf. Mit gedrücktem Finger auf einen Eintrag ziehen
    und loslassen springt dorthin, ein kurzer Tipp lässt das Menü offen. Per Tastatur und Screenreader ist es ein ganz normales Menü aus Knöpfen. */
 const QI = [
-  {y: '', t: 'Anfang', b: '', to: () => 0},
+  {y: '', t: TX.anfang, b: '', to: () => 0},
   ...stations.map(s => ({y: s.years, t: s.short, b: s.bereich, to: () => snapY(s)})),
-  {y: '', t: 'Kurzprofil', b: '', to: () => PY},
-  {y: '', t: 'Kontakt', b: '', to: () => FY}
+  {y: '', t: TX.kp, b: '', to: () => PY},
+  {y: '', t: TX.kontakt, b: '', to: () => FY}
 ];
 const qn = d.createElement('nav');
 qn.className = 'qn';
-qn.setAttribute('aria-label', 'Schnellnavigation');
-qn.innerHTML = `<button class="qn-b" type="button" aria-expanded="false" aria-controls="qn-m" aria-label="Schnellnavigation">
+qn.setAttribute('aria-label', TX.qn);
+qn.innerHTML = `<button class="qn-b" type="button" aria-expanded="false" aria-controls="qn-m" aria-label="${TX.qn}">
 <svg class="qs-nav" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g stroke="currentColor" stroke-width="2.2" style="fill:var(--ink)"><circle cx="12" cy="5" r="3"/><circle cx="12" cy="12" r="3" style="fill:currentColor"/><circle cx="12" cy="19" r="3"/></g></svg>
 <svg class="qs-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <ul class="qn-m" id="qn-m">${QI.map((q, i) => `<li><button class="qi" type="button" data-q="${i}" style="--n:${QI.length - 1 - i};--bc:${q.b ? `var(--b-${q.b})` : 'var(--ink)'}">${q.y ? `<span class="qy">${q.y}</span>` : ''}<span class="qt">${q.t}</span></button></li>`).join('')}</ul>`;
@@ -297,7 +319,7 @@ d.body.append(qn);
 const qt = d.createElement('button');
 qt.type = 'button';
 qt.className = 'qup';
-qt.setAttribute('aria-label', 'Nach oben');
+qt.setAttribute('aria-label', TX.hoch);
 qt.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 d.body.append(qt);
 qt.addEventListener('click', e => {
@@ -425,7 +447,7 @@ function fill(i, base = .8) {
   const s = stations[i], p = stations[i - 1], n = stations[i + 1];
   cur = i;
   dlg.dataset.bereich = s.bereich;
-  countEl.textContent = `${i + 1} von ${N}`;
+  countEl.textContent = `${i + 1} ${TX.von} ${N}`;
   bigSr.textContent = s.years;
   bigV.textContent = s.years;
   zoneEl.textContent = s.zone;
@@ -439,8 +461,8 @@ function fill(i, base = .8) {
   bodyEl.replaceChildren(...kids);
   prevBtn.hidden = !p;
   if (p) $('b', prevBtn).textContent = p.short;
-  $('small', nextBtn).textContent = n ? 'Früher' : 'Weiter';
-  $('b', nextBtn).textContent = n ? n.short : 'Kontakt';
+  $('small', nextBtn).textContent = n ? TX.frueher : TX.weiter;
+  $('b', nextBtn).textContent = n ? n.short : TX.kontakt;
   stripBtns.forEach((b, j) => j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
 }
 
@@ -486,7 +508,7 @@ function go(i) {
   const swap = () => {
     fill(i, .35);
     sc.scrollTop = 0;
-    live.textContent = `${i + 1} von ${N}: ${stations[i].title}`;
+    live.textContent = `${i + 1} ${TX.von} ${N}: ${stations[i].title}`;
     if (had && had.hidden) titleEl.focus({preventScroll: true});
   };
   if (still()) { swap(); return; }
@@ -564,8 +586,8 @@ dlg.addEventListener('keydown', e => {
 const copy = $('.copy');
 copy.addEventListener('click', async () => {
   const t = copy.textContent;
-  try { await navigator.clipboard.writeText(copy.dataset.copy); copy.textContent = 'Kopiert'; }
-  catch (e) { copy.textContent = 'Bitte von Hand kopieren'; }
+  try { await navigator.clipboard.writeText(copy.dataset.copy); copy.textContent = TX.kopiert; }
+  catch (e) { copy.textContent = TX.hand; }
   setTimeout(() => { copy.textContent = t; }, 2200);
 });
 
@@ -619,6 +641,7 @@ function pxTick() {
   if (changed) pxPaint();
 }
 function pxStart() { if (pxCx && !RM.matches && !PX.t) pxTick(); }
+themeHook = () => { if (PX.cells.length && pxEl.classList.contains('blink')) pxPaint(); };
 if (window.IntersectionObserver) new IntersectionObserver(([e]) => { PX.seen = e.isIntersecting; }).observe($('.hero'));
 RM.addEventListener?.('change', () => { if (RM.matches) { PX.cells.forEach(k => { k.c = 0; }); pxEl.classList.remove('blink'); } else { pxMeasure(); pxStart(); } });
 

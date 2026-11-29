@@ -1,0 +1,37 @@
+{#- Lebenslauf in einer Sprache, Druckvorlage für das PDF (scripts/cv.mjs). Eingebunden von src/lebenslauf.njk und src/en/lebenslauf.njk. -#}
+{%- set L = l10n[lang] %}
+{%- set site = L.site %}
+{%- set T = L.t %}
+{%- set stationen = collections[L.coll] %}
+{%- set aktuell = (stationen | art("beruf")) | first -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ T.cvTitel }} {{ site.name }}</title>
+<meta name="description" content="{{ T.cvBeschreibung }}">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ site.url }}{{ L.path }}">
+<link rel="stylesheet" href="{{ L.rel }}../assets/css/cv.css">
+</head>
+<body>
+<header class="kopf">
+<h1>{{ site.name }}</h1>
+<p class="rolle">{{ site.jobTitle }}{% if aktuell %}, {{ aktuell.data.title }}{% endif %}</p>
+<p class="kontakt">{{ site.home }} · <a href="{{ site.url }}{{ L.path }}">{{ (site.url + L.path) | replace("https://", "") | replace(r/\/$/, "") }}</a>{% if not site.hinweis %} · <a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}{% for l in site.links %} · <a href="{{ l.url }}">{{ l.text }}</a>{% endfor %}</p>
+<p class="stand">{{ T.stand }} {{ standLangEn if lang == "en" else standLang }}</p>
+</header>
+<main>
+<section aria-labelledby="h-kurz">
+<h2 id="h-kurz">{{ T.kurzprofil }}</h2>
+<p class="lead">{{ site.lead }}</p>
+<p class="schwer"><strong>{{ T.schwerpunkte }}:</strong> {{ site.knowsAbout | join(" · ") }}</p>
+</section>
+<section aria-labelledby="h-werdegang">
+<h2 id="h-werdegang">{{ T.werdegang }}</h2>
+{%- include "kp-tabellen.njk" %}
+</section>
+</main>
+</body>
+</html>

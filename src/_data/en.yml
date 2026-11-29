@@ -1,0 +1,61 @@
+# English version: everything not listed here comes from site.yml, skala.yml (German).
+# The English stations live in src/en/stationen/ (same file name as the German one).
+# ENTWURF, bitte prüfen: Übersetzung von Claude
+
+site:
+  description: Knut Ludtmann, UI Design Engineer. Design systems, DTCG token architecture, accessibility and agentic development. The path from pixel to principle.
+  pageName: Profile
+  cvName: CV (PDF)
+  quote: "A mock shows what something looks like, not what it is. Now that agents help build, quality comes from somewhere else: from rules, skills and checks that live in the code."
+  role: UI Design Engineer at SIGNAL IDUNA
+  home: At home between Dortmund and Münster, Germany
+  lead: Since 2008 I have worked where design turns into code, from campaigns and an online shop for 28 markets to enterprise platforms in SAP and insurance. Today I build design systems and the rules by which teams and their AI agents build accessible interfaces.
+  bereiche:
+    ich: Personal
+    arbeit: Work
+  zones:
+    gestaltung: Design
+    code: Code
+    system: Systems
+  cv: Knut-Ludtmann-CV.pdf
+  hinweis: The email address is still a placeholder.
+  credential: Diplom-Designer (FH), degree in media design
+  region: North Rhine-Westphalia
+  knowsAbout:
+    - Design systems
+    - Design tokens (DTCG)
+    - Accessibility
+    - Front-end architecture
+    - Angular
+    - DesignOps
+    - Agentic software development
+    - Model Context Protocol
+
+skala:
+  titel: Takeaways
+  erklaerung: What I took away from this role, from 0 to 5
+  dimensionen:
+    - key: resilienz
+      label: Resilience
+    - key: handwerk
+      label: Craft
+    - key: systemdenken
+      label: Systems thinking
+    - key: haltung
+      label: Stance
+
+spec:
+  - term: Goal
+    text: Show who I am in ten seconds. Every entry is one click away.
+  - term: Content
+    text: Every entry is a Markdown file with front matter, the English text sits in a translation file next to it. Eleventy builds a static page from it, in German and English.
+  - term: Interaction
+    text: Each entry fills the screen and snaps to the top, the next one peeks out at the bottom. As soon as you scroll, the dot shrinks away with a small wind-up and stays invisible in transit. When the next entry snaps in, it springs back there and becomes a button, the other entries step back. With reduced motion it appears without the spring, only at a snapped entry. The colour changes between the areas Personal and Work. Snapping is pure CSS (scroll-snap), mouse wheel, keys and touch stay with the browser. A button floats at the bottom right. Pressing it opens a small menu; drag your finger onto an entry and let go to jump there, a short tap keeps the menu open. Click, Enter or Space starts the camera move, in the detail view arrow up and down switches entries, Escape leads back. Every entry has its own address, for example #cronos.
+  - term: Appearance
+    text: Light and dark follow the system setting. The switch at the top overrides it and remembers the choice. DE and EN switch the language, the other version starts at the top.
+  - term: Accessibility
+    text: Native dialog element with focus management, contrast according to WCAG 2.2 AA in both colour schemes, touch targets of at least 44 pixels. With reduced motion a crossfade replaces the camera move and snapping becomes loose.
+  - term: For agents
+    text: All facts are already in the delivered HTML, including the profile and career as tables. Plus structured data following schema.org (ProfilePage and Person with roles), an llms.txt as a summary, an llms-full.txt with all entries and frequent questions, and the CV as a tagged PDF. No content lives only in the script.
+  - term: Technology
+    text: Eleventy 3, GSAP 3.13, fonts Archivo and Doto self-hosted. No tracking, no requests to third parties.

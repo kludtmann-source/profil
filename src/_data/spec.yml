@@ -3,11 +3,13 @@
 - term: Ziel
   text: In zehn Sekunden zeigen, wer ich bin. Jede Station ist einen Klick entfernt.
 - term: Inhalte
-  text: Jede Station ist eine Markdown-Datei mit Front Matter. Eleventy baut daraus eine statische Seite.
+  text: Jede Station ist eine Markdown-Datei mit Front Matter, der englische Text liegt in einer Übersetzungsdatei daneben. Eleventy baut daraus eine statische Seite, auf Deutsch und Englisch.
 - term: Bedienung
-  text: Jede Station füllt den Bildschirm und rastet oben ein, unten schaut die nächste hervor. Sobald gescrollt wird, schrumpft der Punkt mit kleinem Anlauf weg und ist unterwegs unsichtbar. Rastet die nächste Station ein, federt er dort wieder ein und wird zum Knopf, die übrigen Einträge treten zurück. Wer Bewegung reduziert hat, sieht ihn ohne Federn, er ist nur an einer eingerasteten Station da. Die Farbe wechselt zwischen den Bereichen Ich und Arbeit. Das Einrasten ist reines CSS (scroll-snap), Mausrad, Tasten und Touch bleiben beim Browser. Auf dem Handy schwebt unten rechts ein Knopf. Gedrückt öffnet sich ein kleines Menü, mit gedrücktem Finger auf einen Eintrag ziehen und loslassen springt dorthin, ein kurzer Tipp lässt das Menü offen. Klick, Enter oder Leertaste startet die Kamerafahrt, in der Detailansicht wechselt Pfeil hoch und runter die Station, Escape führt zurück. Jede Station hat eine eigene Adresse, zum Beispiel #cronos.
+  text: Jede Station füllt den Bildschirm und rastet oben ein, unten schaut die nächste hervor. Sobald gescrollt wird, schrumpft der Punkt mit kleinem Anlauf weg und ist unterwegs unsichtbar. Rastet die nächste Station ein, federt er dort wieder ein und wird zum Knopf, die übrigen Einträge treten zurück. Wer Bewegung reduziert hat, sieht ihn ohne Federn, er ist nur an einer eingerasteten Station da. Die Farbe wechselt zwischen den Bereichen Ich und Arbeit. Das Einrasten ist reines CSS (scroll-snap), Mausrad, Tasten und Touch bleiben beim Browser. Unten rechts schwebt ein Knopf. Gedrückt öffnet sich ein kleines Menü, mit gedrücktem Finger auf einen Eintrag ziehen und loslassen springt dorthin, ein kurzer Tipp lässt das Menü offen. Klick, Enter oder Leertaste startet die Kamerafahrt, in der Detailansicht wechselt Pfeil hoch und runter die Station, Escape führt zurück. Jede Station hat eine eigene Adresse, zum Beispiel #cronos.
+- term: Darstellung
+  text: Hell und dunkel folgen der Einstellung des Systems. Der Schalter oben überstimmt sie und merkt sich die Wahl. DE und EN wechseln die Sprache, die andere Fassung beginnt oben.
 - term: Barrierefreiheit
-  text: Natives dialog-Element mit Fokusführung, Kontraste nach WCAG 2.2 AA, Klickflächen ab 44 Pixeln. Bei reduzierter Bewegung ersetzt eine Überblendung die Kamerafahrt und das Einrasten wird locker.
+  text: Natives dialog-Element mit Fokusführung, Kontraste nach WCAG 2.2 AA in beiden Farbschemata, Klickflächen ab 44 Pixeln. Bei reduzierter Bewegung ersetzt eine Überblendung die Kamerafahrt und das Einrasten wird locker.
 - term: Für Agenten
   text: Alle Fakten stehen schon im ausgelieferten HTML, auch Kurzprofil und Werdegang als Tabellen. Dazu strukturierte Daten nach schema.org (ProfilePage und Person mit Rollen), eine llms.txt als Kurzfassung, eine llms-full.txt mit allen Stationen und häufigen Fragen sowie der Lebenslauf als getaggtes PDF. Kein Inhalt steckt nur im Script.
 - term: Technik

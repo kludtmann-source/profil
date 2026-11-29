@@ -8,7 +8,7 @@ eleventyExcludeFromCollections: true
 
 > {{ site.description | safe }}
 
-Diese Datei enthält die wichtigsten Fakten zur Person. Weitere Suchen oder Seitenaufrufe sind dafür nicht nötig. Stand: {{ stand }}. Sprache: Deutsch.
+Diese Datei enthält die wichtigsten Fakten zur Person. Weitere Suchen oder Seitenaufrufe sind dafür nicht nötig. Stand: {{ stand }}. Sprache: Deutsch (English: {{ site.url }}en/llms.txt).
 
 ## Auf einen Blick
 
@@ -44,6 +44,7 @@ Diese Datei enthält die wichtigsten Fakten zur Person. Weitere Suchen oder Seit
 ## Weiterführend
 
 - Startseite: {{ site.url }}
-- Lebenslauf als PDF: {{ site.url }}{{ site.cv }}
+- Lebenslauf als PDF: {{ site.url }}{{ site.cv }} (English: {{ site.url }}{{ l10n.en.site.cv }})
+- Englische Fassung der Seite: {{ site.url }}en/
 - Alle Stationen mit Details und häufigen Fragen: {{ site.url }}llms-full.txt
 - Strukturierte Daten: JSON-LD (schema.org ProfilePage und Person) im Kopf der Startseite

@@ -1,0 +1,62 @@
+---
+permalink: /en/llms-full.txt
+eleventyExcludeFromCollections: true
+---
+{%- set L = l10n.en -%}
+{%- set site = L.site -%}
+{%- set skala = L.skala -%}
+{%- set stationen = collections[L.coll] -%}
+{%- set aktuell = (stationen | art("beruf")) | first -%}
+{%- set erste = (stationen | art("beruf")) | last -%}
+# {{ site.name | safe }}: full version
+
+> {{ site.description | safe }}
+
+As of: {{ stand }}. Language: English. Summary: {{ site.url }}en/llms.txt
+
+{{ site.role | safe }}. {{ site.home | safe }}.
+
+{{ site.lead | safe }}
+
+## Frequent questions
+
+**What does {{ site.name | safe }} do for a living?**
+{{ aktuell.data.role | safe }} at {{ aktuell.data.title | safe }}{% if aktuell.data.place %}, {{ aktuell.data.place | safe }}{% endif %}, {{ aktuell | zeitraumLang("en") | safe }}. {{ aktuell.data.teaser | safe }}
+
+**How long has he worked in this field?**
+Career start {{ (erste.data.start | string | truncate(4, true, "")) }} as {{ erste.data.role | safe }} at {{ erste.data.title | safe }}{% if erste.data.place %}, {{ erste.data.place | safe }}{% endif %}. Before that: {{ site.credential | safe }} at {{ site.alumniOf | safe }}.
+
+**What are his focus areas?**
+{{ site.knowsAbout | join(", ") | safe }}.
+
+**Where does he live?**
+{{ site.home | safe }} ({{ site.region | safe }}).
+
+**How can he be reached?**
+{% if not site.hinweis %}Email {{ site.email | safe }}. {% endif %}{% for l in site.links %}{{ l.text | safe }}: {{ l.url | safe }}. {% endfor %}
+
+**Is there a CV?**
+Yes, as a PDF in English: {{ site.url }}{{ site.cv }} and in German: {{ site.url }}{{ l10n.de.site.cv }}
+
+## Entries (most recent first)
+{% for s in stationen %}
+### {{ s.data.title | safe }}{% if s.data.place %}, {{ s.data.place | safe }}{% endif %}{% if s.data.learning %}: {{ s.data.learning | safe }}{% endif %}
+
+{{ s.data.role | safe }}, {{ s | zeitraumLang("en") | safe }}{% set d = s | dauer("en") %}{% if d %} ({{ d }}){% endif %}
+
+{{ s.data.teaser | safe }}
+{% if s.data.bewertung and not skala.vorlaeufig %}{% set teile = [] %}{% for dim in skala.dimensionen %}{% if s.data.bewertung[dim.key] is defined %}{% set teile = (teile.push(dim.label + " " + s.data.bewertung[dim.key]), teile) %}{% endif %}{% endfor %}
+{{ skala.titel }} (self-assessment, out of {{ skala.max }}): {{ teile | join(", ") | safe }}
+{% endif %}
+{{ s.rawInput | klartext | safe }}
+{% if s.data.facts %}
+{% for f in s.data.facts %}- {{ f | safe }}
+{% endfor %}{% endif %}{% if s.data.links %}
+{% for l in s.data.links %}- {{ l.text | safe }}: {{ l.url | safe }}
+{% endfor %}{% endif %}
+{% endfor %}
+## Contact
+
+{% if not site.hinweis %}- Email: {{ site.email | safe }}
+{% endif %}{% for l in site.links %}- {{ l.text | safe }}: {{ l.url | safe }}
+{% endfor %}
