@@ -33,7 +33,8 @@
 <main>
 {# Der Claim ist Gestaltung: "Pixel" läuft in Punktmatrix, "Prinzip." zieht sich über die Breitenachse auf #}
 <section class="wrap hero" aria-labelledby="claim">
-<h1 class="claim" id="claim"><span class="sr">{{ site.name }}: </span><span class="ln"><span class="w">{{ T.claim[0] }}</span> <span class="w px">{{ T.claim[1] }}</span></span> <span class="ln"><span class="w">{{ T.claim[2] }}</span> <span class="w pz">{{ T.claim[3] }}</span></span></h1>
+<h1 class="claim" id="claim"><span class="sr">{{ site.name }}: </span><span class="ln"><span class="w">{{ T.claim[0] }}</span> <span class="w px">{{ T.claim[1] }}</span></span> <span class="ln"><span class="w">{{ T.claim[2] }}</span> <span class="w pz">{{ T.claim[3] }}</span></span>{#- Störer: augenzwinkernd, "Commodity" wie bei Vitruv (Firmness, Commodity and Delight). Hängt am Claim und wächst mit ihm; für Screenreader steht der Satz unter der Überschrift. #}<span class="stoerer" aria-hidden="true"><span class="st-i">I</span><svg class="st-h" viewBox="0 0 24 24" focusable="false"><path d="M12 21 3.2 12.2A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 8.8 6.6Z"/></svg><span class="st-c">Commodity</span></span></h1>
+<p class="sr" lang="en">I love Commodity</p>
 <div class="intro">
 <p class="quote" data-in>{{ site.quote }}</p>
 <div class="who" data-in>

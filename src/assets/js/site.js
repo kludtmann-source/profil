@@ -320,39 +320,54 @@ for (const a of $$('a[href="#verlauf"]')) a.addEventListener('click', e => {
   hop(S[0]);
 });
 /* Weite Sprünge (Schnellnavigation, Nach oben, Links auf Abschnitte): statt durch den ganzen Verlauf zu rollen,
-   blendet der Inhalt kurz aus und wird leicht unscharf. Unsichtbar springt die Seite bis kurz vor das Ziel,
-   die letzte kurze Strecke (HOP_ANLAUF Bildschirmhöhen) rollt mit dem Smooth-Scrolling des Browsers (CSS scroll-behavior) hinein.
-   Deckkraft und Schärfe hängen dabei direkt an der Scrollposition (--hp von 0 bis 1): der Inhalt blendet genau so ein, wie er hereinrollt.
-   Wege unter anderthalb Bildschirmhöhen rollen wie gewohnt smooth. Bei reduzierter Bewegung wird nur gesprungen. */
-const HOP_WEIT = 1.5, HOP_AUS = 170, HOP_ANLAUF = .3;
-let hopT = 0, hopN = 0, hopFrom = 0, hopTo = 0;
-const hopEnd = () => { clearTimeout(hopT); hopN++; root.classList.remove('hop', 'hop-in'); root.style.removeProperty('--hp'); };
+   rollt der Inhalt ein kurzes Stück in Sprungrichtung los und blendet dabei aus (leicht unscharf). Unsichtbar springt die Seite
+   bis kurz vor das Ziel, und die letzte Strecke rollt wieder hinein. Beide Stücke (HOP_ANLAUF Bildschirmhöhen) nutzen das
+   Smooth-Scrolling des Browsers. Deckkraft und Schärfe hängen direkt an der Scrollposition (--hp von 1 bis 0 und zurück):
+   der Inhalt blendet genau so aus und ein, wie er rollt. Wege unter anderthalb Bildschirmhöhen rollen wie gewohnt smooth.
+   Bei reduzierter Bewegung wird nur gesprungen. */
+const HOP_WEIT = 1.5, HOP_ANLAUF = .3, HOP_SCHNITT = .8;
+let hopT = 0, hopN = 0, hopFrom = 0, hopTo = 0, hopPhase = '', hopGo = null;
+const hopEnd = () => { clearTimeout(hopT); hopN++; hopPhase = ''; hopGo = null; root.classList.remove('hop-out', 'hop-in'); root.style.removeProperty('--hp'); };
 addEventListener('scroll', () => {
-  if (!root.classList.contains('hop-in') || hopFrom === hopTo) return;
+  if (!hopPhase || hopFrom === hopTo) return;
   const p = Math.max(0, Math.min(1, (scrollY - hopFrom) / (hopTo - hopFrom)));
-  root.style.setProperty('--hp', p.toFixed(3));
+  root.style.setProperty('--hp', (hopPhase === 'out' ? Math.max(0, 1 - p / HOP_SCHNITT) : p).toFixed(3));
+  // Ausrollen: kurz bevor es steht, unsichtbar weiter zum Einrollen (die Bewegung reißt nicht ab)
+  if (hopPhase === 'out' && p >= HOP_SCHNITT && hopGo) hopGo();
 }, {passive: true});
 function hop(y) {
   y = Math.max(0, Math.min(maxScroll(), Math.round(y)));
-  const dist = y - scrollY;
+  const dist = y - scrollY, dir = Math.sign(dist), weg = innerHeight * HOP_ANLAUF;
   if (Math.abs(dist) < innerHeight * HOP_WEIT) { scrollTo({top: y, behavior: 'smooth'}); return; }
   if (still()) { jump(y); return; }
   hopEnd();
   const n = hopN;
-  root.classList.add('hop');
-  hopT = setTimeout(() => {
-    hopFrom = Math.max(0, Math.min(maxScroll(), Math.round(y - Math.sign(dist) * innerHeight * HOP_ANLAUF)));
+  // 1. Ausrollen
+  hopFrom = scrollY;
+  hopTo = Math.max(0, Math.min(maxScroll(), Math.round(scrollY + dir * weg)));
+  hopPhase = 'out';
+  root.style.setProperty('--hp', '1');
+  root.classList.add('hop-out');
+  // 2. Unsichtbarer Sprung und Einrollen
+  hopGo = () => {
+    if (n !== hopN || hopPhase !== 'out') return;
+    hopGo = null;
+    clearTimeout(hopT);
+    hopFrom = Math.max(0, Math.min(maxScroll(), Math.round(y - dir * weg)));
     hopTo = y;
-    jump(hopFrom);
+    hopPhase = 'in';
     root.style.setProperty('--hp', hopFrom === hopTo ? '1' : '0');
-    root.classList.replace('hop', 'hop-in');
+    root.classList.replace('hop-out', 'hop-in');
+    jump(hopFrom);
     scrollTo({top: y, behavior: 'smooth'});
-    // Ende des Rollens: scrollend, wo es das gibt, sonst nach spätestens 1,2 s
-    // (das scrollend des unsichtbaren Sprungs zählt nicht, deshalb erst am Ziel beenden)
+    // Ende des Rollens: scrollend am Ziel, sonst nach spätestens 1,2 s
     const amZiel = () => { if (n !== hopN) return; if (Math.abs(scrollY - y) > 2) addEventListener('scrollend', amZiel, {once: true}); else hopEnd(); };
     addEventListener('scrollend', amZiel, {once: true});
     hopT = setTimeout(hopEnd, 1200);
-  }, HOP_AUS);
+  };
+  if (hopFrom === hopTo) { hopGo(); return; }
+  scrollTo({top: hopTo, behavior: 'smooth'});
+  hopT = setTimeout(() => hopGo && hopGo(), 450);
 }
 /* Links auf Abschnitte der Seite (#kurzprofil, #kontakt, #top) nutzen denselben Sprung. Per Tastatur kommt der Fokus mit. */
 for (const a of $$('a[href^="#"]:not([href="#verlauf"])')) {
@@ -367,7 +382,7 @@ for (const a of $$('a[href^="#"]:not([href="#verlauf"])')) {
       const f = t.matches('[tabindex], a, button') ? t : $('h2', t) || t;
       if (!f.hasAttribute('tabindex') && !f.matches('a, button')) f.setAttribute('tabindex', '-1');
       f.focus({preventScroll: true});
-    }, RM.matches ? 0 : HOP_AUS + 20);
+    }, RM.matches ? 0 : 500);
   });
 }
 /* Schnellnavigation (auf allen Bildschirmen): ein schwebender Knopf. Gedrückt poppt ein kleines Menü auf. Mit gedrücktem Finger auf einen Eintrag ziehen
