@@ -113,21 +113,24 @@ html:not(.js) .theme{display:none}
 
 /* Zitat und Rolle stehen an derselben linken Kante wie der Claim */
 .intro{margin-top:clamp(28px,4vw,56px)}
-/* Störer (Bauhaus): gelber Kreis, rechts neben der kurzen zweiten Claim-Zeile schräg aufgeklebt, darin I, ein rotes Herz und COMMODITY.
-   Hängt im Claim und rechnet in dessen Schriftgröße (em), wächst und schrumpft also mit ihm.
-   Ploppt nach dem Auftakt herein (.idle), wackelt beim Zeigen. Ohne Bewegung steht er einfach schräg da. */
+/* Störer (Bauhaus): gelber Kreis, rechts neben der kurzen zweiten Claim-Zeile schräg aufgeklebt.
+   Darin ein rotes Rufzeichen (Punkt mit zwei Schallbögen) und HARNESS / IS / CALLING in kräftigen Versalien.
+   Hängt im Claim und rechnet in dessen Schriftgröße (em), wächst und schrumpft also mit ihm; auf dem Handy etwas größer, damit die Schrift lesbar bleibt.
+   Ploppt nach dem Auftakt herein (.idle), beim Zeigen richtet er sich auf und die Bögen senden. Ohne Bewegung steht er einfach schräg da. */
 .claim{position:relative}
-.stoerer{--sz:1.55em;position:absolute;right:0;top:calc(1.47em - var(--sz) / 2);z-index:2;display:grid;place-content:center;justify-items:center;width:var(--sz);height:var(--sz);border-radius:50%;background:#ffc23d;color:#14110e;box-shadow:calc(var(--sz) * .04) calc(var(--sz) * .04) 0 var(--ink);transform:rotate(-14deg);font-family:var(--f);font-weight:850;font-stretch:112%;text-transform:uppercase;line-height:.9;letter-spacing:0;white-space:nowrap;user-select:none}
-.st-i{font-size:calc(var(--sz) * .2)}
-.st-h{width:calc(var(--sz) * .3);height:calc(var(--sz) * .3);margin:calc(var(--sz) * .015) 0 calc(var(--sz) * .03);fill:var(--line);overflow:visible;transform-origin:50% 60%}
-.st-c{font-size:calc(var(--sz) * .1)}
+.stoerer{--sz:1.55em;position:absolute;right:0;top:calc(1.47em - var(--sz) / 2);z-index:2;display:grid;place-content:center;justify-items:center;width:var(--sz);height:var(--sz);border-radius:50%;background:#ffc23d;color:#14110e;box-shadow:calc(var(--sz) * .04) calc(var(--sz) * .04) 0 var(--ink);transform:rotate(-14deg);font-family:var(--f);font-weight:850;font-stretch:96%;text-transform:uppercase;line-height:.92;letter-spacing:.01em;white-space:nowrap;user-select:none}
+.st-r{width:calc(var(--sz) * .26);height:calc(var(--sz) * .186);margin-bottom:calc(var(--sz) * .045);overflow:visible}
+.st-w{font-size:calc(var(--sz) * .168)}
+.st-s{font-size:calc(var(--sz) * .118);margin:calc(var(--sz) * .012) 0}
+@media (max-width:600px){.stoerer{--sz:1.8em;top:calc(1.3em - var(--sz) / 2)}}
 @media (prefers-reduced-motion:no-preference){
 .js .stoerer{transform:rotate(-60deg) scale(0)}
 .js.idle .stoerer{transform:rotate(-14deg);transition:transform .9s cubic-bezier(.3,1.7,.45,1) .15s}
 .js.idle .stoerer:hover{transform:rotate(-4deg) scale(1.06);transition:transform .45s cubic-bezier(.3,1.9,.45,1)}
-.js.idle .stoerer:hover .st-h{animation:schlag .9s ease-in-out infinite}
+.js.idle .stoerer:hover :is(.st-b1,.st-b2){animation:senden 1.1s steps(1) infinite}
+.js.idle .stoerer:hover .st-b2{animation-delay:.18s}
 }
-@keyframes schlag{0%,100%{transform:scale(1)}18%{transform:scale(1.18)}36%{transform:scale(.96)}54%{transform:scale(1.1)}}
+@keyframes senden{0%{opacity:0}35%{opacity:1}}
 .quote{margin:0;max-width:27em;font-size:clamp(24px,2.7vw,40px);font-weight:560;line-height:1.22;letter-spacing:-.015em;text-wrap:balance}
 /* Das öffnende Anführungszeichen hängt in den Rand, damit der Text aller Zeilen an der Kante des Claims steht */
 .quote::before{content:"\201E";display:inline-block;width:.48em;margin-left:-.48em}
@@ -433,6 +436,10 @@ html:not(.js) .pic *{vector-effect:non-scaling-stroke}
 .top>nav{order:2;flex-basis:100%;margin-left:0}
 .spec dl{grid-template-columns:minmax(0,1fr);gap:2px}
 .spec dd{margin-bottom:12px}
+}
+@media (max-width:360px){
+/* Sehr schmal: Navigation bleibt einzeilig (Erkenntnisse, Kurzprofil, Kontakt) */
+.nav{gap:0 14px}
 }
 .halt.t1 .stage .facts{display:none}
 .halt.t2 .stage .tease{display:none}

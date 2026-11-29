@@ -4,8 +4,8 @@
 de:
   claim: [Vom, Pixel, zum, Prinzip.]
   navLabel: Hauptnavigation
-  verlauf: Der Verlauf
-  verlaufNav: Verlauf
+  verlauf: Die Erkenntnisse
+  verlaufNav: Erkenntnisse
   kurzprofil: Kurzprofil
   kontakt: Kontakt
   themen: Themen
@@ -22,7 +22,7 @@ de:
   llmFull: Profil vollständig als Text für KI-Agenten
   cvAlt: Lebenslauf als PDF
   spec: Spec dieser Seite
-  strip: Der ganze Verlauf
+  strip: Alle Erkenntnisse
   stnav: Eintrag wechseln
   spaeter: Später
   frueher: Früher
@@ -45,8 +45,8 @@ de:
 en:
   claim: [From, Pixel, to, Principle.]
   navLabel: Main navigation
-  verlauf: The Path
-  verlaufNav: Path
+  verlauf: The Lessons
+  verlaufNav: Lessons
   kurzprofil: Profile
   kontakt: Contact
   themen: Topics
@@ -63,7 +63,7 @@ en:
   llmFull: Full profile as text for AI agents
   cvAlt: CV as PDF
   spec: Spec of this page
-  strip: The whole path
+  strip: All lessons
   stnav: Switch entry
   spaeter: Later
   frueher: Earlier

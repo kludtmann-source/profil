@@ -29,14 +29,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='white' stroke='%23cf3a10' stroke-width='8'/%3E%3C/svg%3E">
 <link rel="preload" href="{{ L.rel }}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{{ L.rel }}assets/css/site.css">
+<link rel="stylesheet" href="{{ L.rel }}assets/css/site.css{{ "assets/css/site.css" | v }}">
 <link rel="alternate" type="text/plain" href="llms.txt" title="{{ T.llm }}">
 <link rel="alternate" type="text/plain" href="llms-full.txt" title="{{ T.llmFull }}">
 <link rel="alternate" type="application/pdf" href="{{ L.rel }}{{ site.cv }}" title="{{ T.cvAlt }}">
 {#- Hell oder dunkel: ohne gespeicherte Wahl folgt die Seite dem System. Läuft vor dem ersten Bild, damit nichts aufblitzt. #}
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('go')},2500)</script>
 <script src="{{ L.rel }}assets/vendor/gsap.min.js" defer></script>
-<script src="{{ L.rel }}assets/js/site.js" defer></script>
+<script src="{{ L.rel }}assets/js/site.js{{ "assets/js/site.js" | v }}" defer></script>
 <script type="application/ld+json">{{ site | profilLd(collections[L.coll], stand, L.lang) | jsonld | safe }}</script>
 </head>
 <body>

@@ -3,7 +3,7 @@
 # ENTWURF, bitte prüfen: Übersetzung von Claude
 
 site:
-  description: Knut Ludtmann, UI Design Engineer. Design systems, DTCG token architecture, accessibility and agentic development. The path from pixel to principle.
+  description: Knut Ludtmann, UI Design Engineer. Design systems, DTCG token architecture, accessibility and agentic development. Lessons learned on the way from pixel to principle.
   pageName: Profile
   cvName: CV (PDF)
   quote: "A mock shows what something looks like, not what it is. Now that agents help build, quality comes from somewhere else: from rules, skills and checks that live in the code."

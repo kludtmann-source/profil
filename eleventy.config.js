@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { load } from "js-yaml";
 
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
@@ -123,6 +124,13 @@ export default function (eleventyConfig) {
       .replace(/<svg[\s\S]*?>/, tag => tag.replace(/\s(width|height|class)="[^"]*"/g, "").replace("<svg", '<svg class="pic" aria-hidden="true" focusable="false"'))
       .replace(/\s*\n\s*/g, " ")
       .trim();
+  });
+
+  // Versionsnummer für CSS und JS aus dem Inhalt der Datei: {{ "assets/css/site.css" | v }} → ?v=1a2b3c4d.
+  // Nach jedem Deploy, der die Datei ändert, laden Browser sie neu, statt eine alte Fassung aus dem Cache zu nehmen.
+  eleventyConfig.addFilter("v", pfad => {
+    try { return "?v=" + createHash("sha1").update(readFileSync(`src/${pfad}`)).digest("hex").slice(0, 8); }
+    catch { return ""; }
   });
 
   eleventyConfig.addFilter("jsonld", obj => JSON.stringify(obj).replace(/</g, "\\u003c"));
