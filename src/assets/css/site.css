@@ -17,9 +17,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scrollbar-gutter:stable;scroll-behavior:smooth;scroll-snap-type:y mandatory;-webkit-text-size-adjust:100%}
 html.lock{overflow:hidden;scroll-snap-type:none}
-/* Beim Zoom in einen Eintrag wird die ganze Seite skaliert. Damit das flüssig bleibt, bekommt sie eine eigene Ebene (kein Neuzeichnen pro Bild),
-   und die Dauer-Animationen darunter pausieren, solange der Dialog offen ist. */
-html.lock #world{will-change:transform,opacity}
+/* Offenes Panel: die Seite dahinter tritt zurück (.dim), ihre Dauer-Animationen pausieren */
+#world{transition:opacity .4s ease}
+html.dim #world{opacity:.28}
 html.lock #world *,html.lock #world *::before,html.lock #world *::after{animation-play-state:paused!important}
 /* Weiter Sprung (site.js, hop): Inhalt rollt ein kurzes Stück los und blendet dabei aus (leicht unscharf), springt unsichtbar
    und rollt ins Ziel hinein, wobei er wieder scharf wird. Deckkraft und Schärfe folgen der Scrollposition (--hp).
@@ -357,16 +357,18 @@ html:not(.js) .pic *{vector-effect:non-scaling-stroke}
 .spec dd{margin:0}
 .fine{grid-column:1/-1;margin:0;font-size:14px}
 
-#station{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--ink);overflow:hidden}
+/* Details als Panel: rechts angedockt, die Linie bleibt links gedimmt sichtbar. Unter 820 px Panelbreite eine Spalte. */
+#station{position:fixed;inset:0 0 0 auto;width:min(980px,78vw);height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--ink);overflow:hidden;container-type:inline-size;box-shadow:-12px 0 0 color-mix(in oklab,var(--ink) 9%,transparent)}
+@media (max-width:640px){#station{inset:auto 0 0 0;width:100%;height:calc(100% - 44px);box-shadow:0 -10px 0 color-mix(in oklab,var(--ink) 9%,transparent)}}
 #station::backdrop{background:transparent}
 #station[data-bereich=arbeit]{--field:var(--work-field);--line:var(--work)}
 .ap{position:absolute;inset:0;background:var(--field);transition:background-color .5s}
 .st{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
 .st-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100%}
-.side{display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(24px,3vw,48px);color:var(--on)}
+.side{position:sticky;top:0;align-self:start;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;gap:32px;padding:clamp(24px,3vw,48px);color:var(--on)}
 .side :focus-visible{outline-color:var(--on)}
 .count{margin:0;font-size:15px;font-weight:650;min-height:48px;display:flex;align-items:center}
-.big{margin:0;font-size:clamp(48px,min(7vw,12vh),112px);font-weight:800;font-stretch:108%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big{margin:0;font-size:clamp(40px,min(6.8cqi,12vh),104px);font-weight:800;font-stretch:108%;line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .zl{margin:14px 0 0;font-size:20px;font-weight:650}
 .pl{margin:6px 0 0;font-size:15px;font-weight:500;white-space:pre-line}
 .when{color:var(--mut);font-size:15px}
@@ -401,11 +403,14 @@ html:not(.js) .pic *{vector-effect:non-scaling-stroke}
 
 @media (max-width:899px){
 .halt{--cols:var(--rail) clamp(150px,22vw,200px) minmax(0,1.6fr) minmax(0,1fr)}
+}
+@container (max-width:819px){
 .st-in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
-.side{padding-top:84px;gap:20px}
+.side{position:static;min-height:0;padding-top:84px;gap:20px}
 .count{min-height:0}
 .strip{display:none}
 .main{padding-top:32px}
+.big{font-size:clamp(44px,min(10cqi,12vh),96px)}
 }
 @media (max-width:759px){
 .rate{gap:10px 20px}

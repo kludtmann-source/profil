@@ -29,7 +29,7 @@ themeSync();
 
 const world = $('#world'), claim = $('.claim'), route = $('.route');
 const line = $('.line'), lit = $('.lit'), dash = $('.dash'), token = $('.token');
-const dlg = $('#station'), ap = $('.ap', dlg), sc = $('.st', dlg), closeBtn = $('.close', dlg);
+const dlg = $('#station'), sc = $('.st', dlg), closeBtn = $('.close', dlg);
 const main = $('.main', dlg), mid = $('.mid', dlg), countEl = $('.count', dlg), zoneEl = $('.zl', dlg), periodEl = $('.pl', dlg);
 const bigSr = $('.big .sr', dlg), bigV = $('.big .v', dlg), titleEl = $('#st-title'), subEl = $('.sub', main), bodyEl = $('.body', main);
 const prevBtn = $('.prev', dlg), nextBtn = $('.next', dlg), strip = $('.strip', dlg), live = $('.live', dlg);
@@ -248,7 +248,7 @@ function activate(j) {
 }
 function frame() {
   fraf = 0;
-  if (root.classList.contains('lock') || !N) return;
+  if (!N) return;
   const y = scrollY, vh = innerHeight;
   if (lastY < 0) lastY = y;
   const dy = y - lastY; lastY = y;
@@ -499,14 +499,10 @@ function pan(s) {
   return new Promise(res => G.to(o, {y: to, duration: Math.min(1, .3 + dist / 2400), ease: 'power2.inOut',
     onUpdate: () => jump(o.y), onComplete: res}));
 }
-function geo(s) {
-  const n = s.node.getBoundingClientRect(), w = world.getBoundingClientRect();
-  const x = n.left + n.width / 2, y = n.top + n.height / 2;
-  return {x, y, r: n.width / 2, ox: x - w.left, oy: y - w.top,
-    R: Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 8};
-}
-const circ = (g, r) => `circle(${r}px at ${g.x}px ${g.y}px)`;
-const DEPTH = 2.2;
+/* Details als Panel: am Desktop von rechts, am Handy als Blatt von unten. Die Linie bleibt gedimmt daneben sichtbar
+   und rollt im Hintergrund zur offenen Station mit, so weiß man beim Schließen, wo man ist. */
+const SHEET = matchMedia('(max-width:640px)');
+const aus = () => SHEET.matches ? {xPercent: 0, yPercent: 100} : {xPercent: 100, yPercent: 0};
 function done() { busy = false; if (wantClose) { wantClose = false; close(); } }
 
 function scramble(text, delay) {
@@ -552,39 +548,25 @@ function fill(i, base = .8) {
   stripBtns.forEach((b, j) => j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
 }
 
-async function open(i) {
+function open(i) {
   const s = stations[i];
   if (!s) return;
   if (dlg.open) { go(i); return; }
   if (busy) return;
   busy = true; wantClose = false;
-  root.classList.add('lock');
-  await pan(s);
-  /* Die Seite bekommt durch .lock ihre eigene Ebene. Zwei Bilder Vorlauf, damit sie fertig gezeichnet ist, bevor der Zoom startet. */
-  if (!still()) await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  root.classList.add('lock', 'dim');
   fill(i);
   sc.scrollTop = 0;
   live.textContent = '';
-  const g = geo(s);
   dlg.showModal();
   setHash(s.id);
-  if (still()) {
-    if (G) G.fromTo(dlg, {opacity: 0}, {opacity: 1, duration: .2});
-    done();
-    return;
-  }
-  G.set(world, {transformOrigin: `${g.ox}px ${g.oy}px`});
-  G.set(sc, {autoAlpha: 0});
-  G.set(closeBtn, {opacity: 0});
-  G.timeline({onComplete() { G.set(ap, {clearProps: 'clipPath'}); done(); }})
-    .fromTo(ap, {clipPath: circ(g, g.r)}, {clipPath: circ(g, g.R), duration: .85, ease: 'power3.in'}, 0)
-    .to(world, {scale: DEPTH, opacity: .15, duration: .85, ease: 'power3.in'}, 0)
-    .set(sc, {autoAlpha: 1}, .7)
-    .from([countEl, mid, strip], {y: 56, opacity: 0, duration: .9, ease: 'expo.out', stagger: .07}, .7)
-    .from(main, {xPercent: 5, opacity: 0, duration: .8, ease: 'expo.out'}, .74)
-    .from([...main.children], {y: 28, opacity: 0, duration: .7, ease: 'expo.out', stagger: .04}, .8)
-    .to(closeBtn, {opacity: 1, duration: .4}, .95);
-  scramble(s.years, .72);
+  pan(s);
+  if (still()) { done(); return; }
+  const sheet = SHEET.matches;
+  G.timeline({onComplete: done})
+    .fromTo(dlg, aus(), {xPercent: 0, yPercent: 0, duration: .5, ease: 'expo.out'}, 0)
+    .from([countEl, mid, main], {x: sheet ? 0 : 48, y: sheet ? 28 : 0, opacity: 0, duration: .55, ease: 'expo.out', stagger: .05}, .06);
+  scramble(s.years, .08);
 }
 
 function go(i) {
@@ -596,6 +578,7 @@ function go(i) {
     sc.scrollTop = 0;
     live.textContent = `${i + 1} ${TX.von} ${N}: ${stations[i].title}`;
     if (had && had.hidden) titleEl.focus({preventScroll: true});
+    pan(stations[i]);
   };
   if (still()) { swap(); return; }
   busy = true;
@@ -609,29 +592,21 @@ function go(i) {
 function close(after) {
   if (!dlg.open) return;
   if (busy) { wantClose = true; return; }
-  const s = stations[cur];
-  if (still() || !s) { dlg.close(); finish(); if (after) after(); return; }
+  const end = () => { dlg.close(); finish(); if (after) after(); };
+  root.classList.remove('dim');
+  if (still()) { end(); return; }
   busy = true;
   hideToken(false);
-  G.set(world, {scale: 1, opacity: 1});
-  fit(); layout();
-  jump(snapY(s));
-  const g = geo(s);
-  G.set(world, {transformOrigin: `${g.ox}px ${g.oy}px`, scale: DEPTH, opacity: .15});
-  G.timeline({onComplete() { dlg.close(); finish(); if (after) after(); }})
-    .to(sc, {autoAlpha: 0, duration: .22, ease: 'power1.in'}, 0)
-    .to(closeBtn, {opacity: 0, duration: .22}, 0)
-    .fromTo(ap, {clipPath: circ(g, g.R)}, {clipPath: circ(g, g.r), duration: .75, ease: 'power3.out'}, .1)
-    .to(world, {scale: 1, opacity: 1, duration: .75, ease: 'power3.out'}, .1);
+  G.to(dlg, {...aus(), duration: .32, ease: 'power2.in', onComplete: end});
 }
 
 function finish() {
   if (!root.classList.contains('lock')) return;
   if (G) {
-    G.killTweensOf([world, ap, sc, closeBtn, dlg]);
-    G.set([world, ap, sc, closeBtn, dlg], {clearProps: 'all'});
+    G.killTweensOf([sc, closeBtn, dlg, countEl, mid, main]);
+    G.set([sc, closeBtn, dlg, countEl, mid, main], {clearProps: 'all'});
   }
-  root.classList.remove('lock');
+  root.classList.remove('lock', 'dim');
   clearHash();
   const s = stations[cur];
   cur = -1; busy = false; wantClose = false;
@@ -655,6 +630,8 @@ closeBtn.addEventListener('click', () => close());
 prevBtn.addEventListener('click', () => go(cur - 1));
 nextBtn.addEventListener('click', () => { if (cur < N - 1) go(cur + 1); else close(toContact); });
 dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+// Klick neben das Panel (auf die gedimmte Linie) schließt es
+dlg.addEventListener('click', e => { if (e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); } });
 dlg.addEventListener('close', finish);
 /* Pfeiltasten: erst durch die Station scrollen, am Rand zur nächsten fahren */
 dlg.addEventListener('keydown', e => {
