@@ -632,6 +632,39 @@ nextBtn.addEventListener('click', () => { if (cur < N - 1) go(cur + 1); else clo
 dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
 // Klick neben das Panel (auf die gedimmte Linie) schließt es
 dlg.addEventListener('click', e => { if (e.target === dlg) { const r = dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); } });
+/* Handy: das Blatt lässt sich nach unten wegwischen, sobald sein Inhalt ganz oben steht. Es folgt dem Finger;
+   weit genug oder schnell genug gezogen schließt es, sonst federt es zurück. Nach oben gezogen scrollt einfach der Inhalt. */
+let drag = null;
+dlg.addEventListener('touchstart', e => {
+  if (!SHEET.matches || busy || e.touches.length !== 1) { drag = null; return; }
+  drag = {y0: e.touches[0].clientY, t0: performance.now(), dy: 0, on: false, top: sc.scrollTop <= 0};
+}, {passive: true});
+dlg.addEventListener('touchmove', e => {
+  if (!drag) return;
+  const dy = e.touches[0].clientY - drag.y0;
+  if (!drag.on) {
+    if (!drag.top || sc.scrollTop > 0 || dy <= 0) { if (Math.abs(dy) > 6) drag = null; return; }
+    if (dy < 6) return;
+    drag.on = true; drag.y0 += dy; drag.t0 = performance.now();
+  }
+  e.preventDefault();
+  drag.dy = Math.max(0, e.touches[0].clientY - drag.y0);
+  drag.v = drag.dy / Math.max(1, performance.now() - drag.t0);
+  dlg.style.transform = `translateY(${drag.dy}px)`;
+}, {passive: false});
+const dragEnd = () => {
+  if (!drag) return;
+  const g = drag; drag = null;
+  if (!g.on) return;
+  if (g.dy > Math.min(140, innerHeight * .2) || (g.v > .6 && g.dy > 40)) {
+    // Weiter in Wischrichtung hinaus, ab der Stelle, wo der Finger losgelassen hat
+    if (G && !still()) G.set(dlg, {y: g.dy});
+    close();
+  } else if (G && !still()) { G.set(dlg, {y: g.dy}); G.to(dlg, {y: 0, duration: .35, ease: 'expo.out'}); }
+  else dlg.style.removeProperty('transform');
+};
+dlg.addEventListener('touchend', dragEnd);
+dlg.addEventListener('touchcancel', dragEnd);
 dlg.addEventListener('close', finish);
 /* Pfeiltasten: erst durch die Station scrollen, am Rand zur nächsten fahren */
 dlg.addEventListener('keydown', e => {

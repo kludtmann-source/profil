@@ -359,7 +359,9 @@ html:not(.js) .pic *{vector-effect:non-scaling-stroke}
 
 /* Details als Panel: rechts angedockt, die Linie bleibt links gedimmt sichtbar. Unter 820 px Panelbreite eine Spalte. */
 #station{position:fixed;inset:0 0 0 auto;width:min(980px,78vw);height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--ink);overflow:hidden;container-type:inline-size;box-shadow:-12px 0 0 color-mix(in oklab,var(--ink) 9%,transparent)}
-@media (max-width:640px){#station{inset:auto 0 0 0;width:100%;height:calc(100% - 44px);box-shadow:0 -10px 0 color-mix(in oklab,var(--ink) 9%,transparent)}}
+@media (max-width:640px){#station{inset:auto 0 0 0;width:100%;height:calc(100% - 44px);box-shadow:0 -10px 0 color-mix(in oklab,var(--ink) 9%,transparent)}
+/* Griff oben: zeigt, dass sich das Blatt nach unten wegwischen lässt */
+#station::after{content:"";position:absolute;top:10px;left:50%;z-index:3;width:44px;height:5px;margin-left:-22px;background:var(--on);opacity:.75;pointer-events:none}}
 #station::backdrop{background:transparent}
 #station[data-bereich=arbeit]{--field:var(--work-field);--line:var(--work)}
 .ap{position:absolute;inset:0;background:var(--field);transition:background-color .5s}
