@@ -72,8 +72,9 @@ html:not(.js) .theme{display:none}
 /* Blinkende Punkte (JS: pxTick): Farben der Reihe nach, Grundfarbe ist die Tinte */
 .px{--px1:var(--line);--px2:var(--work);--px3:light-dark(#b07a00,#ffc23d)}
 .px.blink{background-color:currentColor;background-repeat:no-repeat;image-rendering:pixelated;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.idle .px{transition:--rd .7s ease}
-.idle .px:hover{--rd:100}
+/* Pixelexplosion (JS: boom): solange die Punkte fliegen, ist das Wort selbst unsichtbar, die Leinwand liegt darüber */
+.px.burst{background-image:none!important;color:transparent;-webkit-text-fill-color:transparent}
+.boom{position:absolute;z-index:3;pointer-events:none}
 .pz{font-variation-settings:"wdth" var(--w,112),"wght" var(--wg,800)}
 .measure .px{--dw:900!important}
 .measure .pz{--w:112!important;--wg:800!important}
@@ -415,8 +416,9 @@ html:not(.js) .pic *{vector-effect:non-scaling-stroke}
 .quote{font-size:clamp(20px,5.8vw,32px)}
 .who{display:block}
 .who p+p{margin-top:4px}
-/* Telefon: Jahr und Titel stehen untereinander, die Vorschau zeigt beides */
-.halt{--cols:var(--rail) minmax(0,1fr);--next:calc(var(--kz) + max(var(--t) * 1.05,var(--t) * .525 + 15px) + 8px + var(--t) * 1.05 * var(--nl,1) + var(--bb) + var(--pb))}
+/* Telefon: Jahr und Titel stehen untereinander. Die Vorschau unten zeigt nur Punkt und Jahr der nächsten Station und endet genau
+   dort, wo deren Sprechblase beginnt (8px Abstand, die Blase greift um --bt nach oben) */
+.halt{--cols:var(--rail) minmax(0,1fr);--next:calc(var(--kz) + max(var(--t) * 1.05,var(--t) * .525 + 15px) + 8px - var(--t) * .12)}
 :root{--kz:32px}
 .hd .ttl{grid-column:2;grid-row:2;margin-top:8px}
 .hd .node{grid-row:1}

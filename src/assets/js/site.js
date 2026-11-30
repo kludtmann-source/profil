@@ -678,12 +678,15 @@ copy.addEventListener('click', async () => {
 });
 
 /* "Pixel" blinkt: Doto setzt jeden Punkt in eine Rasterzelle von 0,1 em (Spalten ab Wortanfang, Zeilen ab der Grundlinie).
-   Hinter dem Wort liegt ein kleines Bild mit genau einem Bildpunkt je Zelle, auf die Schrift beschnitten (background-clip:text, .blink).
+   Hinter dem Wort liegt ein Bild mit einem Feld je Zelle, auf die Schrift beschnitten (background-clip:text, .blink).
    Ein Takt färbt einzelne Punkte kurz in eine der Farben --px1, --px2, ... und lässt sie wieder in Tinte zurückfallen.
+   Jedes Feld ist PX_FELD Bildpunkte groß, damit kein Browser beim Vergrößern weichzeichnet, und ein neues Bild wird erst
+   getauscht, wenn es dekodiert ist (Safari zeigt sonst kurz gar nichts: das Wort flackert).
    Steht still bei reduzierter Bewegung, offenem Dialog, verborgenem Tab und wenn der Startscreen nicht zu sehen ist. */
 const pxEl = $('.px'), pxCv = d.createElement('canvas'), pxCx = pxCv.getContext('2d'), pxProbe = d.createElement('i');
-const PX = {cols: 0, rows: 0, cells: [], seen: true, t: 0, cols0: []};
-const PX_TAKT = 110, PX_RATE = .035, PX_DAUER = [280, 900];
+const PX = {cols: 0, rows: 0, cells: [], seen: true, t: 0, cols0: [], cell: 0, top: 0, base: 0, n: 0};
+const BOOM = {on: false, dots: null, cv: null, cx: null, raf: 0, size: 0};
+const PX_TAKT = 110, PX_RATE = .035, PX_DAUER = [280, 900], PX_FELD = 4;
 pxProbe.setAttribute('aria-hidden', 'true');
 pxProbe.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline';
 pxEl.append(pxProbe);
@@ -703,21 +706,28 @@ function pxMeasure() {
   const cell = parseFloat(getComputedStyle(pxEl).fontSize) * .1;
   const r = pxEl.getBoundingClientRect(), base = pxProbe.getBoundingClientRect().top - r.top;
   const above = Math.ceil(base / cell) + 1, cols = Math.ceil(r.width / cell) + 2, rows = above + 2;
-  if (cols !== PX.cols || rows !== PX.rows) { PX.cols = pxCv.width = cols; PX.rows = pxCv.height = rows; PX.cells = Array.from({length: cols * rows}, () => ({c: 0, until: 0})); }
-  Object.assign(pxEl.style, {backgroundSize: `${cols * cell}px ${rows * cell}px`, backgroundPosition: `0 ${base - above * cell}px`});
+  if (cols !== PX.cols || rows !== PX.rows) {
+    PX.cols = cols; PX.rows = rows; pxCv.width = cols * PX_FELD; pxCv.height = rows * PX_FELD;
+    PX.cells = Array.from({length: cols * rows}, () => ({c: 0, until: 0}));
+  }
+  PX.cell = cell; PX.top = base - above * cell; PX.base = base;
+  Object.assign(pxEl.style, {backgroundSize: `${cols * cell}px ${rows * cell}px`, backgroundPosition: `0 ${PX.top}px`});
+  BOOM.dots = null;
   pxPaint();
 }
 function pxPaint() {
-  const pal = PX.cols0 = pxColours();
-  PX.cells.forEach((k, i) => { pxCx.fillStyle = pal[k.c] || pal[0]; pxCx.fillRect(i % PX.cols, Math.floor(i / PX.cols), 1, 1); });
-  pxEl.style.backgroundImage = `url(${pxCv.toDataURL()})`;
-  pxEl.classList.add('blink');
+  const pal = PX.cols0 = pxColours(), n = ++PX.n;
+  PX.cells.forEach((k, i) => { pxCx.fillStyle = pal[k.c] || pal[0]; pxCx.fillRect(i % PX.cols * PX_FELD, Math.floor(i / PX.cols) * PX_FELD, PX_FELD, PX_FELD); });
+  const url = pxCv.toDataURL(), img = new Image();
+  const swap = () => { if (n !== PX.n) return; pxEl.style.backgroundImage = `url(${url})`; pxEl.classList.add('blink'); };
+  img.src = url;
+  img.decode ? img.decode().then(swap, swap) : (img.onload = swap);
 }
 function pxTick() {
   PX.t = 0;
   if (RM.matches) { pxEl.classList.remove('blink'); return; }
   PX.t = setTimeout(pxTick, PX_TAKT);
-  if (d.hidden || !PX.seen || root.classList.contains('lock') || !PX.cells.length) return;
+  if (d.hidden || !PX.seen || BOOM.on || root.classList.contains('lock') || !PX.cells.length) return;
   const now = performance.now(), n = PX.cols0.length;
   let changed = false;
   for (const k of PX.cells) {
@@ -730,6 +740,109 @@ function pxStart() { if (pxCx && !RM.matches && !PX.t) pxTick(); }
 themeHook = () => { if (PX.cells.length && pxEl.classList.contains('blink')) pxPaint(); };
 if (window.IntersectionObserver) new IntersectionObserver(([e]) => { PX.seen = e.isIntersecting; }).observe($('.hero'));
 RM.addEventListener?.('change', () => { if (RM.matches) { PX.cells.forEach(k => { k.c = 0; }); pxEl.classList.remove('blink'); } else { pxMeasure(); pxStart(); } });
+
+/* Pixelexplosion: Zeigen (Maus) oder Tippen auf "Pixel" sprengt die Punkte des Worts auseinander, vom Zeiger weg.
+   Sie fliegen in den Farben der Seite, schweben kurz und setzen sich wieder genau an ihre Stelle, dann steht das Wort wieder da.
+   Die Punkte liest ein unsichtbares Abbild des Worts im selben Raster wie das Blinken. Gezeichnet wird auf einer eigenen Leinwand
+   über dem Claim; jede Position ist eine Funktion der Zeit (nicht der Bildrate), so läuft es in jedem Browser gleich ruhig.
+   Bei reduzierter Bewegung passiert nichts. */
+const BOOM_RAUS = .5, BOOM_HALT = .14, BOOM_ZURUECK = .62, BOOM_WELLE = .12;
+function boomDots() {
+  if (BOOM.dots) return BOOM.dots;
+  const {cols, rows, cell, top} = PX;
+  // Ohne geladene Punktschrift würde das Abbild eine Ersatzschrift lesen: dann lieber keine Explosion
+  if (!cols || !cell || (d.fonts && !d.fonts.check('900 16px Doto'))) return [];
+  const S = Math.max(1, Math.ceil(12 / cell)), c = d.createElement('canvas'), x = c.getContext('2d', {willReadFrequently: true});
+  const fs = parseFloat(getComputedStyle(pxEl).fontSize);
+  c.width = Math.ceil(cols * cell * S); c.height = Math.ceil(rows * cell * S);
+  x.font = `900 ${fs * S}px Doto`;
+  x.textBaseline = 'alphabetic';
+  x.fillText(pxEl.textContent.trim(), 0, (PX.base - top) * S);
+  const data = x.getImageData(0, 0, c.width, c.height).data, at = (px, py) => data[(Math.round(py) * c.width + Math.round(px)) * 4 + 3];
+  const dots = [];
+  for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+    const mx = (q + .5) * cell * S, my = (r + .5) * cell * S;
+    if (my < c.height && mx < c.width && at(mx, my) > 110) dots.push({x: (q + .5) * cell, y: top + (r + .5) * cell});
+  }
+  // Größe eines Punkts: von der Mitte des ersten Punkts nach rechts, bis die Schrift endet
+  let size = cell * .86;
+  if (dots[0]) { const y = dots[0].y - top, x0 = dots[0].x; let w = 0; while (w < cell * S && at((x0 * S) + w, y * S) > 110) w++; size = Math.min(cell, Math.max(cell * .5, 2 * w / S)); }
+  BOOM.size = size;
+  return BOOM.dots = dots;
+}
+const ease = {
+  aus: t => 1 - Math.pow(1 - t, 4),
+  inOut: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+};
+function boom(e) {
+  if (RM.matches || BOOM.on || !pxCx || root.classList.contains('lock')) return;
+  const dots = boomDots();
+  if (!dots.length) return;
+  const claimEl = pxEl.closest('.claim'), fs = parseFloat(getComputedStyle(pxEl).fontSize), pad = fs * 1.4;
+  const rw = pxEl.getBoundingClientRect(), rc = claimEl.getBoundingClientRect();
+  if (!BOOM.cv) {
+    BOOM.cv = d.createElement('canvas');
+    BOOM.cv.className = 'boom';
+    BOOM.cv.setAttribute('aria-hidden', 'true');
+    BOOM.cx = BOOM.cv.getContext('2d');
+  }
+  const cv = BOOM.cv, cx = BOOM.cx, dpr = Math.min(devicePixelRatio || 1, 2);
+  const W = rw.width + pad * 2, H = PX.rows * PX.cell + pad * 2;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  Object.assign(cv.style, {width: W + 'px', height: H + 'px', left: (rw.left - rc.left - pad) + 'px', top: (rw.top - rc.top + PX.top - pad) + 'px'});
+  claimEl.append(cv);
+  // Ursprung: der Zeiger, sonst die Mitte des Worts (in Koordinaten des Worts)
+  const ox = e && e.clientX != null ? e.clientX - rw.left : rw.width / 2;
+  const oy = e && e.clientY != null ? e.clientY - rw.top : PX.top + PX.rows * PX.cell / 2;
+  const pal = pxColours(), ink = pal[0], far = Math.hypot(rw.width, PX.rows * PX.cell);
+  const parts = dots.map(p => {
+    let dx = p.x - ox, dy = p.y - oy;
+    const dist = Math.hypot(dx, dy) || 1, near = 1 - Math.min(1, dist / far);
+    const a = Math.atan2(dy, dx) + (Math.random() - .5) * 1.1, weg = Math.min(pad * .92, fs * (.18 + Math.random() * .55 + near * .5));
+    return {
+      x: p.x, y: p.y, tx: Math.cos(a) * weg, ty: Math.sin(a) * weg - fs * .08 * Math.random(),
+      fall: fs * (.03 + Math.random() * .08), s: Math.random() < .14 ? 1.45 : 1,
+      col: Math.random() < .4 ? ink : pal[1 + Math.floor(Math.random() * (pal.length - 1))] || ink,
+      dly: (dist / far) * BOOM_WELLE, back: Math.random() * .1
+    };
+  });
+  BOOM.on = true;
+  pxEl.classList.add('burst');
+  const t0 = performance.now(), ende = BOOM_WELLE + BOOM_RAUS + BOOM_HALT + BOOM_ZURUECK + .1, size = BOOM.size;
+  const draw = now => {
+    const t = (now - t0) / 1000;
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx.clearRect(0, 0, W, H);
+    for (const q of parts) {
+      const tr = t - q.dly, tb = tr - BOOM_RAUS - BOOM_HALT - q.back;
+      let k, mix = 0;
+      if (tr <= 0) k = 0;
+      else if (tb <= 0) {
+        // Hinaus und kurz schweben, dabei leicht nach unten sacken
+        const u = Math.min(1, tr / BOOM_RAUS), h = Math.max(0, tr - BOOM_RAUS) / BOOM_HALT;
+        k = ease.aus(u) + h * .06;
+        mix = 0;
+      } else {
+        const u = Math.min(1, tb / (BOOM_ZURUECK - q.back));
+        k = 1.06 * (1 - ease.inOut(u));
+        mix = Math.max(0, (u - .55) / .45);
+      }
+      const x = pad + q.x + q.tx * k, y = pad - PX.top + q.y + q.ty * k + q.fall * k * k;
+      const s = size * (1 + (q.s - 1) * Math.min(1, k));
+      cx.fillStyle = q.col;
+      cx.fillRect(x - s / 2, y - s / 2, s, s);
+      if (mix > 0 && q.col !== ink) { cx.globalAlpha = mix; cx.fillStyle = ink; cx.fillRect(x - s / 2, y - s / 2, s, s); cx.globalAlpha = 1; }
+    }
+    if (t < ende) { BOOM.raf = requestAnimationFrame(draw); return; }
+    pxEl.classList.remove('burst');
+    cx.clearRect(0, 0, W, H);
+    cv.remove();
+    BOOM.on = false;
+  };
+  BOOM.raf = requestAnimationFrame(draw);
+}
+pxEl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && root.classList.contains('idle')) boom(e); });
+pxEl.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && root.classList.contains('idle')) boom(e); });
 
 /* Auftakt: Pixel setzen sich, das Prinzip zieht sich auf, die Linie läuft los */
 const unset = (sel, ...p) => () => { const el = $(sel); p.forEach(k => el.style.removeProperty(k)); };
