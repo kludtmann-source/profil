@@ -26,6 +26,7 @@ html.lock #world *,html.lock #world *::before,html.lock #world *::after{animatio
    Solange es rollt, ist das Einrasten aus, sonst zieht der Browser die Zwischenstände an die nächste Station. */
 html:is(.hop-out,.hop-in) #world{opacity:calc(.12 + .88 * var(--hp,1));filter:blur(calc(7px * (1 - var(--hp,1))))}
 html:is(.hop-out,.hop-in){scroll-behavior:smooth;scroll-snap-type:none}
+html.kb-nav:not(.hop-out):not(.hop-in){scroll-snap-type:none;scroll-behavior:auto}
 #verlauf,#kontakt{scroll-margin-top:24px}
 #kontakt{scroll-snap-align:start}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -271,10 +272,13 @@ html:not(.js) .pic *{vector-effect:non-scaling-stroke}
 .halt:not(.here) :is(.y,.t){color:color-mix(in oklab,var(--ink) calc(var(--dim) * 100%),transparent)}
 .halt:not(.here) .node{border-color:color-mix(in oklab,var(--ink) 42%,transparent)}
 .halt:focus-within .y{color:var(--c)}
-.go{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;letter-spacing:inherit}
-.go:focus-visible{outline:none}
+.go{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;letter-spacing:inherit;scroll-margin-block:24px}
+.go:focus-visible{outline:3px solid var(--b-text);outline-offset:2px;border-radius:2px}
 .js .go::after{content:"";position:absolute;inset:0;z-index:1;cursor:pointer}
-.go:focus-visible::after{outline:3px solid var(--c);outline-offset:-4px;border-radius:4px}
+@supports selector(:has(*)){
+.go:focus-visible{outline:none}
+.t:has(.go:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
+}
 .halt:focus-within .go{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
 @media (hover:hover){
 .halt:hover .node{transform:scale(1.2);border-color:var(--c)}
@@ -350,6 +354,7 @@ html:not(.js) .pic *{vector-effect:non-scaling-stroke}
 .flinks a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:650}
 .spec{border-top:2px solid var(--on)}
 .spec summary{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-size:20px;font-weight:700;cursor:pointer;list-style:none}
+.spec summary:focus-visible{outline-offset:-3px;border-radius:6px}
 .spec summary::-webkit-details-marker{display:none}
 .spec summary::after{content:"";width:12px;height:12px;margin-right:6px;border-right:3px solid;border-bottom:3px solid;transform:rotate(45deg) translateY(-3px)}
 .spec[open] summary::after{transform:rotate(-135deg)}
@@ -383,7 +388,7 @@ html.subpage{scroll-snap-type:none}
 .when{color:var(--mut);font-size:15px}
 .strip{position:relative;list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .strip::before{content:"";position:absolute;left:15px;top:22px;bottom:22px;width:4px;margin-left:-2px;border-radius:4px;background:var(--on)}
-.strip button{display:flex;align-items:center;gap:14px;width:100%;min-height:44px;padding:0 8px 0 0;border:0;border-radius:8px;background:none;color:var(--on);font:500 15px/1.2 var(--f);text-align:left;cursor:pointer}
+.strip button{display:flex;align-items:center;gap:14px;width:100%;min-height:44px;padding:0 8px 0 0;border:0;border-radius:8px;background:none;color:var(--on);font:500 15px/1.2 var(--f);text-align:left;cursor:pointer;scroll-margin-block:12px}
 .strip .dot{position:relative;z-index:1;flex:none;width:30px;height:30px;border:4px solid var(--on);border-radius:50%;background:var(--field);transition:background-color .3s,transform .3s}
 .strip [aria-current] .dot{background:var(--on);transform:scale(1.12)}
 .strip .sy{min-width:6.5em;font-variant-numeric:tabular-nums}
@@ -399,7 +404,7 @@ html.subpage{scroll-snap-type:none}
 .body .rd.warm{--rc:var(--b-ich)}
 .body .rd{--is:40px}
 .stnav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:auto;padding-top:28px;border-top:1px solid var(--rule)}
-.stnav button{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border:0;background:none;color:var(--ink);font:700 18px/1.2 var(--f);text-align:left;cursor:pointer}
+.stnav button{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;border:0;border-radius:6px;background:none;color:var(--ink);font:700 18px/1.2 var(--f);text-align:left;cursor:pointer;scroll-margin-block:16px}
 .stnav button[hidden]{display:none}
 .stnav .next{margin-left:auto;text-align:right}
 .stnav small{display:block;font-size:14px;font-weight:500;color:var(--mut)}
@@ -408,7 +413,7 @@ html.subpage{scroll-snap-type:none}
 .stnav .ar{font-size:24px;color:var(--line)}
 .close{position:absolute;top:clamp(16px,2vw,28px);right:clamp(16px,2.4vw,32px);z-index:3;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font:650 16px/1 var(--f);cursor:pointer}
 .close:hover{background:var(--line);color:#fff}
-.close:focus-visible{outline:3px solid var(--bg);outline-offset:0;box-shadow:0 0 0 6px var(--ink)}
+.close:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
 
 @media (max-width:899px){
 .halt{--cols:var(--rail) clamp(150px,22vw,200px) minmax(0,1.6fr) minmax(0,1fr)}
@@ -487,7 +492,7 @@ html.lock .qn{opacity:0;visibility:hidden;pointer-events:none;transition:none}
 .qup:active{transform:scale(.92)}
 .qup.solo:active{transform:translateY(62px) scale(.92)}
 @media (hover:hover){.qup:hover{background:var(--ink);color:var(--bg)}}
-.qup:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.qup:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg),0 6px 18px rgb(0 0 0 / .18)}
 html.lock .qup{opacity:0;visibility:hidden;pointer-events:none;transition:none}
 .qn::before{content:"";position:fixed;inset:0;z-index:-1;background:color-mix(in oklab,var(--bg) 64%,transparent);opacity:0;pointer-events:none;transition:opacity .25s}
 .qn.open::before{opacity:1}
@@ -510,7 +515,7 @@ html.lock .qup{opacity:0;visibility:hidden;pointer-events:none;transition:none}
 .qi.hot .qy,.qi:active .qy{color:inherit;opacity:.72}
 .qi.hot::before,.qi:active::before{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--bg)}
 .qi:focus-visible{outline:3px solid var(--bc,var(--ink));outline-offset:-3px}
-.qn-b:focus-visible{outline:3px solid var(--bg);outline-offset:3px;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.qn-b:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg),0 8px 22px rgb(0 0 0 / .26)}
 .qn.open .qi{animation:qpop .42s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--n) * 24ms)}
 @keyframes qpop{from{opacity:0;transform:translateY(10px) scale(.94)}}
 @media (prefers-reduced-motion:reduce){

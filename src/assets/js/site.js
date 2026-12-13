@@ -312,6 +312,8 @@ function relayout() {
   zumAnker();
 }
 addEventListener('scroll', ask, {passive: true});
+addEventListener('keydown', e => { if (e.key === 'Tab') root.classList.add('kb-nav'); }, true);
+for (const ev of ['wheel', 'touchstart', 'pointerdown']) addEventListener(ev, () => root.classList.remove('kb-nav'), {passive: true});
 /* Das Einrasten an den Stationen übernimmt allein CSS (scroll-snap). Mausrad, Tasten, Touch und Scrollbalken bleiben beim Browser,
    der Punkt folgt in jedem Bild der echten Scrollposition. Nur der Klick auf "Verlauf" fährt gezielt zur ersten Station. */
 for (const a of $$('a[href="#verlauf"]')) a.addEventListener('click', e => {
@@ -414,7 +416,8 @@ qt.addEventListener('click', e => {
   // Per Tastatur ausgelöst: Fokus an den Seitenanfang, damit es dort weitergeht
   if (e.detail === 0) $('.brand').focus({preventScroll: true});
 });
-const qb = $('.qn-b', qn), qItems = $$('.qi', qn);
+const qb = $('.qn-b', qn), qm = $('.qn-m', qn), qItems = $$('.qi', qn);
+qn.inert = true; qm.inert = true; qt.inert = true;
 let qOpen = false, qPress = false, qMoved = false, qWas = false, qx = 0, qy = 0, qy0 = 0, qHot = null, qShown = false;
 const qHit = (x, y) => { const e = d.elementFromPoint(x, y); return e && e.closest ? e.closest('.qi') : null; };
 function qHotAt(x, y) {
@@ -428,7 +431,11 @@ function qSet(open) {
   if (open === qOpen) return;
   qOpen = open;
   qn.classList.toggle('open', open);
-  qt.classList.toggle('show', !open && scrollY > innerHeight * .6);
+  qm.inert = !open;
+  if (open) qn.inert = false;
+  const qtVis = !open && scrollY > innerHeight * .6;
+  qt.classList.toggle('show', qtVis);
+  qt.inert = !qtVis;
   qb.setAttribute('aria-expanded', String(open));
   if (open) {
     const y = scrollY, c = y >= FY - 4 ? QI.length - 1 : y >= PY - 4 ? QI.length - 2 : k > -1 ? k + 1 : 0;
@@ -449,8 +456,11 @@ function qGo(i, kb = false) {
 }
 function qSync(y, vh) {
   const show = y > vh * .35 && y < FY - vh * .6;
-  qn.classList.toggle('show', show || qOpen);
-  qt.classList.toggle('show', y > vh * .6 && !qOpen);
+  const qnVis = show || qOpen, qtVis = y > vh * .6 && !qOpen;
+  qn.classList.toggle('show', qnVis);
+  qn.inert = !qnVis;
+  qt.classList.toggle('show', qtVis);
+  qt.inert = !qtVis;
   qt.classList.toggle('solo', !show && !qOpen);
   if (show && !qShown) { qShown = true; qn.classList.add('hello'); setTimeout(() => qn.classList.remove('hello'), 4200); }
 }
