@@ -7,7 +7,8 @@ site:
   pageName: Profile
   cvName: CV (PDF)
   quote: "A mock shows what something looks like, not what it is. Now that agents help build, quality comes from somewhere else: from rules, skills and checks that live in the code."
-  role: UI Design Engineer at SIGNAL IDUNA
+  jobTitle: Senior UI Design Engineer
+  role: Senior UI Design Engineer at SIGNAL IDUNA
   home: At home between Dortmund and Münster, Germany
   lead: Since 2008 I have worked where design turns into code, from campaigns and an online shop for 28 markets to enterprise platforms in SAP and insurance. Today I build design systems and the rules by which teams and their AI agents build accessible interfaces.
   bereiche:
@@ -18,15 +19,15 @@ site:
     code: Code
     system: Systems
   cv: Knut-Ludtmann-CV.pdf
-  hinweis: The email address is still a placeholder.
-  credential: Diplom-Designer (FH), degree in media design
+  credential: Diplom-Designer (M.A. / B.F.A. equivalent), Media & Computer Science
   region: North Rhine-Westphalia
   knowsAbout:
     - Design systems
     - Design tokens (DTCG)
     - Accessibility
     - Front-end architecture
-    - Angular
+    - TypeScript
+    - Web Standards (HTML/ARIA, Web Components, CSS Architecture)
     - DesignOps
     - Agentic software development
     - Model Context Protocol

@@ -1,0 +1,68 @@
+---
+permalink: /impressum/index.html
+eleventyExcludeFromCollections: true
+---
+{%- set L = l10n.de %}
+{%- set site = L.site %}
+{%- set T = L.t %}
+<!DOCTYPE html>
+<html lang="de" class="subpage">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{{ T.impressum }} · {{ site.name }}</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='white' stroke='%23cf3a10' stroke-width='8'/%3E%3C/svg%3E">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css{{ "assets/css/site.css" | v }}">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js','go')</script>
+</head>
+<body>
+<header class="wrap top" id="top">
+<a class="brand" href="../">{{ site.name }}</a>
+<nav aria-label="{{ T.navLabel }}"><ul class="nav">
+<li><a href="../">{{ T.zurueckStart }}</a></li>
+</ul></nav>
+<div class="tools" role="group" aria-label="{{ T.werkzeuge }}">
+<button class="theme" type="button" aria-pressed="false" aria-label="{{ T.dunkel }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="sun" cx="12" cy="12" r="4.2"/><g class="rays"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M5.3 18.7l1.55-1.55M17.15 6.85l1.55-1.55"/></g><path class="moon" d="M20 14.6A8.3 8.3 0 0 1 9.4 4 8.3 8.3 0 1 0 20 14.6Z"/></svg></button>
+</div>
+</header>
+<main class="wrap legal">
+<h1>{{ T.impressum }}</h1>
+<h2>Angaben gemäß § 5 DDG</h2>
+<address>
+{{ site.name }}<br>
+{{ site.impressum.street }}<br>
+{{ site.impressum.city }}<br>
+{{ site.impressum.country }}
+</address>
+<h2>Kontakt</h2>
+<p>E-Mail: <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+<p>{{ site.name }}, Anschrift wie oben.</p>
+<h2>Hinweis zum Datenschutz</h2>
+<p>Diese Website ist eine statische Seite ohne Tracking, ohne Analyse-Dienste und ohne Cookies. Alle Schriften und Skripte werden direkt über diese Domain ausgeliefert. Die Bereitstellung erfolgt über GitHub Pages (GitHub, Inc.), wobei technisch notwendige Server-Zugriffsdaten (z. B. IP-Adresse und Zeitstempel) durch den Hosting-Anbieter verarbeitet werden können.</p>
+</main>
+<footer class="foot">
+<div class="wrap foot-in">
+<p class="fine">© {{ jahr }} {{ site.name }} · <a href="../">{{ T.zurueckStart }}</a></p>
+</div>
+</footer>
+<script>
+{
+  const root = document.documentElement, darkQ = matchMedia('(prefers-color-scheme: dark)'), btn = document.querySelector('.theme');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : darkQ.matches;
+  const sync = () => btn?.setAttribute('aria-pressed', String(isDark()));
+  btn?.addEventListener('click', () => {
+    const dark = !isDark();
+    if (dark === darkQ.matches) { delete root.dataset.theme; try { localStorage.removeItem('theme'); } catch (e) {} }
+    else { root.dataset.theme = dark ? 'dark' : 'light'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {} }
+    sync();
+  });
+  darkQ.addEventListener?.('change', sync);
+  sync();
+}
+</script>
+</body>
+</html>

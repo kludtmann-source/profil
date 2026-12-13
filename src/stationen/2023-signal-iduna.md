@@ -2,7 +2,7 @@
 learning: Design-Systeme im Konzern skalieren   # ENTWURF, bitte prüfen
 title: SIGNAL IDUNA
 place: Dortmund
-role: UI Design Engineer und KI-Champion
+role: UI Design Engineer · Design-Systeme & Agentic Tooling
 start: "2023-03"
 zone: system
 icon: layers
@@ -39,4 +39,4 @@ Für die Internalisierung eines Versicherungsprodukts unter DORA-Zeitdruck habe 
 
 ## Agentische Entwicklung
 
-Als KI-Champion bringe ich spezifikationsgetriebene Entwicklung in die Teams. Tokens, Spezifikationen und UI-Muster stelle ich als Skills bereit, die Coding-Agenten direkt nutzen. Die Regeln liegen im Harness, die Checks laufen vor dem Review. Reviewer prüfen dann Fachlichkeit, nicht Abstände. Wo Prüfungen noch Handarbeit waren, übernehmen eigene Agenten, etwa ein BFSG-Audit-Agent.
+Ich treibe spezifikationsgetriebene Entwicklung in die Teams voran. Tokens, Spezifikationen und UI-Muster stelle ich als Skills bereit, die Coding-Agenten direkt nutzen. Die Regeln liegen im Harness, die Checks laufen vor dem Review. Reviewer prüfen dann Fachlichkeit, nicht Abstände. Wo Prüfungen noch Handarbeit waren, übernehmen eigene Agenten, etwa ein BFSG-Audit-Agent.

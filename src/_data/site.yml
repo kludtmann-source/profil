@@ -29,13 +29,16 @@ zones:
 cv: Knut-Ludtmann-Lebenslauf.pdf
 
 # Kontakt
-email: hallo@knut-ludtmann.de
-hinweis: Die E-Mail-Adresse ist noch ein Platzhalter.   # Zeile löschen, sobald alles stimmt (der englische Hinweis verschwindet dann mit)
+email: mail@knut-ludtmann.de
 links:
   - text: GitHub
     url: https://github.com/kludtmann-source
   - text: AXDS
     url: https://kludtmann-source.github.io/axds/
+impressum:
+  street: Asternweg 21
+  city: 59394 Nordkirchen
+  country: Deutschland
 
 # Strukturierte Daten für Suchmaschinen und KI-Agenten (schema.org/Person)
 jobTitle: UI Design Engineer
@@ -48,7 +51,8 @@ knowsAbout:
   - Design Tokens (DTCG)
   - Barrierefreiheit
   - Frontend-Architektur
-  - Angular
+  - TypeScript
+  - Web Standards (HTML/ARIA, Web Components, CSS Architecture)
   - DesignOps
   - Agentische Softwareentwicklung
   - Model Context Protocol

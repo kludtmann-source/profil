@@ -14,7 +14,7 @@
 <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">{{ T.zeitraum }}</th><th role="columnheader" scope="col">{{ T.rolle }}</th><th role="columnheader" scope="col">{{ a.org }}</th></tr></thead>
 <tbody role="rowgroup">
 {%- for s in liste %}
-<tr role="row"><th role="rowheader" scope="row" class="cv-z">{{ s | zeitraumKurz(lang) | safe }}</th><td role="cell" class="cv-b"><span class="cv-r">{{ s.data.role }}</span><span class="cv-t">{{ s.data.teaser }}</span></td><td role="cell" class="cv-o">{{ s.data.title }}{% if s.data.place %}, {{ s.data.place }}{% endif %}</td></tr>
+<tr role="row"><th role="rowheader" scope="row" class="cv-z">{{ s | zeitraumKurz(lang) | safe }}</th><td role="cell" class="cv-b"><span class="cv-r">{{ s.data.role }}<span class="sr">:</span></span> <span class="cv-t">{{ s.data.teaser }}</span></td><td role="cell" class="cv-o">{{ s.data.title }}{% if s.data.place %}, {{ s.data.place }}{% endif %}</td></tr>
 {%- endfor %}
 </tbody>
 </table>

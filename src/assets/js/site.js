@@ -27,7 +27,7 @@ themeBtn?.addEventListener('click', () => themeSet(!isDark()));
 darkQ.addEventListener?.('change', themeSync);
 themeSync();
 
-const world = $('#world'), claim = $('.claim'), route = $('.route');
+const world = $('#world'), claimWrap = $('.claim-wrap'), claim = $('.claim'), route = $('.route');
 const line = $('.line'), lit = $('.lit'), dash = $('.dash'), token = $('.token');
 const dlg = $('#station'), sc = $('.st', dlg), closeBtn = $('.close', dlg);
 const main = $('.main', dlg), mid = $('.mid', dlg), countEl = $('.count', dlg), zoneEl = $('.zl', dlg), periodEl = $('.pl', dlg);
@@ -150,13 +150,13 @@ const stripBtns = $$('button', strip);
 
 /* Claim exakt auf die Breite setzen */
 function fit() {
-  claim.style.fontSize = '';
+  claimWrap.style.fontSize = '';
   claim.classList.add('measure');
   const fs = parseFloat(getComputedStyle(claim).fontSize);
   const w = Math.max(...$$('.ln', claim).map(l => l.getBoundingClientRect().width));
   claim.classList.remove('measure');
   const avail = claim.clientWidth;
-  if (w > avail) claim.style.fontSize = Math.floor(fs * avail / w * 0.96) + 'px';
+  if (w > avail) claimWrap.style.fontSize = Math.floor(fs * avail / w * 0.96) + 'px';
 }
 
 /* Jeder Eintrag soll in eine Bildschirmhöhe abzüglich Vorschau passen, damit die nächste Zeile unten sichtbar bleibt.
@@ -169,7 +169,7 @@ function heroFit() {
   for (const k of steps) {
     if (hero.offsetHeight <= room + 1) break;
     hero.classList.add(k);
-    if (k === 's3') claim.style.fontSize = Math.floor(parseFloat(getComputedStyle(claim).fontSize) * .76) + 'px';
+    if (k === 's3') claimWrap.style.fontSize = Math.floor(parseFloat(getComputedStyle(claim).fontSize) * .76) + 'px';
   }
 }
 
@@ -436,9 +436,16 @@ function qSet(open) {
     qy0 = y;
   } else qHotAt(-1, -1);
 }
-function qGo(i) {
+function qGo(i, kb = false) {
   qSet(false);
   hop(QI[i].to());
+  if (kb) setTimeout(() => {
+    const f = i === 0 ? $('.brand') : i <= N ? stations[i - 1].btn : i === N + 1 ? $('#kurzprofil h2') : $('#kontakt h2');
+    if (f) {
+      if (!f.hasAttribute('tabindex') && !f.matches('a, button')) f.setAttribute('tabindex', '-1');
+      f.focus({preventScroll: true});
+    }
+  }, RM.matches ? 0 : 500);
 }
 function qSync(y, vh) {
   const show = y > vh * .35 && y < FY - vh * .6;
@@ -473,16 +480,17 @@ qb.addEventListener('pointerup', e => qEnd(e, false));
 qb.addEventListener('pointercancel', e => qEnd(e, true));
 qb.addEventListener('contextmenu', e => e.preventDefault());
 qb.addEventListener('click', e => { if (e.detail === 0) qSet(!qOpen); });   // Tastatur und Screenreader
-qn.addEventListener('click', e => { const it = e.target.closest && e.target.closest('.qi'); if (it) qGo(+it.dataset.q); });
+qn.addEventListener('click', e => { const it = e.target.closest && e.target.closest('.qi'); if (it) qGo(+it.dataset.q, e.detail === 0); });
 qn.addEventListener('keydown', e => {
   if (!qOpen) return;
   const i = qItems.indexOf(d.activeElement);
   if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); qSet(false); qb.focus(); return; }
-  const nx = e.key === 'ArrowDown' ? i + 1 : e.key === 'ArrowUp' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? qItems.length - 1 : null;
+  const nx = e.key === 'ArrowDown' ? (i < 0 ? 0 : i + 1) : e.key === 'ArrowUp' ? (i < 0 ? qItems.length - 1 : i - 1) : e.key === 'Home' ? 0 : e.key === 'End' ? qItems.length - 1 : null;
   if (nx == null) return;
   e.preventDefault();
   (qItems[(nx + qItems.length) % qItems.length] || qItems[0]).focus();
 });
+qn.addEventListener('focusout', e => { if (qOpen && !qn.contains(e.relatedTarget)) qSet(false); });
 d.addEventListener('pointerdown', e => { if (qOpen && !qn.contains(e.target)) qSet(false); }, true);
 addEventListener('scroll', () => { if (qOpen && !qPress && Math.abs(scrollY - qy0) > 48) qSet(false); }, {passive: true});
 
@@ -788,7 +796,7 @@ function boom(e) {
   if (RM.matches || BOOM.on || !pxCx || root.classList.contains('lock')) return;
   const dots = boomDots();
   if (!dots.length) return;
-  const claimEl = pxEl.closest('.claim'), fs = parseFloat(getComputedStyle(pxEl).fontSize), pad = fs * 1.4;
+  const claimEl = pxEl.closest('.claim-wrap'), fs = parseFloat(getComputedStyle(pxEl).fontSize), pad = fs * 1.4;
   const rw = pxEl.getBoundingClientRect(), rc = claimEl.getBoundingClientRect();
   if (!BOOM.cv) {
     BOOM.cv = d.createElement('canvas');
