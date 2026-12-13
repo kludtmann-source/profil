@@ -34,7 +34,7 @@
 {# Der Claim ist Gestaltung: "Pixel" läuft in Punktmatrix, "Prinzip." zieht sich über die Breitenachse auf #}
 <section class="wrap hero" aria-labelledby="claim">
 <div class="claim-wrap">
-<h1 class="claim" id="claim"><span class="sr">{{ site.name }}: {{ T.claim | join(" ") }}</span><span class="claim-vis" aria-hidden="true"><span class="ln"><span class="w">{{ T.claim[0] }}</span> <span class="w px">{{ T.claim[1] }}</span></span> <span class="ln"><span class="w">{{ T.claim[2] }}</span> <span class="w pz">{{ T.claim[3] }}</span></span></span></h1>
+<h1 class="claim" id="claim"><span class="sr">{{ site.name }}: </span><span class="ln"><span class="w">{{ T.claim[0] }}</span> <span class="w px">{{ T.claim[1] }}</span></span> <span class="ln"><span class="w">{{ T.claim[2] }}</span> <span class="w pz">{{ T.claim[3] }}</span></span></h1>
 {#- Störer: außerhalb von h1, damit sein Text nicht am Claim klebt. Hängt an .claim-wrap und skaliert mit dessen Schriftgröße. #}
 <p class="stoerer" lang="en"><svg class="st-r" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><circle cx="6" cy="10" r="4.2" fill="#cf3a10"/><path class="st-b1" d="M13 4.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="#cf3a10" stroke-width="2.6" stroke-linecap="square"/><path class="st-b2" d="M18.5 1a12.5 12.5 0 0 1 0 18" fill="none" stroke="#cf3a10" stroke-width="2.6" stroke-linecap="square"/></svg><span class="st-w">Harness</span> <span class="st-s">is</span> <span class="st-w">calling</span></p>
 </div>
@@ -125,10 +125,10 @@
 <h2 id="kp-h">{{ T.kurzprofil }}</h2>
 <p class="kp-lead">{{ site.lead }}</p>
 <dl class="kp-f">
-<dt>{{ T.aktuell }}</dt><dd>{{ aktuell.data.role }} {{ T.bei }} {{ aktuell.data.title }}{% if aktuell.data.place %}, {{ aktuell.data.place }}{% endif %}, {{ aktuell | zeitraumLang(lang) }}</dd>
-<dt>{{ T.schwerpunkte }}</dt><dd><ul class="tags" aria-label="{{ T.schwerpunkte }}">{% for k in site.knowsAbout %}<li>{{ k }}</li>{% endfor %}</ul></dd>
-<dt>{{ T.ausbildung }}</dt><dd>{{ site.credential }}, {{ site.alumniOf }}</dd>
-<dt>{{ T.standort }}</dt><dd>{{ site.home }}</dd>
+<dt>{{ T.aktuell }}<span class="sr">:</span></dt> <dd>{{ aktuell.data.role }} {{ T.bei }} {{ aktuell.data.title }}{% if aktuell.data.place %}, {{ aktuell.data.place }}{% endif %}, {{ aktuell | zeitraumLang(lang) }}</dd>
+<dt>{{ T.schwerpunkte }}<span class="sr">:</span></dt> <dd><ul class="tags" aria-label="{{ T.schwerpunkte }}">{% for k in site.knowsAbout %}<li>{{ k }}</li>{% endfor %}</ul></dd>
+<dt>{{ T.ausbildung }}<span class="sr">:</span></dt> <dd>{{ site.credential }}, {{ site.alumniOf }}</dd>
+<dt>{{ T.standort }}<span class="sr">:</span></dt> <dd>{{ site.home }}</dd>
 </dl>
 <p class="kp-act"><a class="kp-pdf" href="{{ L.rel }}{{ site.cv }}" type="application/pdf" download>{{ T.cvLink }} <svg class="ic" aria-hidden="true"><use href="#i-d"/></svg></a><a class="kp-mail" href="#kontakt">{{ T.kontaktAufnehmen }}</a></p>
 </div>
@@ -158,7 +158,7 @@
 <summary>{{ T.spec }}</summary>
 <dl>
 {%- for e in spec %}
-<dt>{{ e.term }}</dt><dd>{{ e.text }}</dd>
+<dt>{{ e.term }}<span class="sr">:</span></dt> <dd>{{ e.text }}</dd>
 {%- endfor %}
 </dl>
 </details>

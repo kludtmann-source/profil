@@ -68,7 +68,6 @@ html:not(.js) .theme{display:none}
 .hero{container-type:inline-size;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--hh) - var(--top,76px));min-height:calc(100svh - var(--hh) - var(--top,76px));padding-block:clamp(12px,3.2vw,48px) clamp(20px,2.6vw,36px)}
 .claim-wrap{position:relative;font-size:min(clamp(44px,9.6vw,148px),calc(100cqw / 6.8))}
 .claim{margin:0;font-size:inherit;font-weight:800;font-stretch:112%;line-height:.98;letter-spacing:-.035em}
-.claim-vis{display:block}
 .claim .ln{display:block;width:max-content;white-space:nowrap}
 .claim .w{display:inline-block}
 .px{font-family:"Doto",var(--f);font-weight:900;letter-spacing:0;font-variation-settings:"wght" var(--dw,900),"ROND" var(--rd)}
