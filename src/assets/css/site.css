@@ -553,13 +553,21 @@ html{scroll-behavior:auto;scroll-snap-type:y proximity}
   .px{font-family:var(--f)!important;font-variation-settings:normal!important;font-weight:800!important;background:none!important;color:#16120f!important;-webkit-text-fill-color:#16120f!important;-webkit-background-clip:border-box!important;background-clip:border-box!important}
 
   /* Stationen linearisieren und alle versteckten Texte zeigen */
-  .halt{min-height:0!important;break-inside:avoid;page-break-inside:avoid;margin-bottom:16pt}
+  .halt{min-height:0!important;break-inside:auto;margin-bottom:16pt}
+  .hd{break-inside:avoid;break-after:avoid}
   .hd,.stage{display:block!important}
   .js .halt .hook .w>span{transform:none!important}
   .js .halt :is(.sub,.hook,.tease,.facts li,.stage .tags){opacity:1!important;transform:none!important}
   .stage .facts li{display:list-item!important}
+  /* squeeze()-Fit-Klassen (t1–t7) blenden am Bildschirm Fakten/Teaser/Tags/Meta aus, um Stationen in die Höhe zu quetschen – im Druck zeigen */
+  .halt .stage :is(.meta,.tease,.facts){display:block!important}
+  .halt .stage .tags{display:flex!important}
   .hook,.halt.here .hook,.t,.halt:is(.here,:hover,:focus-within) .t.t{color:#16120f!important;background:none!important}
   .meta,.tease,.kp-f dt{color:#4a433d!important}
+  /* Ausführlicher Eintragstext (sonst nur im Detail-Panel): Fließtext und Links zeigen, Dubletten zum Stage-Teil ausblenden */
+  .js .more{display:block!important}
+  .more .lede,.more .when,.more .rate,.more .facts,.more .tags{display:none!important}
+  .more .links a .ic{display:none!important}
 
   /* Kurzprofil und Footer auf Weiß */
   .kp{background:#fff!important}
