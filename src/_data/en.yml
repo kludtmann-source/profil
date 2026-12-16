@@ -3,14 +3,14 @@
 # ENTWURF, bitte prüfen: Übersetzung von Claude
 
 site:
-  description: Knut Ludtmann, UI Design Engineer. Design systems, DTCG token architecture, accessibility and agentic development. Lessons learned on the way from pixel to principle.
+  description: "Knut Ludtmann: Frontend & UI platform architect (Dortmund/Münster area). Design systems, DTCG tokens, accessibility (EAA/WCAG 2.1 AA) and agentic SDLC with MCP at SIGNAL IDUNA."
   pageName: Profile
   cvName: CV (PDF)
   quote: "A mock shows what something looks like, not what it is. Now that agents help build, quality comes from somewhere else: from rules, skills and checks that live in the code."
-  jobTitle: Senior UI Design Engineer
-  role: Senior UI Design Engineer at SIGNAL IDUNA
-  home: At home between Dortmund and Münster, Germany
-  lead: Since 2008 I have worked where design turns into code, from campaigns and an online shop for 28 markets to enterprise platforms in SAP and insurance. Today I build design systems and the rules by which teams and their AI agents build accessible interfaces.
+  jobTitle: Frontend & Design System Architect
+  role: Frontend & Design System Architecture · Agentic Tooling at SIGNAL IDUNA
+  home: Dortmund / Münster area, Germany
+  lead: Since 2008 I have worked where design turns into resilient software architecture—from international e-commerce platforms across 28 markets to business-critical enterprise systems in SAP and insurance environments. Today I architect design systems, automated quality gates, and the agentic harness that enables product teams and coding agents to ship accessible interfaces by default.
   bereiche:
     ich: Personal
     arbeit: Work
@@ -22,15 +22,15 @@ site:
   credential: Diplom-Designer (M.A. / B.F.A. equivalent), Media & Computer Science
   region: North Rhine-Westphalia
   knowsAbout:
+    - Frontend & UI architecture
+    - Agentic SDLC & harness engineering
+    - Model Context Protocol (MCP)
     - Design systems
     - Design tokens (DTCG)
-    - Accessibility
-    - Front-end architecture
+    - Accessibility (EAA / WCAG 2.1 AA)
+    - Web Standards (Web Components, ARIA, CSS Architecture)
     - TypeScript
-    - Web Standards (HTML/ARIA, Web Components, CSS Architecture)
-    - DesignOps
-    - Agentic software development
-    - Model Context Protocol
+    - DesignOps & CI/CD governance
 
 skala:
   titel: Takeaways

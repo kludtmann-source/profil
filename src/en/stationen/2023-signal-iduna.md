@@ -1,14 +1,14 @@
 ---
 # English text for src/stationen/2023-signal-iduna.md. Dates, zone, icon and ratings come from the German file.
 learning: Scale design systems across an enterprise   # ENTWURF, bitte prüfen
-role: Senior UI Design Engineer · Design Systems & Agentic Tooling
+role: "Frontend & UI Platform Architect (Role: UI Design Engineer) · Design Systems & Agentic SDLC"
 teaser: Token architecture, one suite instead of many silos, conformance as a pipeline check, and the path to agentic development.
 hook: "Six correction loops per screen, then zero. Fixed in the harness, not in the code."
 facts:
-  - "Pilot for agentic development: correction loops per screen until design system standard down from six to zero, fixed in the harness rather than in the code"
+  - "Frontend architecture and harness engineering for a top-3 corporate AI initiative: Server-Driven UI and automated EAA/WCAG 2.1 AA pipeline gates, manual correction loops per screen reduced from six to zero"
+  - "Code-first DTCG token architecture in three tiers and multi-stack UI governance across 94 components on web, mobile app, and core enterprise platforms"
   - "UX task force under DORA (EU financial resilience regulation) time pressure: go-live in six weeks instead of two months, backed by evidence-based validation in an in-house usability testing lab"
   - "One Suite: product silos merged into an NX monorepo architecture, open to contributions from the teams"
-  - Three-tier DTCG token architecture
   - "Tiered conformance model: principle-conformant, token-conformant, fully design-system-conformant"
   - EU Accessibility Act (BFSG) audit agent that automates manual governance checks
   - MCP server for tokens and component schemas

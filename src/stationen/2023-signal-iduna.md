@@ -2,17 +2,17 @@
 learning: Design-Systeme im Konzern skalieren   # ENTWURF, bitte prüfen
 title: SIGNAL IDUNA
 place: Dortmund
-role: UI Design Engineer · Design-Systeme & Agentic Tooling
+role: "Frontend & UI Platform Architect (Rolle: UI Design Engineer) · Design-Systeme & Agentic SDLC"
 start: "2023-03"
 zone: system
 icon: layers
 teaser: Token-Architektur, eine Suite statt vieler Silos, Konformität als Prüfbefund in der Pipeline und der Weg zu agentischer Entwicklung.
 hook: "Sechs Korrekturschleifen pro Screen, dann null. Gelöst im Harness, nicht im Code."
 facts:
-  - "Pilot für agentische Entwicklung: Korrekturschleifen je Screen bis zum Design-System-Standard von sechs auf null, behoben im Harness statt im Code"
+  - "Frontend-Architektur und Harness Engineering in einer Top-3-KI-Konzerninitiative: Server-Driven UI und automatisierte BFSG-/WCAG-2.1-AA-Quality-Gates, manuelle Korrekturschleifen je Screen von sechs auf null reduziert"
+  - "Code-First-Token-Architektur (DTCG) in drei Schichten und Multi-Stack-Governance über 94 Komponenten auf Web-, App- und Bestandsplattformen"
   - "UX-Taskforce unter DORA-Zeitdruck: Go-Live in sechs Wochen statt zwei Monaten, abgesichert durch evidenzbasierte Validierung im Test Café"
   - "One Suite: Produkt-Silos in einer NX-Monorepo-Architektur zusammengeführt, offen für Beiträge aus den Teams"
-  - DTCG-Token-Architektur in drei Schichten
   - "Stufenmodell für Konformität: prinzipien-konform, token-konform, vollständig DS-konform"
   - BFSG-Audit-Agent, der manuelle Governance-Prüfungen automatisiert
   - MCP-Server für Tokens und Komponenten-Schemata

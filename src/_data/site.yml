@@ -5,14 +5,14 @@ name: Knut Ludtmann
 url: https://www.knut-ludtmann.de/
 pageName: Profil
 cvName: Lebenslauf (PDF)
-description: Knut Ludtmann, UI Design Engineer. Design-Systeme, DTCG-Token-Architektur, Barrierefreiheit und agentische Entwicklung. Erkenntnisse auf dem Weg vom Pixel zum Prinzip.
+description: "Knut Ludtmann: Frontend- & UI-Plattform-Architekt (Raum Dortmund/Münster). Design-Systeme, DTCG-Tokens, Barrierefreiheit (BFSG/WCAG 2.1 AA) und Agentic SDLC mit MCP bei SIGNAL IDUNA."
 
 # Unter dem Claim: ein Satz in deiner Stimme, darunter Rolle und Wohnort (ohne Anführungszeichen schreiben, die setzt das Design)
 quote: "Ein Mock zeigt, wie etwas aussieht, nicht was es ist. Seit Agenten mitbauen, entsteht Qualität woanders: in Regeln, Skills und Prüfungen, die im Code leben."
-role: UI Design Engineer bei SIGNAL IDUNA
-home: Zu Hause zwischen Dortmund und Münster
+role: Frontend- & Design-System-Architektur · Agentic Tooling bei SIGNAL IDUNA
+home: Raum Dortmund / Münster
 # Sachlicher Kurztext: steht im Kurzprofil, im Lebenslauf und in llms.txt für KI-Agenten
-lead: Seit 2008 arbeite ich dort, wo Gestaltung zu Code wird, von Kampagnen und einem eShop für 28 Märkte bis zu Enterprise-Plattformen im SAP- und Versicherungsumfeld. Heute baue ich Design-Systeme und die Regeln, nach denen Teams und ihre KI-Agenten barrierefreie Oberflächen bauen.
+lead: Seit 2008 arbeite ich dort, wo Gestaltung zu belastbarer Software-Architektur wird – von internationalen E-Commerce-Plattformen für 28 Märkte bis zu geschäftskritischen Enterprise-Systemen im SAP- und Versicherungsumfeld. Heute verantworte ich Token- und Design-System-Architekturen, automatisierte Quality Gates und den technischen Harness, mit dem Produktteams und Coding-Agenten nachweisbar barrierefreie Oberflächen liefern.
 
 # Bereiche im Zeitstrahl: Überschrift beim Wechsel (Farbe: ich = rot, arbeit = petrol)
 bereiche:
@@ -41,18 +41,18 @@ impressum:
   country: Deutschland
 
 # Strukturierte Daten für Suchmaschinen und KI-Agenten (schema.org/Person)
-jobTitle: UI Design Engineer
+jobTitle: Frontend & Design System Architect
 worksFor: SIGNAL IDUNA
 alumniOf: Mediadesign Hochschule für Design und Informatik
 credential: Diplom-Designer (FH)
 region: Nordrhein-Westfalen
 knowsAbout:
+  - Frontend- & UI-Architektur
+  - Agentic SDLC & Harness Engineering
+  - Model Context Protocol (MCP)
   - Design-Systeme
   - Design Tokens (DTCG)
-  - Barrierefreiheit
-  - Frontend-Architektur
+  - Barrierefreiheit (BFSG / WCAG 2.1 AA)
+  - Web Standards (Web Components, ARIA, CSS Architecture)
   - TypeScript
-  - Web Standards (HTML/ARIA, Web Components, CSS Architecture)
-  - DesignOps
-  - Agentische Softwareentwicklung
-  - Model Context Protocol
+  - DesignOps & CI/CD Governance

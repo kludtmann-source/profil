@@ -22,6 +22,9 @@ const datum = v => {
 };
 const lang = (d, l) => (d.m ? `${wl(l).m[d.m - 1]} ${d.y}` : `${d.y}`);
 const sortKey = s => String(s.data.start || s.data.end || "");
+// Eine laufende Station, die im laufenden Kalenderjahr begonnen hat, zeigt nur das Jahr
+// (nicht "seit 2026"). Ab dem Folgejahr greift wieder die "seit"-Form.
+const nowYear = new Date().getFullYear();
 
 export default function (eleventyConfig) {
   eleventyConfig.addDataExtension("yml,yaml", contents => load(contents));
@@ -58,7 +61,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("zeitraum", (s, l) => {
     const a = datum(s.data.start), b = datum(s.data.end);
     if (a && b) return a.y === b.y ? `${a.y}` : `${a.y}–${b.y}`;
-    if (a) return `${wl(l).seit} ${a.y}`;
+    if (a) return a.y === nowYear ? `${a.y}` : `${wl(l).seit} ${a.y}`;
     return b ? `${b.y}` : "";
   });
 
@@ -66,7 +69,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("zeitraumLang", (s, l) => {
     const a = datum(s.data.start), b = datum(s.data.end);
     if (a && b) return `${lang(a, l)} ${wl(l).bis} ${lang(b, l)}`;
-    if (a) return `${wl(l).seit} ${lang(a, l)}`;
+    if (a) return a.y === nowYear ? lang(a, l) : `${wl(l).seit} ${lang(a, l)}`;
     return b ? lang(b, l) : "";
   });
 
