@@ -371,28 +371,6 @@ function hop(y) {
   scrollTo({top: hopTo, behavior: 'smooth'});
   hopT = setTimeout(() => hopGo && hopGo(), 450);
 }
-/* Schnellspur nach oben: Wer weiter unten ist und mehrfach oder kräftig nach oben scrollt, wird mit demselben Sprung (hop)
-   direkt an den Anfang befördert, statt den ganzen Verlauf hochzurollen. Gemessen wird der aufsummierte Aufwärts-Schub von
-   Mausrad/Trackpad in einem kurzen Zeitfenster; einzelne ruhige Scrolls nach oben bleiben unberührt. Während des Sprungs
-   schluckt die Seite das Rad, damit die Bewegung nicht mit dem Browser-Scroll kämpft. */
-const FF_FENSTER = 500, FF_SCHUB = 3000, FF_TIEF = 1.3, FF_PAUSE = 1000;
-const ffEinheit = e => e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
-let ffSchub = 0, ffZeit = 0, ffCool = 0, ffAktiv = false;
-addEventListener('wheel', e => {
-  if (still() || dlg.open || busy) return;
-  if (!hopPhase) ffAktiv = false;
-  if (hopPhase) { if (ffAktiv && scrollY > 2) e.preventDefault(); return; }
-  const now = performance.now(), dy = e.deltaY * ffEinheit(e);
-  if (dy >= 0) { ffSchub = 0; return; }
-  if (now - ffZeit > FF_FENSTER) ffSchub = 0;
-  ffZeit = now;
-  ffSchub += -dy;
-  if (now > ffCool && scrollY > innerHeight * FF_TIEF && ffSchub > FF_SCHUB) {
-    ffSchub = 0; ffCool = now + FF_PAUSE; ffAktiv = true;
-    e.preventDefault();
-    hop(0);
-  }
-}, {passive: false});
 /* Links auf Abschnitte der Seite (#kurzprofil, #kontakt, #top) nutzen denselben Sprung. Per Tastatur kommt der Fokus mit. */
 for (const a of $$('a[href^="#"]:not([href="#verlauf"])')) {
   const t = d.getElementById(a.getAttribute('href').slice(1));
