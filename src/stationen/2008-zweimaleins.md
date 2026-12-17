@@ -6,6 +6,7 @@ role: Designer und Programmierer
 start: "2008-01"
 end: "2010-07"
 zone: gestaltung
+kompakt: true                  # früh/Herleitung: dezent abgestuft im Zeitstrahl
 icon: pen-tool
 teaser: Als Trainee für Design und Programmierung eingestiegen, als Designer und Programmierer gegangen. Eine Agentur, deren Handwerk es ist, komplexe Sachverhalte verständlich zu machen.
 hook: "Gestaltung und Code in einer Hand: Screendesigns, Microsites und Animationen für Konzerne wie T-Systems."

@@ -152,6 +152,17 @@ html:not(.js) .theme{display:none}
 .hero.s2 .role,.hero.s2 .home{font-size:15px}
 .hero.s4 .home{display:none}
 .hero.s5 .quote{display:none}
+/* Schnellzugriff im Hero: kompakter Scope und direkte Anker zu Kurzprofil/CV und Kontakt, damit Eilige sofort landen */
+.scope{margin:clamp(12px,1.6vw,20px) 0 0;max-width:36em;font-size:14px;font-weight:700;letter-spacing:.05em;line-height:1.45;text-transform:uppercase;color:var(--mut)}
+.jump{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(16px,2vw,26px) 0 0}
+.jump a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:1px solid color-mix(in oklab,var(--ink) 42%,transparent);border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;color:var(--ink);transition:background-color .3s,border-color .3s,color .3s}
+.jump a:hover{background:color-mix(in oklab,var(--ink) 7%,transparent);border-color:var(--ink);text-decoration:none}
+.jump a.primary{background:var(--line);border-color:var(--line);color:var(--on)}
+.jump a.primary:hover{background:color-mix(in oklab,var(--line) 86%,#000);border-color:color-mix(in oklab,var(--line) 86%,#000)}
+.jump a.primary .ic{color:var(--on)}
+.hero.s2 .scope{display:none}
+.hero.s3 .jump{margin-top:12px;gap:8px}
+.hero.s5 .jump{display:none}
 
 .head{height:var(--hh);align-items:end;padding-bottom:var(--pb);scroll-snap-align:end}
 .head h2,.y{margin:0;font-size:var(--t);line-height:1.05;letter-spacing:-.02em}
@@ -167,6 +178,12 @@ html:not(.js) .theme{display:none}
 .halt[data-zone=system]{--zb:var(--z1)}
 .halt[data-zone=code]{--zb:var(--z2)}
 .halt[data-zone=gestaltung]{--zb:var(--z3)}
+/* Kompakte (frühe) Stationen: Herleitung dezent abgestuft – kein voller Bildschirm, nur Jahr, Titel, Rolle und ein Teaser,
+   ohne großen Hook, Icon und Deko. Die vollen Details bleiben über die Detailansicht (Klick) erreichbar. */
+.halt.compact{min-height:0;scroll-snap-align:none;scroll-snap-stop:normal}
+.halt.compact .stage,.halt.compact .dots,.halt.compact .motes,.halt.compact .pulse{display:none}
+.halt.compact .hd{min-height:0;padding-bottom:clamp(10px,1.8svh,20px)}
+.js .halt.compact .sub{opacity:1}
 /* Bereich ("Ich", "Arbeit") steht über der ersten Station der Gruppe und wechselt Farbe von Linie, Jahr und Icon */
 .kick{position:absolute;left:calc(var(--rail) + var(--gap));top:calc(var(--kz) * .2);margin:0;font-size:clamp(18px,1.6vw,22px);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
 .hd{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);align-items:start;align-content:start;min-height:var(--peek);padding-top:var(--kz)}
@@ -538,7 +555,7 @@ html{scroll-behavior:auto;scroll-snap-type:y proximity}
   a{color:#16120f!important;text-decoration:none}
 
   /* Beiwerk raus: Schalter, Schnellnavigation, Linie, Punkt, Partikel, Icons, Störer, Panel, Pixel-Canvas */
-  .tools,.theme,.lang,.qn,.qup,.token,.line,.lit,.dash,.dots,.motes,.pulse,.stoerer,.pic,.cta,.boom,.copy,.node,canvas,#station{display:none!important}
+  .tools,.theme,.lang,.qn,.qup,.jump,.token,.line,.lit,.dash,.dots,.motes,.pulse,.stoerer,.pic,.cta,.boom,.copy,.node,canvas,#station{display:none!important}
   .halt::before,.meta::before{display:none!important}
 
   /* Claim lesbar und in ruhiger Größe; "Pixel" wieder als normales Wort statt Punktmatrix */
@@ -558,15 +575,17 @@ html{scroll-behavior:auto;scroll-snap-type:y proximity}
   .hd,.stage{display:block!important}
   .js .halt .hook .w>span{transform:none!important}
   .js .halt :is(.sub,.hook,.tease,.facts li,.stage .tags){opacity:1!important;transform:none!important}
-  .stage .facts li{display:list-item!important}
-  /* squeeze()-Fit-Klassen (t1–t7) blenden am Bildschirm Fakten/Teaser/Tags/Meta aus, um Stationen in die Höhe zu quetschen – im Druck zeigen */
-  .halt .stage :is(.meta,.tease,.facts){display:block!important}
+  /* squeeze()-Fit-Klassen (t1–t7) blenden Meta/Teaser/Tags aus – im Druck zeigen; die volle Fakten-Liste kommt aus .more */
+  .halt .stage :is(.meta,.tease){display:block!important}
   .halt .stage .tags{display:flex!important}
+  .halt .stage .facts{display:none!important}
   .hook,.halt.here .hook,.t,.halt:is(.here,:hover,:focus-within) .t.t{color:#16120f!important;background:none!important}
   .meta,.tease,.kp-f dt{color:#4a433d!important}
-  /* Ausführlicher Eintragstext (sonst nur im Detail-Panel): Fließtext und Links zeigen, Dubletten zum Stage-Teil ausblenden */
+  /* Ausführlicher Eintragstext (sonst nur im Detail-Panel): Fließtext, volle Fakten und Links zeigen */
   .js .more{display:block!important}
-  .more .lede,.more .when,.more .rate,.more .facts,.more .tags{display:none!important}
+  .more .when,.more .rate{display:none!important}
+  .more .facts{display:block!important}
+  .more .facts li{display:block!important}
   .more .links a .ic{display:none!important}
 
   /* Kurzprofil und Footer auf Weiß */

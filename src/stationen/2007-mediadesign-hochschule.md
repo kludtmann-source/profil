@@ -5,6 +5,7 @@ place: Berlin
 role: Diplom-Designer (FH), Mediadesign
 end: "2007-11"
 zone: gestaltung
+kompakt: true                  # früh/Herleitung: dezent abgestuft im Zeitstrahl
 art: ausbildung
 icon: graduation-cap
 short: Diplom

@@ -5,6 +5,7 @@ role: Webdesigner
 start: "2010-08"
 end: "2013-02"
 zone: gestaltung
+kompakt: true                  # früh/Herleitung: dezent abgestuft im Zeitstrahl
 icon: monitor
 teaser: Regionale Agenturen bei der Konzeption und Umsetzung von Web- und Interaktionsmedien unterstützt.
 hook: "Freiberuflich für regionale Agenturen: von der Konzeption bis zur Umsetzung von Web- und Interaktionsmedien."

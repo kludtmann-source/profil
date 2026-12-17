@@ -11,6 +11,8 @@ description: "Knut Ludtmann: Frontend- & UI-Plattform-Architekt (Raum Dortmund/M
 quote: "Ein Mock zeigt, wie etwas aussieht, nicht was es ist. Seit Agenten mitbauen, entsteht Qualität woanders: in Regeln, Skills und Prüfungen, die im Code leben."
 role: Frontend- & Design-System-Architektur · Agentic Tooling bei SIGNAL IDUNA
 home: Raum Dortmund / Münster
+# Kompakter Scope für den Schnellzugriff im Hero (harte Fakten auf einen Blick)
+scope: 94 Komponenten · Multi-Stack · DTCG · MCP · BFSG / WCAG 2.1 AA
 # Sachlicher Kurztext: steht im Kurzprofil, im Lebenslauf und in llms.txt für KI-Agenten
 lead: Seit 2008 arbeite ich dort, wo Gestaltung zu belastbarer Software-Architektur wird – von internationalen E-Commerce-Plattformen für 28 Märkte bis zu geschäftskritischen Enterprise-Systemen im SAP- und Versicherungsumfeld. Heute verantworte ich Token- und Design-System-Architekturen, automatisierte Quality Gates und den technischen Harness, mit dem Produktteams und Coding-Agenten nachweisbar barrierefreie Oberflächen liefern.
 

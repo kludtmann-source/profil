@@ -44,6 +44,13 @@
 <p class="role">{{ site.role }}</p>
 <p class="home">{{ site.home }}</p>
 </div>
+{%- if site.scope %}
+<p class="scope" data-in>{{ site.scope }}</p>
+{%- endif %}
+<p class="jump" data-in>
+<a class="primary" href="#kurzprofil">{{ T.profilCta }} <svg class="ic" aria-hidden="true"><use href="#i-d"/></svg></a>
+<a href="#kontakt">{{ T.kontaktAufnehmen }}</a>
+</p>
 </div>
 </section>
 
@@ -56,12 +63,12 @@
 
 <!-- Icons: Lucide (lucide.dev), ISC-Lizenz -->
 {%- for g in stationen | gruppen %}
-<ol class="halts">
+<ul class="halts">
 {%- for s in g.items %}
 {%- set id = s | stationId %}
 {%- set dauer = s | dauer(lang) %}
 {%- set si = id | length %}
-<li class="halt" data-bereich="{{ g.bereich }}" data-id="{{ id }}" data-short="{{ s.data.short or s.data.title }}" data-zone="{{ s.data.zone }}" data-zone-label="{{ site.zones[s.data.zone] }}" data-period="{{ s | zeitraumLang(lang) }}" data-dur="{{ dauer }}">
+<li class="halt{% if s.data.kompakt %} compact{% endif %}" data-bereich="{{ g.bereich }}" data-id="{{ id }}" data-short="{{ s.data.short or s.data.title }}" data-zone="{{ s.data.zone }}" data-zone-label="{{ site.zones[s.data.zone] }}" data-period="{{ s | zeitraumLang(lang) }}" data-dur="{{ dauer }}">
 {%- if loop.first %}
 <p class="kick" data-bereich="{{ g.bereich }}">{{ site.bereiche[g.bereich] or g.bereich }}</p>
 {%- endif %}
@@ -80,7 +87,7 @@
 <p class="hook">{{ (s.data.hook or s.data.teaser) | woerter | safe }}</p>
 <p class="tease">{{ s.data.teaser }}</p>
 {%- if s.data.facts %}
-<ul class="facts">{% for f in s.data.facts %}<li>{{ f }}</li>{% endfor %}</ul>
+<ul class="facts">{% for f in s.data.facts %}{% if loop.index < 4 %}<li>{{ f }}</li>{% endif %}{% endfor %}</ul>
 {%- endif %}
 <div class="grp">
 {%- if s.data.tags %}
@@ -95,7 +102,6 @@
 <span class="motes" aria-hidden="true">{% for m in range(0, 7) %}<i style="--x:{{ (m * 37 + si * 19 + 8) % 92 }}%;--y:{{ (m * 53 + si * 31 + 12) % 82 }}%;--sz:{{ 3 + (m * 5 + si) % 5 }}px;--dp:{{ ((m * 7 + si * 3) % 9 - 4) / 4 }};--t:{{ 9 + (m * 2 + si) % 7 }}s;--o:{{ 0.3 + ((m + si) % 4) * 0.1 }}"></i>{% endfor %}</span>
 <svg class="pulse" aria-hidden="true" width="1" height="1" viewBox="0 0 1 1"><circle r="15"/><circle r="15"/><circle r="15"/></svg>
 <div class="more">
-<p class="lede">{{ s.data.teaser }}</p>
 <p class="when">{{ s | zeitraumLang(lang) }}{% if dauer %}, {{ dauer }}{% endif %}</p>
 {#- Solange skala.yml "vorlaeufig: true" sagt, sind die Werte Platzhalter: dann nicht öffentlich zeigen (wie in llms-full.txt) #}
 {%- if s.data.bewertung and not skala.vorlaeufig %}
@@ -108,13 +114,10 @@
 {%- if s.data.links %}
 <p class="links">{% for l in s.data.links %}<a href="{{ l.url }}">{{ l.text }} <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a>{% endfor %}</p>
 {%- endif %}
-{%- if s.data.tags %}
-<ul class="tags" aria-label="{{ T.themen }}">{% for t in s.data.tags %}<li>{{ t }}</li>{% endfor %}</ul>
-{%- endif %}
 </div>
 </li>
 {%- endfor %}
-</ol>
+</ul>
 {%- endfor %}
 </div>
 
