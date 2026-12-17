@@ -11,6 +11,7 @@ eleventyExcludeFromCollections: true
 Stand: {{ stand }}. Sprache: Deutsch. Kurzfassung: {{ site.url }}llms.txt
 
 {{ site.role | safe }}. {{ site.home | safe }}.
+Scope: {{ site.scope | safe }}.
 
 {{ site.lead | safe }}
 
@@ -36,18 +37,18 @@ Ja, als PDF: {{ site.url }}{{ site.cv }}
 
 ## Stationen (neueste zuerst)
 {% for s in collections.stationen %}
-### {{ s.data.title | safe }}{% if s.data.place %}, {{ s.data.place | safe }}{% endif %}
+### {{ s.data.title | safe }}{% if s.data.place %}, {{ s.data.place | safe }}{% endif %}{% if s.data.learning %}: {{ s.data.learning | safe }}{% endif %}
 
-{{ s.data.role | safe }}, {{ s | zeitraumLang | safe }}{% set d = s | dauer %}{% if d %} ({{ d }}){% endif %}
-
-{{ s.data.teaser | safe }}
-{% if s.data.bewertung and not skala.vorlaeufig %}{% set teile = [] %}{% for dim in skala.dimensionen %}{% if s.data.bewertung[dim.key] is defined %}{% set teile = (teile.push(dim.label + " " + s.data.bewertung[dim.key]), teile) %}{% endif %}{% endfor %}
+{{ s.data.role | safe }}, {{ s | zeitraumLang | safe }}{% set d = s | dauer %}{% if d %} ({{ d }}){% endif %}{% if s.data.kategorie %} · {{ s.data.kategorie | safe }}{% endif %}
+{% if s.data.hook %}
+> {{ s.data.hook | safe }}
+{% endif %}{% if s.data.tags %}
+Stichworte: {{ s.data.tags | join(" · ") | safe }}
+{% endif %}{% if s.data.bewertung and not skala.vorlaeufig %}{% set teile = [] %}{% for dim in skala.dimensionen %}{% if s.data.bewertung[dim.key] is defined %}{% set teile = (teile.push(dim.label + " " + s.data.bewertung[dim.key]), teile) %}{% endif %}{% endfor %}
 {{ skala.titel }} (Selbsteinschätzung, von {{ skala.max }}): {{ teile | join(", ") | safe }}
 {% endif %}
 {{ s.rawInput | klartext | safe }}
-{% if s.data.facts %}
-{% for f in s.data.facts %}- {{ f | safe }}
-{% endfor %}{% endif %}{% if s.data.links %}
+{% if s.data.links %}
 {% for l in s.data.links %}- {{ l.text | safe }}: {{ l.url | safe }}
 {% endfor %}{% endif %}
 {% endfor %}

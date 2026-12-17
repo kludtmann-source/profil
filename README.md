@@ -1,6 +1,6 @@
 # Profilseite Knut Ludtmann
 
-Statische Profilseite mit [Eleventy](https://www.11ty.dev/). Die Inhalte liegen als Markdown und YAML im Repo, der Build macht daraus eine einzige Seite plus Lebenslauf-PDF und Dateien für KI-Agenten. Schriften und GSAP werden selbst gehostet, es gibt kein Tracking und keine Requests an Dritte.
+Statische Profilseite mit [Eleventy 3](https://www.11ty.dev/) – bewusst ohne Scroll-Animationen, ohne `scroll-snap` und ohne Animations-Bibliothek. Die Inhalte liegen als Markdown und YAML im Repo, der Build macht daraus eine statische Seite (Deutsch und Englisch) plus Lebenslauf-PDF und strukturierte Dateien für KI-Agenten. Schriften werden selbst gehostet, es gibt kein Tracking und keine Requests an Dritte.
 
 ## Lokal starten
 
@@ -22,8 +22,8 @@ Die Seite läuft unter http://localhost:8080 und lädt bei jeder Änderung neu (
 | Spec im Footer | `src/_data/spec.yml` |
 | Kurzprofil (Text, Schwerpunkte) | `lead` und `knowsAbout` in `src/_data/site.yml`, Tabellen aus den Stationen |
 | Lebenslauf als PDF | `src/lebenslauf.njk`, `src/assets/css/cv.css`, `scripts/cv.mjs` |
-| Gestaltung und Animation | `src/assets/css/site.css`, `src/assets/js/site.js` |
-| Claim „Vom Pixel zum Prinzip.“ | `src/index.njk` (an die Typo-Animation gekoppelt) |
+| Gestaltung und Interaktion | `src/assets/css/site.css`, `src/assets/js/site.js` |
+| Claim „Vom Pixel zum Prinzip.“ | `src/_data/ui.yml`, `src/_includes/profil.njk` |
 
 ### Neue Station anlegen
 
@@ -35,20 +35,22 @@ Zeitraum, Dauer und die Zahl der Halte rechnet der Build selbst aus. Eine laufen
 
 | Feld | Pflicht | Bedeutung |
 |---|---|---|
+| `tier` | nein | `1` (Fokus & Beweis, großzügig), `2` (Fundamente, kompakt, Standard) oder `3` (Herkunft, Kompaktzeile) |
+| `learning` | nein | Erkenntnis-Headline auf der Karte |
 | `title` | ja | Firma, Hochschule oder Projekt |
 | `place` | nein | Ort, erscheint hinter dem Titel |
 | `role` | ja | Rolle oder Abschluss |
+| `kategorie` | nein | Optionale Einordnung auf der Karte (überschreibt den Zonen-Namen) |
 | `start`, `end` | mindestens eins | `"JJJJ-MM"` oder `"JJJJ"`, immer in Anführungszeichen |
 | `zone` | ja | `gestaltung`, `code` oder `system`, steuert das Farbband |
-| `bereich` | nein | `arbeit` (Standard, petrolfarben) oder `ich` (rot, für eigene Projekte). Wechselt der Bereich zwischen zwei Stationen, erscheint dazwischen eine Überschrift und die Linie ändert die Farbe |
-| `icon` | nein | Name eines Icons von [lucide.dev/icons](https://lucide.dev/icons), zum Beispiel `layers` |
-| `short` | nein | Kurzname im Streckenband der Detailansicht |
-| `teaser` | ja | Ein Satz als Einstieg in der Detailansicht |
-| `hook` | nein | Ein Satz, der neugierig macht. Steht auf der Station und blitzt als Vorschau unten auf, solange die Station davor aktiv ist. Fehlt er, gilt der `teaser` |
-| `facts` | nein | Belege als Liste |
-| `tags` | nein | Themen |
-| `bewertung` | nein | Was du aus der Station mitgenommen hast, je Dimension ein Wert von 0 bis 5, zum Beispiel `resilienz: 4`. Dimensionen, die fehlen, erscheinen dort nicht (siehe unten) |
-| `links` | nein | Liste aus `text` und `url` |
+| `bereich` | nein | `arbeit` (Standard, petrolfarben) oder `ich` (rot, für eigene Projekte) |
+| `icon` | nein | Name eines Icons von [lucide.dev/icons](https://lucide.dev/icons) für Tier-1-Karten |
+| `short` | nein | Kurzname im Streckenband der Detailansicht und auf Tier-3-Zeilen |
+| `teaser` | ja | Kompakter Satz für Kurzprofil-Tabellen, PDF-Lebenslauf, JSON-LD und `llms.txt` |
+| `hook` | ja | Ein Leitsatz für die Scann-Karte (nicht im Dialog wiederholen) |
+| `tags` | nein | Maximal 3 komprimierte Tags/Facts auf der Karte |
+| `bewertung` | nein | Was du aus der Station mitgenommen hast, je Dimension ein Wert von 0 bis 5 (siehe unten) |
+| `links` | nein | Liste aus `text` und `url` im Detail-Dialog |
 
 Icons: [Lucide](https://lucide.dev), ISC-Lizenz.
 

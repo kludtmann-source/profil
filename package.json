@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Profilseite von Knut Ludtmann: Eleventy, Markdown, GSAP",
+  "description": "Profilseite von Knut Ludtmann: Eleventy 3, Markdown, natives HTML & CSS",
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy && node scripts/cv.mjs",
@@ -13,7 +13,6 @@
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",
     "@fontsource-variable/doto": "^5.3.0",
-    "gsap": "3.13.0",
     "js-yaml": "^5.5.0",
     "lucide-static": "^1.83.0"
   },

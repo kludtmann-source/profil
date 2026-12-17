@@ -1,24 +1,30 @@
 ---
-learning: Komplexes erlebbar machen   # ENTWURF, bitte prüfen
+tier: 3
+learning: Komplexes erlebbar machen
 title: zweimaleins
 place: Berlin
 role: Designer und Programmierer
 start: "2008-01"
 end: "2010-07"
 zone: gestaltung
-kompakt: true                  # früh/Herleitung: dezent abgestuft im Zeitstrahl
+kompakt: true
 icon: pen-tool
-teaser: Als Trainee für Design und Programmierung eingestiegen, als Designer und Programmierer gegangen. Eine Agentur, deren Handwerk es ist, komplexe Sachverhalte verständlich zu machen.
-hook: "Gestaltung und Code in einer Hand: Screendesigns, Microsites und Animationen für Konzerne wie T-Systems."
-facts:
-  - Screendesign und Flash-Umsetzung für Projekte von T-Systems
-  - Websites, Webportale, Microsites und multimediale Anwendungen
-  - Vom Trainee Design/Programmierung zum Designer und Programmierer
-tags: [Screendesign, Flash, Microsites]
-bewertung:                     # PLATZHALTER, bitte durch deine Werte ersetzen (0 bis 5): Was habe ich hier mitgenommen?
+short: zweimaleins
+teaser: Konzeption, Screendesign und Programmierung interaktiver Webportale, Microsites und Anwendungen, unter anderem für T-Systems.
+hook: "Gestaltung und Code von Tag eins in einer Hand."
+tags:
+  - Screendesign
+  - Microsites
+  - Enterprise-Kommunikation
+bewertung:
   resilienz: 5
   handwerk: 3
   systemdenken: 5
   haltung: 4
 ---
-Bei zweimaleins in Berlin habe ich gelernt, komplexe Themen so aufzubereiten, dass eine Zielgruppe sie versteht: in Screendesigns, Microsites und Animationen, unter anderem für T-Systems. Gestaltung und Programmierung lagen dabei von Anfang an in einer Hand.
+Berufseinstieg in einer Berliner Agentur, die auf die verständliche Vermittlung erklärungsbedürftiger Technologie- und Konzernthemen spezialisiert war.
+
+## Umsetzung & Ergebnis
+
+- **Enterprise-Kommunikation:** Konzeption, Screendesign und interaktive Web- sowie Flash-Anwendungen für Konzernkunden wie T-Systems, Webportale und thematische Microsites.
+- **Doppelrolle ab Einstieg:** Entwicklung vom Trainee für Design und Programmierung zum fest verantwortlichen Hybriden zwischen visueller Gestaltung und Anwendungslogik.

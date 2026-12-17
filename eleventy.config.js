@@ -10,8 +10,8 @@ const W = {
   en: { seit: "since", bis: "to", heute: "today", m: MONTHS, j: ["year", "years"], mo: ["month", "months"] }
 };
 const wl = l => W[l] || W.de;
-// Diese Felder einer Station werden übersetzt, alles andere (Daten, Zone, Icon, Bewertung) kommt aus der deutschen Datei
-const UEBERSETZT = ["learning", "title", "place", "role", "short", "teaser", "hook", "facts", "tags", "links"];
+// Diese Felder einer Station werden übersetzt, alles andere (Daten, Tier, Zone, Icon, Bewertung) kommt aus der deutschen Datei
+const UEBERSETZT = ["learning", "title", "place", "role", "short", "kategorie", "teaser", "hook", "facts", "tags", "links"];
 const ZAHLEN = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
 
 // "2019-11" oder "2026" → { y, m }
@@ -29,10 +29,9 @@ const nowYear = new Date().getFullYear();
 export default function (eleventyConfig) {
   eleventyConfig.addDataExtension("yml,yaml", contents => load(contents));
 
-  // Eigene Assets plus Schriften und GSAP aus node_modules, alles selbst gehostet
+  // Eigene Assets plus Schriften aus node_modules, alles selbst gehostet
   eleventyConfig.addPassthroughCopy({
     "src/assets": "assets",
-    "node_modules/gsap/dist/gsap.min.js": "assets/vendor/gsap.min.js",
     "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2": "assets/fonts/archivo.woff2",
     "node_modules/@fontsource-variable/doto/files/doto-latin-full-normal.woff2": "assets/fonts/doto.woff2"
   });
@@ -187,19 +186,17 @@ export default function (eleventyConfig) {
       ]
     };
   });
-  // Aufeinanderfolgende Stationen mit gleichem Bereich bilden eine Gruppe (ein Wechsel erzeugt eine Zwischenüberschrift)
-  eleventyConfig.addFilter("gruppen", list => {
+  // Stationen nach Relevanz-Stufe gruppieren (Tier 1: Fokus & Beweis, Tier 2: Fundamente, Tier 3: Herkunft)
+  eleventyConfig.addFilter("nachTier", list => {
     const out = [];
     for (const s of list || []) {
-      const b = s.data.bereich || "arbeit", last = out[out.length - 1];
-      if (last && last.bereich === b) last.items.push(s); else out.push({ bereich: b, items: [s] });
+      const tier = Number(s.data.tier || (s.data.kompakt ? 3 : 2));
+      const last = out[out.length - 1];
+      if (last && last.tier === tier) last.items.push(s);
+      else out.push({ tier, items: [s] });
     }
     return out;
   });
-  // Text in Wörter zerlegen, jedes in einer Maske (für die wortweise Enthüllung der Aussage)
-  const esc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  eleventyConfig.addFilter("woerter", text => String(text || "").trim().split(/\s+/)
-    .map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(" "));
   eleventyConfig.addFilter("pluck", (list, key) => (list || []).map(x => x[key]));
   eleventyConfig.addGlobalData("jahr", () => new Date().getFullYear());
   eleventyConfig.addGlobalData("stand", () => new Date().toISOString().slice(0, 10));

@@ -8,6 +8,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-r" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-d" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-u" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 {% symbole skala.dimensionen %}
 </svg>
@@ -31,86 +32,81 @@
 </header>
 
 <main>
-{# Der Claim ist Gestaltung: "Pixel" läuft in Punktmatrix, "Prinzip." zieht sich über die Breitenachse auf #}
+{# Der Claim ist Gestaltung: "Pixel" läuft in Punktmatrix, "Prinzip." nutzt die Breitenachse #}
 <section class="wrap hero" aria-labelledby="claim">
 <div class="claim-wrap">
 <h1 class="claim" id="claim"><span class="sr">{{ site.name }}: </span><span class="ln"><span class="w">{{ T.claim[0] }}</span> <span class="w px">{{ T.claim[1] }}</span></span> <span class="ln"><span class="w">{{ T.claim[2] }}</span> <span class="w pz">{{ T.claim[3] }}</span></span></h1>
-{#- Störer: außerhalb von h1, damit sein Text nicht am Claim klebt. Hängt an .claim-wrap und skaliert mit dessen Schriftgröße. #}
 <p class="stoerer" lang="en"><svg class="st-r" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true" focusable="false"><circle cx="6" cy="10" r="4.2" fill="#cf3a10"/><path class="st-b1" d="M13 4.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="#cf3a10" stroke-width="2.6" stroke-linecap="square"/><path class="st-b2" d="M18.5 1a12.5 12.5 0 0 1 0 18" fill="none" stroke="#cf3a10" stroke-width="2.6" stroke-linecap="square"/></svg><span class="st-w">Harness</span> <span class="st-s">is</span> <span class="st-w">calling</span></p>
 </div>
 <div class="intro">
-<p class="quote" data-in>{{ site.quote }}</p>
-<div class="who" data-in>
+<p class="quote">{{ site.quote }}</p>
+<div class="who">
 <p class="role">{{ site.role }}</p>
 <p class="home">{{ site.home }}</p>
 </div>
 {%- if site.scope %}
-<p class="scope" data-in>{{ site.scope }}</p>
+<p class="scope">{{ site.scope }}</p>
 {%- endif %}
-<p class="jump" data-in>
+<p class="jump">
 <a class="primary" href="#kurzprofil">{{ T.profilCta }} <svg class="ic" aria-hidden="true"><use href="#i-d"/></svg></a>
 <a href="#kontakt">{{ T.kontaktAufnehmen }}</a>
 </p>
 </div>
 </section>
 
-<div class="wrap route">
-<span class="line" aria-hidden="true"></span><span class="lit" aria-hidden="true"></span><span class="dash" aria-hidden="true"></span><span class="token" aria-hidden="true"><i></i></span>
-
-<div class="row head" id="verlauf">
-<div class="yr"><h2>{{ T.verlauf }}</h2></div>
+<section class="wrap route" id="verlauf" aria-labelledby="verlauf-h">
+<div class="row head">
+<div class="yr"><h2 id="verlauf-h">{{ T.verlauf }}</h2></div>
 </div>
 
 <!-- Icons: Lucide (lucide.dev), ISC-Lizenz -->
-{%- for g in stationen | gruppen %}
+{%- for tg in stationen | nachTier %}
+<div class="tier-group" data-tier="{{ tg.tier }}">
+<div class="tier-hd">
+<p class="tier-label">{{ T.tiers[tg.tier] }}</p>
+</div>
 <ul class="halts">
-{%- for s in g.items %}
+{%- for s in tg.items %}
 {%- set id = s | stationId %}
 {%- set dauer = s | dauer(lang) %}
-{%- set si = id | length %}
-<li class="halt{% if s.data.kompakt %} compact{% endif %}" data-bereich="{{ g.bereich }}" data-id="{{ id }}" data-short="{{ s.data.short or s.data.title }}" data-zone="{{ s.data.zone }}" data-zone-label="{{ site.zones[s.data.zone] }}" data-period="{{ s | zeitraumLang(lang) }}" data-dur="{{ dauer }}">
-{%- if loop.first %}
-<p class="kick" data-bereich="{{ g.bereich }}">{{ site.bereiche[g.bereich] or g.bereich }}</p>
+{%- set bereich = s.data.bereich or "arbeit" %}
+{%- set kat = s.data.kategorie or site.zones[s.data.zone] %}
+{%- set hatEigenenKurztitel = s.data.short and s.data.short != s.data.title %}
+<li class="halt tier-{{ tg.tier }}" id="{{ id }}" data-tier="{{ tg.tier }}" data-bereich="{{ bereich }}" data-id="{{ id }}" data-short="{{ s.data.short or s.data.title }}" data-zone="{{ s.data.zone }}" data-zone-label="{{ kat }}" data-period="{{ s | zeitraumLang(lang) }}" data-dur="{{ dauer }}">
+{%- if tg.tier == 1 and loop.first %}
+<span class="rail-lead" aria-hidden="true"></span>
 {%- endif %}
-<div class="hd">
+<div class="card-grid">
 <span class="node" aria-hidden="true"></span>
 <p class="y" id="y-{{ id }}">{{ s | zeitraum(lang) }}</p>
-<div class="ttl">
-{#- Headline ist das Learning, Arbeitgeber und Rolle stehen klein darunter #}
-<h3 class="t"><button class="go" type="button" aria-haspopup="dialog" aria-describedby="y-{{ id }} s-{{ id }}">{{ s.data.learning or s.data.title }}{% if not s.data.learning and s.data.place %}, {{ s.data.place }}{% endif %}</button></h3>
-<p class="sub" id="s-{{ id }}">{% if s.data.learning %}{{ s.data.title }}{% if s.data.place %}, {{ s.data.place }}{% endif %} · {% endif %}{{ s.data.role }}</p>
-</div>
-</div>
-<div class="stage">
-<div class="txt">
-<p class="meta">{{ site.zones[s.data.zone] }} · {{ s | zeitraumLang(lang) }}{% if dauer %}, {{ dauer }}{% endif %}</p>
-<p class="hook">{{ (s.data.hook or s.data.teaser) | woerter | safe }}</p>
-<p class="tease">{{ s.data.teaser }}</p>
-{%- if s.data.facts %}
-<ul class="facts">{% for f in s.data.facts %}{% if loop.index < 4 %}<li>{{ f }}</li>{% endif %}{% endfor %}</ul>
-{%- endif %}
+{%- if tg.tier < 3 %}
+<div class="card-main">
+<p class="meta">{{ kat }}</p>
+<h3 class="t"><button class="go" type="button" aria-haspopup="dialog" aria-describedby="y-{{ id }} s-{{ id }}">{{ s.data.learning or s.data.title }}</button></h3>
+<p class="sub" id="s-{{ id }}">{{ s.data.title }}{% if s.data.place %}, {{ s.data.place }}{% endif %} · {{ s.data.role }}</p>
+<p class="hook">{{ s.data.hook }}</p>
 <div class="grp">
 {%- if s.data.tags %}
-<ul class="tags" aria-label="{{ T.themen }}">{% for t in s.data.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+<ul class="tags" aria-label="{{ T.themen }}">{% for t in s.data.tags %}{% if loop.index <= 3 %}<li>{{ t }}</li>{% endif %}{% endfor %}</ul>
 {%- endif %}
 <span class="cta" aria-hidden="true">{{ T.details }} <svg class="ic"><use href="#i-r"/></svg></span>
 </div>
 </div>
-{% icon s.data.icon %}
+{%- if tg.tier == 1 %}{% icon s.data.icon %}{%- endif %}
+{%- else %}
+<div class="card-main">
+<h3 class="t"><button class="go" type="button" aria-haspopup="dialog" aria-describedby="y-{{ id }} s-{{ id }}">{% if hatEigenenKurztitel %}{{ s.data.short }}{% else %}{{ s.data.title }}{% if s.data.place %}, {{ s.data.place }}{% endif %}{% endif %}</button></h3>
+<p class="sub" id="s-{{ id }}">{% if hatEigenenKurztitel %}{{ s.data.title }}{% if s.data.place %}, {{ s.data.place }}{% endif %} · {% endif %}{{ s.data.role }}{% if s.data.learning %} — {{ s.data.learning }}{% endif %}</p>
 </div>
-<span class="dots" aria-hidden="true"></span>
-<span class="motes" aria-hidden="true">{% for m in range(0, 7) %}<i style="--x:{{ (m * 37 + si * 19 + 8) % 92 }}%;--y:{{ (m * 53 + si * 31 + 12) % 82 }}%;--sz:{{ 3 + (m * 5 + si) % 5 }}px;--dp:{{ ((m * 7 + si * 3) % 9 - 4) / 4 }};--t:{{ 9 + (m * 2 + si) % 7 }}s;--o:{{ 0.3 + ((m + si) % 4) * 0.1 }}"></i>{% endfor %}</span>
-<svg class="pulse" aria-hidden="true" width="1" height="1" viewBox="0 0 1 1"><circle r="15"/><circle r="15"/><circle r="15"/></svg>
+<span class="cta-inline" aria-hidden="true">{{ T.details }} <svg class="ic"><use href="#i-r"/></svg></span>
+{%- endif %}
+</div>
 <div class="more">
 <p class="when">{{ s | zeitraumLang(lang) }}{% if dauer %}, {{ dauer }}{% endif %}</p>
-{#- Solange skala.yml "vorlaeufig: true" sagt, sind die Werte Platzhalter: dann nicht öffentlich zeigen (wie in llms-full.txt) #}
 {%- if s.data.bewertung and not skala.vorlaeufig %}
 {% include "bewertung.njk" %}
 {%- endif %}
 {{ s.content | ebenen | safe }}
-{%- if s.data.facts %}
-<ul class="facts">{% for f in s.data.facts %}<li>{{ f }}</li>{% endfor %}</ul>
-{%- endif %}
 {%- if s.data.links %}
 <p class="links">{% for l in s.data.links %}<a href="{{ l.url }}">{{ l.text }} <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a>{% endfor %}</p>
 {%- endif %}
@@ -118,8 +114,9 @@
 </li>
 {%- endfor %}
 </ul>
-{%- endfor %}
 </div>
+{%- endfor %}
+</section>
 
 {%- set aktuell = (stationen | art("beruf")) | first %}
 <section class="kp" id="kurzprofil" aria-labelledby="kp-h">
@@ -165,7 +162,10 @@
 {%- endfor %}
 </dl>
 </details>
+<div class="fine-bar">
 <p class="fine">© {{ jahr }} {{ site.name }} · <a href="{{ L.rel }}impressum/">{{ T.impressum }}</a></p>
+<a class="totop" href="#top">{{ T.nachOben }} <svg class="ic" aria-hidden="true"><use href="#i-u"/></svg></a>
+</div>
 </div>
 </footer>
 </div>
@@ -178,7 +178,7 @@
 <div class="side">
 <p class="count"></p>
 <div class="mid">
-<p class="big"><span class="sr"></span><span class="v" aria-hidden="true"></span></p>
+<p class="big"></p>
 <p class="zl"></p>
 <p class="pl"></p>
 </div>

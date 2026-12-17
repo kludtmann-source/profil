@@ -1,13 +1,17 @@
 ---
-# English text for src/stationen/2013-lr-health-beauty.md. Dates, zone, icon and ratings come from the German file.
-learning: Think in building blocks   # ENTWURF, bitte prüfen
+# English text for src/stationen/2013-lr-health-beauty.md. Dates, tier, zone, icon and ratings come from the German file.
+learning: Think in building blocks
 role: Web designer
-teaser: Concept and design of the online shop and the international websites of a direct-selling company that sells in 28 countries.
-hook: "An online shop for 28 countries can't be maintained page by page."
-facts:
-  - Concept and design of the online shop and the international LR websites
-  - Campaign pages, star landing pages and brand microsites under my own responsibility
-  - Introduced Atomic Design as the team's first DesignOps method
-tags: [E-commerce, Internationalisation, Atomic Design]
+teaser: Concept and design of the central online shop and international websites across 28 markets, introducing Atomic Design into the team.
+hook: "An online shop for 28 countries can't be maintained page by page – scale starts with reusable patterns."
+tags:
+  - Atomic Design
+  - 28 markets
+  - E-commerce
 ---
-At LR I designed the online shop and the international websites, along with the key campaign pages. With 28 markets it quickly becomes clear that individual pages don't scale. Atomic Design had me thinking in building blocks instead of pages for the first time, and because I could hold my own on the technical side, I became the team's go-to person for front-end questions.
+International direct-to-consumer retail with high campaign velocity, multilingual catalogues and market-specific regulations: every manually maintained one-off page multiplied change costs across the team.
+
+## Implementation & results
+
+- **International commerce & web platform:** Designed the central online shop, country websites and revenue-critical celebrity and brand campaign microsites.
+- **Early DesignOps foundations:** Introduced component-driven design principles within the design team and served as the primary technical bridge to front-end engineering.

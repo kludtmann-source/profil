@@ -48,17 +48,17 @@ skala:
 
 spec:
   - term: Goal
-    text: Show who I am in ten seconds. Every entry is one click away.
+    text: Show who I am in ten seconds. Every piece of information appears once – the hook on the card, the evidence in the detail dialog.
   - term: Content
-    text: Every entry is a Markdown file with front matter, the English text sits in a translation file next to it. Eleventy builds a static page from it, in German and English.
+    text: Every entry is a Markdown file with front matter, with its English translation alongside it. Visual weight follows relevance for today across three tiers – Focus & proof (2023–present), Foundations and Origins.
   - term: Interaction
-    # In Anführungszeichen: sonst liest YAML alles ab " #cronos" als Kommentar und der Satz bricht ab.
-    text: "Each entry fills the screen and snaps to the top, the next one peeks out at the bottom. As soon as you scroll, the dot shrinks away with a small wind-up and stays invisible in transit. When the next entry snaps in, it springs back there and becomes a button, the other entries step back. With reduced motion it appears without the spring, only at a snapped entry. The colour changes between the areas Personal and Work. Snapping is pure CSS (scroll-snap), mouse wheel, keys and touch stay with the browser. A button floats at the bottom right. Pressing it opens a small menu; drag your finger onto an entry and let go to jump there, a short tap keeps the menu open. Click, Enter or Space starts the camera move, in the detail view arrow up and down switches entries, Escape leads back. Every entry has its own address, for example #cronos."
+    # In Anführungszeichen: sonst liest YAML alles ab " #axds" als Kommentar und der Satz bricht ab.
+    text: "Deliberately built without scroll animations, scroll-snap or floating custom menus: native, free browser scrolling keeps control with the reader and supports fast scanning and find-in-page. Click, Enter or Space opens the detail dialog directly; Up and Down arrows switch entries, Escape returns focus to where you left off. Every entry has its own address, for example #axds or #signal-iduna."
   - term: Appearance
     text: Light and dark follow the system setting. The switch at the top overrides it and remembers the choice. DE and EN switch the language, the other version starts at the top.
   - term: Accessibility
-    text: Native dialog element with focus management, contrast according to WCAG 2.2 AA in both colour schemes, touch targets of at least 44 pixels. With reduced motion a crossfade replaces the camera move and snapping becomes loose.
+    text: Native dialog element with clean focus management, contrast according to WCAG 2.2 AA in both colour schemes, touch targets of at least 44 pixels and zero motion distraction by default.
   - term: For agents
     text: All facts are already in the delivered HTML, including the profile and career as tables. Plus structured data following schema.org (ProfilePage and Person with roles), an llms.txt as a summary, an llms-full.txt with all entries and frequent questions, and the CV as a tagged PDF. No content lives only in the script.
   - term: Technology
-    text: Eleventy 3, GSAP 3.13, fonts Archivo and Doto self-hosted. No tracking, no requests to third parties.
+    text: Eleventy 3 with zero animation libraries – native scrolling, minimal vanilla JS, fonts Archivo and Doto self-hosted. No tracking, no requests to third parties.

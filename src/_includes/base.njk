@@ -34,8 +34,7 @@
 <link rel="alternate" type="text/plain" href="llms-full.txt" title="{{ T.llmFull }}">
 <link rel="alternate" type="application/pdf" href="{{ L.rel }}{{ site.cv }}" title="{{ T.cvAlt }}">
 {#- Hell oder dunkel: ohne gespeicherte Wahl folgt die Seite dem System. Läuft vor dem ersten Bild, damit nichts aufblitzt. #}
-<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('go')},2500)</script>
-<script src="{{ L.rel }}assets/vendor/gsap.min.js" defer></script>
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
 <script src="{{ L.rel }}assets/js/site.js{{ "assets/js/site.js" | v }}" defer></script>
 <script type="application/ld+json">{{ site | profilLd(collections[L.coll], stand, L.lang) | jsonld | safe }}</script>
 </head>

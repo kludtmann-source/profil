@@ -32,7 +32,12 @@ de:
   dunkel: Dunkles Design
   werkzeuge: Sprache und Darstellung
   impressum: Impressum
+  nachOben: Nach oben
   zurueckStart: Zurück zur Startseite
+  tiers:
+    1: Fokus & Beweis
+    2: Fundamente
+    3: Herkunft
   # Lebenslauf
   cvTitel: Lebenslauf
   cvBeschreibung: Lebenslauf als Druckvorlage für das PDF
@@ -76,6 +81,11 @@ en:
   dunkel: Dark mode
   werkzeuge: Language and appearance
   impressum: Imprint
+  nachOben: Back to top
+  tiers:
+    1: Focus & proof
+    2: Foundations
+    3: Origins
   cvTitel: Curriculum Vitae
   cvBeschreibung: CV of Knut Ludtmann, print template for the PDF
   stand: As of

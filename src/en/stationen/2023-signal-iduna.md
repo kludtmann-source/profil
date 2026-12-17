@@ -1,33 +1,24 @@
 ---
-# English text for src/stationen/2023-signal-iduna.md. Dates, zone, icon and ratings come from the German file.
-learning: Scale design systems across an enterprise   # ENTWURF, bitte prüfen
+# English text for src/stationen/2023-signal-iduna.md. Dates, tier, zone, icon and ratings come from the German file.
+learning: Scale design systems across an enterprise
 role: "Frontend & UI Platform Architect (Role: UI Design Engineer) · Design Systems & Agentic SDLC"
-teaser: Token architecture, one suite instead of many silos, conformance as a pipeline check, and the path to agentic development.
-hook: "Six correction loops per screen, then zero. Fixed in the harness, not in the code."
-facts:
-  - "Frontend architecture and harness engineering for a top-3 corporate AI initiative: Server-Driven UI and automated EAA/WCAG 2.1 AA pipeline gates, manual correction loops per screen reduced from six to zero"
-  - "Code-first DTCG token architecture in three tiers and multi-stack UI governance across 94 components on web, mobile app, and core enterprise platforms"
-  - "UX task force under DORA (EU financial resilience regulation) time pressure: go-live in six weeks instead of two months, backed by evidence-based validation in an in-house usability testing lab"
-  - "One Suite: product silos merged into an NX monorepo architecture, open to contributions from the teams"
-  - "Tiered conformance model: principle-conformant, token-conformant, fully design-system-conformant"
-  - EU Accessibility Act (BFSG) audit agent that automates manual governance checks
-  - MCP server for tokens and component schemas
-  - Figma plugin for component migrations
-  - Lightning talks, a hackathon format and the DS Open Lab for the squads
-tags: [DTCG, Web Components, NX, MCP, EAA / BFSG, Spec-driven development]
+kategorie: Enterprise scale & agentic SDLC
+teaser: "Three-tier DTCG token architecture, multi-stack governance across 94 components in an NX monorepo, and an agentic harness with MCP and automated EAA/WCAG 2.1 AA quality gates."
+hook: "Quality happens before code review: when rules, tokens and checks live in the harness, humans review domain logic instead of spacing."
+tags:
+  - DTCG · 94 components
+  - NX · Multi-stack
+  - MCP & EAA gates
 ---
-## Design system
+In a large-scale insurance landscape with separate product silos, web, mobile app and core legacy platforms under strict regulation (EU Accessibility Act / BFSG, DORA), manual UI governance does not scale. My responsibility is turning design decisions, accessibility invariants and component architecture into automated platform infrastructure for product squads and coding agents.
 
-I drive the architecture of the design system: DTCG tokens in three tiers, from primitives through semantics to tooling. Conformance should not be up for negotiation in review, it should be a finding in the pipeline.
+## Architecture & implementation
 
-## One suite instead of silos
+- **Three-tier tokens & governance:** Code-first token pipeline from primitives through semantic tokens to component tooling, paired with a three-stage conformance model (principle-, token- and full system conformance) plus a Figma plugin for component migrations.
+- **One Suite over product silos:** Consolidation of separate product lines into a shared monorepo architecture with an open inner-source contribution model, backed by a DS Open Lab, hackathons and lightning talks across squads.
+- **Agentic harness & specifications:** Delivery of component schemas, UI patterns and architectural rules as machine-readable skills and server interfaces for AI-assisted development, complemented by a dedicated audit agent automating accessibility compliance checks.
 
-The products sat in separate silos. Merging them into an NX monorepo creates a shared suite: less duplicated technology, a consistent experience and a place where teams can contribute themselves.
+## Measurable outcomes
 
-## Speed under regulation
-
-I led the UX task force for insourcing an insurance product under DORA (EU financial resilience regulation) time pressure. Instead of negotiating opinions, we ran evidence-based validation in our in-house usability testing lab and settled decisions directly with stakeholders. The result: go-live in six weeks instead of two months.
-
-## Agentic development
-
-I drive spec-driven development across the teams. I provide tokens, specifications and UI patterns as skills that coding agents use directly. The rules live in the harness, the checks run before review. Reviewers then check the domain logic, not the spacing. Where checks were still manual work, dedicated agents take over, such as an automated EU Accessibility Act (BFSG) audit agent.
+- **6 → 0 manual correction loops per screen** in a top-3 corporate AI initiative through Server-Driven UI and mandatory WCAG 2.1 AA pipeline gates.
+- **Go-live in 6 weeks instead of 2 months** while insourcing an insurance product under DORA regulatory deadlines – achieved as UX task-force lead through evidence-based usability validation directly with stakeholders.

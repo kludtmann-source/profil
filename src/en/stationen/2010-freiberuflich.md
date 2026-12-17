@@ -1,12 +1,17 @@
 ---
-# English text for src/stationen/2010-freiberuflich.md. Dates, zone, icon and ratings come from the German file.
-learning: Deliver on my own
+# English text for src/stationen/2010-freiberuflich.md. Dates, tier, zone, icon and ratings come from the German file.
+learning: Deliver independently
 title: Freelance
+short: Freelance
 role: Web designer
-teaser: Supported regional agencies with the concept and implementation of web and interactive media.
-hook: "Freelance for regional agencies: from concept to implementation of web and interactive media."
-facts:
-  - Concept and implementation of web and interactive media for regional agencies
-tags: [Web design, Interactive media]
+teaser: Concept and implementation of web and interactive media for regional communication and digital agencies.
+hook: "End-to-end accountability from initial brief to launch."
+tags:
+  - Web design
+  - Interactive media
 ---
-As a freelance web designer I supported regional agencies with the concept and implementation of web and interactive media.
+Independent project delivery for regional communication and digital agencies across varying industries, budgets and target platforms.
+
+## Implementation & results
+
+- **Concept to production:** Designed and built websites and interactive media single-handedly, integrating reliably into existing agency delivery pipelines.

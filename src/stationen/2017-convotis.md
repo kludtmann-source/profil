@@ -1,22 +1,27 @@
 ---
-learning: Daten lesbar machen   # ENTWURF, bitte prüfen
+tier: 2
+learning: Daten lesbar machen
 title: Convotis
 role: Web-Entwickler
 start: "2017-06"
 end: "2018-02"
 zone: code
 icon: code-xml
-teaser: Dashboards einer Landesbehörde modernisiert und komplexe Umweltdaten mit d3.js sichtbar gemacht, mitten in einem gewachsenen CMS.
-hook: "Umweltdaten einer Landesbehörde: Erst die Gestaltung macht aus Messwerten eine Aussage."
-facts:
-  - Modernisierung von Dashboards der LUBW (Landesanstalt für Umwelt Baden-Württemberg)
-  - Visualisierung komplexer Umweltdaten mit d3.js
-  - Umsetzung in Legacy-CMS-Umgebungen
-tags: [Datenvisualisierung, d3.js, Webentwicklung]
-bewertung:                     # PLATZHALTER, bitte durch deine Werte ersetzen (0 bis 5): Was habe ich hier mitgenommen?
+teaser: Modernisierung behördlicher Dashboards und interaktive Visualisierung komplexer Umweltdaten mit d3.js in bestehenden CMS-Umgebungen.
+hook: "Messwerte einer Behörde sind noch keine Information – erst klare visuelle Hierarchie macht sie entscheidungsfähig."
+tags:
+  - d3.js
+  - Datenvisualisierung
+  - Public Sector
+bewertung:
   resilienz: 3
   handwerk: 3
   systemdenken: 4
   haltung: 3
 ---
-Bei xdot, heute Teil von Convotis, lag der Schwerpunkt ganz im Code. Für die LUBW habe ich Dashboards modernisiert und Umweltdaten mit d3.js visualisiert. Gelernt habe ich dabei, dass eine gute Visualisierung eine Gestaltungsentscheidung über Daten ist, und dass sie auch in einem alten CMS funktionieren muss.
+Bei xdot (heute Teil von Convotis) stand die technische Modernisierung öffentlicher Fachanwendungen unter den Rahmenbedingungen bestehender Behörden-Infrastruktur im Mittelpunkt.
+
+## Umsetzung & Ergebnis
+
+- **Umweltdaten-Dashboards der LUBW:** Neugestaltung und interaktive Aufbereitung umfangreicher Messreihen für die Landesanstalt für Umwelt Baden-Württemberg.
+- **Integration im Bestand:** Saubere Kapselung moderner clientseitiger Diagramme und Filterlogik innerhalb einer gewachsenen Legacy-CMS-Landschaft.

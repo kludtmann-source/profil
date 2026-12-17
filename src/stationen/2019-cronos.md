@@ -1,5 +1,6 @@
 ---
-learning: Für Akzeptanz bauen   # ENTWURF, bitte prüfen
+tier: 2
+learning: Für Akzeptanz bauen
 title: cronos
 place: Münster
 role: Front-End-Entwickler
@@ -8,19 +9,21 @@ end: "2023-02"
 zone: code
 icon: component
 short: cronos
-teaser: Front-End für SAP-Projekte und Individualsoftware, darunter Self-Services für die GEMA und eine Component Library für mehrere Teams.
-hook: "Konsistenz entsteht nicht durch Vorgaben, sondern wenn der richtige Weg der einfachste ist."
-facts:
-  - "Self-Services für die GEMA, die Backoffice-Prozesse in SAP IS-U automatisieren (Dunkelverarbeitung)"
-  - Mandantenfähige Component Library für mehrere Entwicklungsteams
-  - Frontend-Architektur mit Angular für SAP-Projekte und Individualsoftware
-tags: [SAP, Angular, Design-Systeme, Self-Service]
-bewertung:                     # PLATZHALTER, bitte durch deine Werte ersetzen (0 bis 5): Was habe ich hier mitgenommen?
+teaser: Front-End-Architektur für SAP-Projekte und Individualsoftware, darunter Self-Services mit Dunkelverarbeitung für die GEMA und eine mandantenfähige Component Library.
+hook: "Konsistenz entsteht nicht durch Vorgaben, sondern wenn der richtige Weg für Teams der einfachste ist."
+tags:
+  - SAP IS-U
+  - Angular
+  - Multi-Team UI Library
+bewertung:
   resilienz: 4
   handwerk: 4
   systemdenken: 4
   haltung: 3
 ---
-Bei der cronos Unternehmensberatung in Münster, einem SAP-Partner, habe ich als Front-End-Entwickler an SAP-Projekten und Individualsoftware gearbeitet. Für die GEMA habe ich Self-Services konzipiert, die komplexe Backoffice-Prozesse in SAP IS-U ohne Sachbearbeitung durchlaufen lassen. Das entlastet den Support und gibt den Nutzerinnen und Nutzern ihre Vorgänge selbst in die Hand.
+Bei der cronos Unternehmensberatung, einem auf Energie- und Versorgungswirtschaft spezialisierten SAP-Beratungshaus, trafen komplexe Backend-Prozesse auf mehrere parallel arbeitende Entwicklungsteams mit unterschiedlichen Kundenanforderungen.
 
-Parallel habe ich eine mandantenfähige Component Library mitgebaut, die mehrere Entwicklungsteams nutzen. Dabei habe ich gelernt, dass ein Design-System perfekt sein kann und trotzdem ungenutzt bleibt, solange Teams es nicht freiwillig nutzen.
+## Umsetzung & Ergebnis
+
+- **Dunkelverarbeitung für die GEMA:** Konzeption und Frontend-Umsetzung von Kunden-Self-Services, die vorgelagerte fachliche Prüfungen im Browser abbilden und Backoffice-Vorgänge ohne manuelle Sachbearbeitung durchlaufen lassen.
+- **Mandantenfähige Komponentenbibliothek:** Aufbau und Pflege einer geteilten UI-Bibliothek für mehrere Projektteams – mit der zentralen Architektur-Erkenntnis, dass Developer Experience über freiwillige Adoption entscheidet.

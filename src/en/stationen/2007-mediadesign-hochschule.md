@@ -1,16 +1,18 @@
 ---
-# English text for src/stationen/2007-mediadesign-hochschule.md. Dates, zone, icon and ratings come from the German file.
-learning: Design within limits   # ENTWURF, bitte prüfen
+# English text for src/stationen/2007-mediadesign-hochschule.md. Dates, tier, zone, icon and ratings come from the German file.
+learning: Design within limits
 role: Diplom-Designer (M.A. / B.F.A. equivalent), Media & Computer Science
-short: Degree
-teaser: Studied at the university of applied sciences for design and computer science. Typography, motion and interaction design, plus the question of how large websites fit on small screens.
-hook: "Diploma thesis 2007: bringing large websites to small screens before the smartphone was part of everyday life."
-facts:
-  - "Thesis: adapting typical high-traffic sites for handhelds and PDAs"
-  - "Degree: Diplom-Designer (M.A. / B.F.A. equivalent), Media & Computer Science (overall grade: good)"
-  - Focus on typography, motion design and interaction design
-tags: [Typography, Interaction design, Motion design, Mobile]
+short: Degree 2007
+teaser: Degree in Design and Computer Science (overall grade good) focusing on typography and interaction design, with a thesis on adapting high-traffic sites for mobile handhelds.
+hook: "Learned systems thinking before Mobile First had a name."
+tags:
+  - Typography
+  - Interaction design
+  - Mobile systems
 ---
-I studied at Mediadesign Hochschule für Design und Informatik in Berlin and graduated as Diplom-Designer (M.A. / B.F.A. equivalent) in Media & Computer Science in November 2007. My thesis explored how typical high-traffic sites can be adapted for handhelds and PDAs: design within hard limits, long before "mobile first" was a term.
+Studied at Mediadesign Hochschule für Design und Informatik in Berlin, graduating as Diplom-Designer (M.A. / B.F.A. equivalent) with an overall grade of "good".
 
-To this day I set up systems the way I learned design there: to me, a token is a design decision you can test.
+## Focus & thesis
+
+- **High-traffic sites on handhelds and PDAs:** Investigated and systematised how information-dense web portals remain usable under strict display and bandwidth constraints.
+- **Foundation for modern systems:** Combined typography, motion and interaction design with technical structure – still the basis for treating design tokens as testable design decisions today.

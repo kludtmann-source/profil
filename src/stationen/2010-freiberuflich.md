@@ -1,20 +1,26 @@
 ---
-learning: Eigenständig liefern   # ENTWURF, bitte prüfen
+tier: 3
+learning: Eigenständig liefern
 title: Freiberuflich
 role: Webdesigner
 start: "2010-08"
 end: "2013-02"
 zone: gestaltung
-kompakt: true                  # früh/Herleitung: dezent abgestuft im Zeitstrahl
+kompakt: true
 icon: monitor
-teaser: Regionale Agenturen bei der Konzeption und Umsetzung von Web- und Interaktionsmedien unterstützt.
-hook: "Freiberuflich für regionale Agenturen: von der Konzeption bis zur Umsetzung von Web- und Interaktionsmedien."
-facts:
-  - Konzeption und Umsetzung von Web- und Interaktionsmedien für regionale Agenturen
-tags: [Webdesign, Interaktionsmedien]
-bewertung:                     # PLATZHALTER, bitte durch deine Werte ersetzen (0 bis 5): Was habe ich hier mitgenommen?
+short: Freiberuflich
+teaser: Konzeption und Umsetzung von Web- und Interaktionsmedien für regionale Kommunikations- und Digitalagenturen.
+hook: "Direkte Verantwortung vom Erstgespräch bis zum Livegang."
+tags:
+  - Webdesign
+  - Interaktionsmedien
+bewertung:
   resilienz: 4
   handwerk: 4
   haltung: 4
 ---
-Als freiberuflicher Webdesigner habe ich regionale Agenturen bei der Konzeption und Umsetzung von Web- und Interaktionsmedien unterstützt.
+Selbstständige Projektarbeit für regionale Kommunikations- und Digitalagenturen mit wechselnden Branchen, Budgets und technischen Zielsystemen.
+
+## Umsetzung & Ergebnis
+
+- **Konzeption bis Produktion:** Entwurf und technische Umsetzung von Websites und interaktiven Medien aus einer Hand, verlässlich integriert in bestehende Agentur-Workflows.

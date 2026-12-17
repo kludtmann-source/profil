@@ -1,5 +1,6 @@
 ---
-learning: In Bausteinen denken   # ENTWURF, bitte prüfen
+tier: 2
+learning: In Bausteinen denken
 title: LR Health & Beauty
 place: Ahlen
 role: Webdesigner
@@ -8,17 +9,21 @@ end: "2017-05"
 zone: gestaltung
 icon: layout-template
 short: LR
-teaser: Konzeption und Gestaltung des eShops und der internationalen Websites eines Direktvertriebs, der in 28 Ländern verkauft.
-hook: "Ein eShop für 28 Länder lässt sich nicht Seite für Seite pflegen."
-facts:
-  - Konzeption und Gestaltung des eShops und der internationalen LR-Websites
-  - Kampagnenseiten, Star-Landingpages und Marken-Microsites in Eigenverantwortung
-  - Atomic Design als erste DesignOps-Methode im Team eingeführt
-tags: [E-Commerce, Internationalisierung, Atomic Design]
-bewertung:                     # PLATZHALTER, bitte durch deine Werte ersetzen (0 bis 5): Was habe ich hier mitgenommen?
+teaser: Konzeption und Gestaltung des zentralen eShops und der internationalen Websites für 28 Ländermärkte sowie Einführung von Atomic Design im Team.
+hook: "Ein eShop für 28 Länder lässt sich nicht Seite für Seite pflegen – Skalierung beginnt mit wiederverwendbaren Mustern."
+tags:
+  - Atomic Design
+  - 28 Märkte
+  - E-Commerce
+bewertung:
   resilienz: 4
   handwerk: 4
   systemdenken: 3
   haltung: 4
 ---
-Bei LR habe ich den eShop und die internationalen Websites konzipiert und gestaltet, dazu die wichtigsten Kampagnenseiten. Bei 28 Märkten wird schnell klar, dass Einzelseiten nicht skalieren. Mit Atomic Design habe ich zum ersten Mal in Bausteinen gedacht statt in Seiten, und weil ich technisch mitreden konnte, wurde ich im Team zur Anlaufstelle für Frontend-Fragen.
+Internationaler Direktvertrieb mit hohem Kampagnentakt, mehrsprachigen Sortimenten und länderspezifischen Anforderungen: Jede manuell gepflegte Einzelseite vervielfachte den Änderungsaufwand im Team.
+
+## Umsetzung & Ergebnis
+
+- **Internationale Shop- & Web-Plattform:** Konzeption und Gestaltung des zentralen Online-Shops, der Länder-Websites sowie umsatzkritischer Star-Landingpages und Marken-Microsites.
+- **Erste DesignOps-Strukturen:** Einführung komponentenbasierter Entwurfsprinzipien im Designteam und feste Schnittstelle zur Frontend-Entwicklung bei technischen Umsetzungsfragen.
