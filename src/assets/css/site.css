@@ -254,7 +254,7 @@ html:not(.js) .theme{display:none}
   background:inherit;
   clip-path:polygon(100% 0,100% 100%,0 0);
 }
-.halt:is(:hover,:focus-within) .t{background:var(--c);color:var(--b-text)}
+.t:is(:hover,:focus-within){background:var(--c);color:var(--b-text)}
 .sub{
   margin:10px 0 0;
   font-size:16px;
@@ -291,12 +291,17 @@ html:not(.js) .theme{display:none}
   padding:0 16px;
   border:1px solid color-mix(in oklab,var(--ink) 42%,transparent);
   border-radius:10px;
-  font-size:15px;
-  font-weight:600;
+  background:none;
+  font:600 15px/1 var(--f);
   color:var(--ink);
   white-space:nowrap;
-  transition:background-color 140ms ease,border-color 140ms ease;
+  cursor:pointer;
+  transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease;
 }
+.cta:hover{background:color-mix(in oklab,var(--ink) 8%,transparent);border-color:var(--ink)}
+.cta:focus-visible{outline:3px solid var(--line);outline-offset:3px}
+html:not(.js) :is(.cta,.cta-inline){display:none}
+html:not(.js) .go{cursor:default;pointer-events:none}
 .pic{
   grid-column:4;
   align-self:center;
@@ -368,35 +373,42 @@ html:not(.js) .theme{display:none}
   background:none;
 }
 .halt.tier-3 .t::before{display:none}
-.halt.tier-3:is(:hover,:focus-within) .t{background:none;color:var(--c)}
+.halt.tier-3 .t:is(:hover,:focus-within){background:none;color:var(--c)}
 .halt.tier-3 .sub{margin:0;font-size:15.5px}
 .halt.tier-3 .cta-inline{
   grid-column:4;
   display:inline-flex;
   align-items:center;
   gap:6px;
-  font-size:14.5px;
-  font-weight:600;
+  min-height:44px;
+  margin-block:-10px;
+  padding:0 10px;
+  margin-right:-10px;
+  border:0;
+  border-radius:8px;
+  background:none;
+  font:600 14.5px/1 var(--f);
   color:var(--mut);
   white-space:nowrap;
+  cursor:pointer;
+  transition:background-color 140ms ease,color 140ms ease;
 }
-.halt.tier-3:is(:hover,:focus-within) .cta-inline{color:var(--ink)}
+.halt.tier-3 .cta-inline:hover{background:color-mix(in oklab,var(--ink) 7%,transparent);color:var(--ink)}
+.halt.tier-3 .cta-inline:focus-visible{outline:3px solid var(--line);outline-offset:2px;color:var(--ink)}
 
-/* Klick- und Fokusverhalten der Stationskarten */
+/* Klick- und Fokusverhalten: ausschließlich Headline (.t / .go) und Details-Button (.cta / .cta-inline) sind klickbar */
 .go{margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;letter-spacing:inherit}
-.js .halt{cursor:pointer}
-.js .go::after{content:"";position:absolute;inset:0;z-index:2;cursor:pointer}
+.js .t .go::after{content:"";position:absolute;inset:0;z-index:2;cursor:pointer}
 .go:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:2px}
 @supports selector(:has(*)){
   .go:focus-visible{outline:none}
   .t:has(.go:focus-visible){outline:3px solid var(--ink);outline-offset:4px}
 }
-.halt:focus-within .go{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+.t:focus-within .go{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
 @media (hover:hover){
-  .halt:hover .node{transform:scale(1.14);border-color:var(--c)}
-  .halt:hover .go{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
-  .halt:hover .pic{color:var(--c)}
-  .halt:hover .cta{background:color-mix(in oklab,var(--ink) 7%,transparent);border-color:var(--ink)}
+  .halt:has(:is(.t,.cta,.cta-inline):hover) .node{transform:scale(1.14);border-color:var(--c)}
+  .t:hover .go{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.14em}
+  .halt:has(:is(.t,.cta):hover) .pic{color:var(--c)}
 }
 
 /* Tiefe-Ebene (.more im HTML für Agenten/No-JS, bei aktivem JS im nativen <dialog> dargestellt) */
@@ -565,7 +577,7 @@ html:not(.js) .theme{display:none}
   .y{grid-column:2;margin-bottom:8px}
   .card-main{grid-column:2}
   .halt.tier-3 .y{margin-bottom:2px}
-  .halt.tier-3 .cta-inline{grid-column:2;margin-top:4px}
+  .halt.tier-3 .cta-inline{grid-column:2;justify-self:start;margin:0 0 -8px -10px}
   .more{padding-left:calc(var(--rail) + var(--gap))}
   .foot-in{grid-template-columns:minmax(0,1fr)}
 }
@@ -616,7 +628,7 @@ html:not(.js) .theme{display:none}
   .tier-hd{padding-left:0!important}
   .halt{padding-block:10pt!important;margin-bottom:8pt;border-top:.6pt solid #cfc7bd}
   .card-grid{display:block!important}
-  .t,.halt:is(:hover,:focus-within) .t{color:#16120f!important;background:none!important;padding:0!important}
+  .t,.t:is(:hover,:focus-within){color:#16120f!important;background:none!important;padding:0!important}
   .t::before{display:none!important}
   .js .more{display:block!important;padding-left:0!important}
   .more .when,.more .rate{display:none!important}

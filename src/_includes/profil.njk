@@ -89,7 +89,7 @@
 {%- if s.data.tags %}
 <ul class="tags" aria-label="{{ T.themen }}">{% for t in s.data.tags %}{% if loop.index <= 3 %}<li>{{ t }}</li>{% endif %}{% endfor %}</ul>
 {%- endif %}
-<span class="cta" aria-hidden="true">{{ T.details }} <svg class="ic"><use href="#i-r"/></svg></span>
+<button class="cta" type="button" aria-haspopup="dialog" aria-label="{{ T.details }} – {{ s.data.title }}">{{ T.details }} <svg class="ic" aria-hidden="true"><use href="#i-r"/></svg></button>
 </div>
 </div>
 {%- if tg.tier == 1 %}{% icon s.data.icon %}{%- endif %}
@@ -98,7 +98,7 @@
 <h3 class="t"><button class="go" type="button" aria-haspopup="dialog" aria-describedby="y-{{ id }} s-{{ id }}">{% if hatEigenenKurztitel %}{{ s.data.short }}{% else %}{{ s.data.title }}{% if s.data.place %}, {{ s.data.place }}{% endif %}{% endif %}</button></h3>
 <p class="sub" id="s-{{ id }}">{% if hatEigenenKurztitel %}{{ s.data.title }}{% if s.data.place %}, {{ s.data.place }}{% endif %} · {% endif %}{{ s.data.role }}{% if s.data.learning %} — {{ s.data.learning }}{% endif %}</p>
 </div>
-<span class="cta-inline" aria-hidden="true">{{ T.details }} <svg class="ic"><use href="#i-r"/></svg></span>
+<button class="cta-inline" type="button" aria-haspopup="dialog" aria-label="{{ T.details }} – {% if hatEigenenKurztitel %}{{ s.data.short }}{% else %}{{ s.data.title }}{% endif %}">{{ T.details }} <svg class="ic" aria-hidden="true"><use href="#i-r"/></svg></button>
 {%- endif %}
 </div>
 <div class="more">

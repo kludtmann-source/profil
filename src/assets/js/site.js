@@ -34,7 +34,7 @@ if (dlg) {
     i, li, id: li.id || li.dataset.id, short: li.dataset.short, period: li.dataset.period || '', dur: li.dataset.dur || '',
     years: $('.y', li).textContent.trim(), zone: li.dataset.zoneLabel || '', bereich: li.dataset.bereich || 'arbeit',
     title: $('.go', li).textContent.trim(), sub: $('.sub', li).textContent.trim(),
-    more: $('.more', li), btn: $('.go', li)
+    more: $('.more', li), btn: $('.go', li), cta: $('.cta, .cta-inline', li)
   }));
   const N = stations.length;
   const byId = id => stations.findIndex(s => s.id === id);
@@ -134,7 +134,10 @@ if (dlg) {
     $('h2', k)?.focus({preventScroll: true});
   }
 
-  for (const s of stations) s.btn.addEventListener('click', () => open(s.i, s.btn));
+  for (const s of stations) {
+    s.btn.addEventListener('click', () => open(s.i, s.btn));
+    s.cta?.addEventListener('click', () => open(s.i, s.cta));
+  }
   closeBtn.addEventListener('click', () => close());
   prevBtn.addEventListener('click', () => go(cur - 1));
   nextBtn.addEventListener('click', () => { if (cur < N - 1) go(cur + 1); else close(toContact); });
