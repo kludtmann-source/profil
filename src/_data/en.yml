@@ -3,15 +3,15 @@
 # ENTWURF, bitte prüfen: Übersetzung von Claude
 
 site:
-  description: "Knut Ludtmann: Frontend & UI platform architect (Dortmund/Münster area). Design systems, DTCG tokens, accessibility (EAA/WCAG 2.1 AA) and agentic SDLC with MCP at SIGNAL IDUNA."
+  description: "Knut Ludtmann: Frontend & platform architect (Dortmund/Münster area). Agentic SDLC & harness engineering (spec/BDD, MCP, quality gates), design-system & token architecture (DTCG) and accessibility (EAA/WCAG 2.1 AA) at SIGNAL IDUNA."
   pageName: Profile
   cvName: CV (PDF)
   quote: "A mock shows what something looks like, not what it is. Now that agents help build, quality comes from somewhere else: from rules, skills and checks that live in the code."
-  jobTitle: Frontend & Design System Architect
-  role: Frontend & Design System Architecture · Agentic Tooling at SIGNAL IDUNA
+  jobTitle: Frontend & Platform Architect
+  role: Frontend & Platform Architecture · Agentic SDLC & Harness Engineering at SIGNAL IDUNA
   home: Dortmund / Münster area, Germany
   scope: 94 components · multi-stack · DTCG · MCP · EAA / WCAG 2.1 AA
-  lead: Since 2008 I have worked where design turns into resilient software architecture—from international e-commerce platforms across 28 markets to business-critical enterprise systems in SAP and insurance environments. Today I architect design systems, automated quality gates, and the agentic harness that enables product teams and coding agents to ship accessible interfaces by default.
+  lead: "Since 2008 I have worked at the intersection where domain and design concepts become resilient software architecture—from international e-commerce platforms across 28 markets to business-critical enterprise systems in SAP and insurance environments. Today I architect deterministic development harnesses (spec-/BDD workflows, MCP, automated quality gates) alongside enterprise-wide design-system and token architectures. My focus: cutting systems so that product teams and coding agents ship fast, maintainable and provably compliant software (incl. EAA / WCAG 2.1 AA) within clear guardrails."
   bereiche:
     ich: Personal
     arbeit: Work
@@ -23,15 +23,14 @@ site:
   credential: Diplom-Designer (M.A. / B.F.A. equivalent), Media & Computer Science
   region: North Rhine-Westphalia
   knowsAbout:
-    - Frontend & UI architecture
     - Agentic SDLC & harness engineering
+    - Spec- & behavior-driven development (BDD)
     - Model Context Protocol (MCP)
-    - Design systems
+    - Frontend & design-system architecture
     - Design tokens (DTCG)
+    - CI/CD governance & automated quality gates
     - Accessibility (EAA / WCAG 2.1 AA)
-    - Web Standards (Web Components, ARIA, CSS Architecture)
-    - TypeScript
-    - DesignOps & CI/CD governance
+    - Web Standards (Web Components, TypeScript, CSS Architecture)
 
 skala:
   titel: Takeaways

@@ -1,7 +1,7 @@
 ---
 # English text for src/stationen/2023-signal-iduna.md. Dates, tier, zone, icon and ratings come from the German file.
 learning: Scale design systems across an enterprise
-role: "Frontend & UI Platform Architect (Role: UI Design Engineer) · Design Systems & Agentic SDLC"
+role: "Frontend & UI Platform Architect · Design Systems & Agentic SDLC"
 kategorie: Enterprise scale & agentic SDLC
 teaser: "Three-tier DTCG token architecture, multi-stack governance across 94 components in an NX monorepo, and an agentic harness with MCP and automated EAA/WCAG 2.1 AA quality gates."
 hook: "Quality happens before code review: when rules, tokens and checks live in the harness, humans review domain logic instead of spacing."
@@ -22,3 +22,5 @@ In a large-scale insurance landscape with separate product silos, web, mobile ap
 
 - **6 → 0 manual correction loops per screen** in a top-3 corporate AI initiative through Server-Driven UI and mandatory WCAG 2.1 AA pipeline gates.
 - **Go-live in 6 weeks instead of 2 months** while insourcing an insurance product under DORA regulatory deadlines – achieved as UX task-force lead through evidence-based usability validation directly with stakeholders.
+
+*Formal HR role: UI Design Engineer.*

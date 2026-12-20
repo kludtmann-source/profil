@@ -3,7 +3,7 @@ tier: 1
 learning: Design-Systeme im Konzern skalieren
 title: SIGNAL IDUNA
 place: Dortmund
-role: "Frontend & UI Platform Architect (Rolle: UI Design Engineer) · Design-Systeme & Agentic SDLC"
+role: "Frontend & UI Platform Architect · Design-Systeme & Agentic SDLC"
 kategorie: Konzern-Skalierung & Agentic SDLC
 start: "2023-03"
 zone: system
@@ -32,3 +32,5 @@ In einer gewachsenen Versicherungslandschaft mit getrennten Produkt-Silos, Web-,
 
 - **6 → 0 manuelle Korrekturschleifen je Screen** in einer Top-3-KI-Konzerninitiative durch Server-Driven UI und verpflichtende WCAG-2.1-AA-Prüfgates in der Pipeline.
 - **Go-Live in 6 Wochen statt 2 Monaten** bei der Internalisierung eines Versicherungsprodukts unter DORA-Zeitdruck – erreicht als Leiter der UX-Taskforce durch evidenzbasierte Validierung im Test Café direkt mit den Stakeholdern.
+
+*Formale HR-Rolle: UI Design Engineer.*
