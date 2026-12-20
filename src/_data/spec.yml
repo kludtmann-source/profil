@@ -10,7 +10,7 @@
 - term: Darstellung
   text: Hell und dunkel folgen der Einstellung des Systems. Der Schalter oben überstimmt sie und merkt sich die Wahl. DE und EN wechseln die Sprache, die andere Fassung beginnt oben.
 - term: Barrierefreiheit
-  text: Natives dialog-Element mit sauberer Fokusführung, Kontraste nach WCAG 2.2 AA in beiden Farbschemata, Klickflächen ab 44 Pixeln und Verzicht auf bewegte Ablenkung als Grundhaltung.
+  text: Natives dialog-Element mit sauberer Fokusführung, Kontraste und Klickflächen (ab 44 Pixeln) nach WCAG 2.2 AA in beiden Farbschemata – bewusst über die BFSG-Mindestanforderung WCAG 2.1 AA hinaus – sowie Verzicht auf bewegte Ablenkung als Grundhaltung.
 - term: Für Agenten
   text: Alle Fakten stehen schon im ausgelieferten HTML, auch Kurzprofil und Werdegang als Tabellen. Dazu strukturierte Daten nach schema.org (ProfilePage und Person mit Rollen), eine llms.txt als Kurzfassung, eine llms-full.txt mit allen Stationen und häufigen Fragen sowie der Lebenslauf als getaggtes PDF. Kein Inhalt steckt nur im Script.
 - term: Technik

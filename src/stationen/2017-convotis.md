@@ -2,6 +2,7 @@
 tier: 2
 learning: Daten lesbar machen
 title: Convotis
+place: Münster
 role: Web-Entwickler
 start: "2017-06"
 end: "2018-02"

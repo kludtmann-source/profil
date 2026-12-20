@@ -56,7 +56,7 @@ spec:
   - term: Appearance
     text: Light and dark follow the system setting. The switch at the top overrides it and remembers the choice. DE and EN switch the language, the other version starts at the top.
   - term: Accessibility
-    text: Native dialog element with clean focus management, contrast according to WCAG 2.2 AA in both colour schemes, touch targets of at least 44 pixels and zero motion distraction by default.
+    text: Native dialog element with clean focus management, contrast and touch targets (at least 44 pixels) following WCAG 2.2 AA in both colour schemes – deliberately beyond the EAA minimum of WCAG 2.1 AA – plus zero motion distraction by default.
   - term: For agents
     text: All facts are already in the delivered HTML, including the profile and career as tables. Plus structured data following schema.org (ProfilePage and Person with roles), an llms.txt as a summary, an llms-full.txt with all entries and frequent questions, and the CV as a tagged PDF. No content lives only in the script.
   - term: Technology

@@ -8,7 +8,7 @@ kategorie: Konzern-Skalierung & Agentic SDLC
 start: "2023-03"
 zone: system
 icon: layers
-teaser: "Drei-Schichten-Token-Architektur (DTCG), Multi-Stack-Governance über 94 Komponenten im NX-Monorepo sowie Agentic Harness mit MCP und automatisierten BFSG-Quality-Gates."
+teaser: "Drei-Schichten-Token-Architektur (DTCG), Multi-Stack-Governance über 94 Komponenten im NX-Monorepo sowie Agentic Harness (Spec-/BDD-Workflows, MCP und automatisierte BFSG-Quality-Gates)."
 hook: "Qualität entsteht vor dem Review: Wenn Regeln, Tokens und Prüfungen im Harness liegen, prüfen Menschen Fachlichkeit statt Abstände."
 tags:
   - DTCG · 94 Komponenten
@@ -26,7 +26,7 @@ In einer gewachsenen Versicherungslandschaft mit getrennten Produkt-Silos, Web-,
 
 - **Drei-Schichten-Tokens & Governance:** Code-First-Token-Architektur von Primitives über Semantik bis zum Komponenten-Tooling, flankiert von einem dreistufigen Konformitätsmodell (prinzipien-, token- und vollständig systemkonform) und einem Figma-Plugin für Komponenten-Migrationen.
 - **One Suite statt Produkt-Silos:** Zusammenführung getrennter Produktlinien in einer gemeinsamen Monorepo-Architektur mit offenem Contribution-Modell, unterstützt durch DS Open Lab, Hackathon-Formate und Lightning Talks für die Squads.
-- **Agentic Harness & Spezifikationen:** Bereitstellung von Komponenten-Schemata, UI-Mustern und Design-Entscheidungen als maschinenlesbare Skills und Server-Schnittstellen für KI-gestützte Entwicklung, ergänzt durch einen spezialisierten Audit-Agenten für automatisierte Barrierefreiheitsprüfungen.
+- **Agentic Harness & Spezifikationen:** Bereitstellung von Komponenten-Schemata, UI-Mustern und Design-Entscheidungen als maschinenlesbare Skills und Server-Schnittstellen für KI-gestützte Entwicklung, ergänzt durch einen spezialisierten Audit-Agenten für automatisierte Barrierefreiheitsprüfungen. Fachliches Verhalten wird dabei vorab als prüfbare Spezifikation (Spec-/BDD-Szenarien) geschnitten, bevor ein Agent implementiert – geprüft wird gegen diese Spezifikation statt gegen ein Mockup.
 
 ## Messbare Ergebnisse
 

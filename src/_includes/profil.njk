@@ -48,7 +48,7 @@
 <p class="scope">{{ site.scope }}</p>
 {%- endif %}
 <p class="jump">
-<a class="primary" href="#kurzprofil">{{ T.profilCta }} <svg class="ic" aria-hidden="true"><use href="#i-d"/></svg></a>
+<a class="primary" href="#kurzprofil">{{ T.profilCta }} <svg class="ic" aria-hidden="true"><use href="#i-d"/></svg></a><span class="sr"> </span>
 <a href="#kontakt">{{ T.kontaktAufnehmen }}</a>
 </p>
 </div>
@@ -125,12 +125,12 @@
 <h2 id="kp-h">{{ T.kurzprofil }}</h2>
 <p class="kp-lead">{{ site.lead }}</p>
 <dl class="kp-f">
-<dt>{{ T.aktuell }}<span class="sr">:</span></dt> <dd>{{ aktuell.data.role }} {{ T.bei }} {{ aktuell.data.title }}{% if aktuell.data.place %}, {{ aktuell.data.place }}{% endif %}, {{ aktuell | zeitraumLang(lang) }}</dd>
-<dt>{{ T.schwerpunkte }}<span class="sr">:</span></dt> <dd><ul class="tags" aria-label="{{ T.schwerpunkte }}">{% for k in site.knowsAbout %}<li>{{ k }}</li>{% endfor %}</ul></dd>
-<dt>{{ T.ausbildung }}<span class="sr">:</span></dt> <dd>{{ site.credential }}, {{ site.alumniOf }}</dd>
-<dt>{{ T.standort }}<span class="sr">:</span></dt> <dd>{{ site.home }}</dd>
+<dt>{{ T.aktuell }}<span class="sr">: </span></dt> <dd>{{ aktuell.data.role }} {{ T.bei }} {{ aktuell.data.title }}{% if aktuell.data.place %}, {{ aktuell.data.place }}{% endif %}, {{ aktuell | zeitraumLang(lang) }}</dd>
+<dt>{{ T.schwerpunkte }}<span class="sr">: </span></dt> <dd><ul class="tags" aria-label="{{ T.schwerpunkte }}">{% for k in site.knowsAbout %}<li>{{ k }}</li>{% endfor %}</ul></dd>
+<dt>{{ T.ausbildung }}<span class="sr">: </span></dt> <dd>{{ site.credential }}, {{ site.alumniOf }}</dd>
+<dt>{{ T.standort }}<span class="sr">: </span></dt> <dd>{{ site.home }}</dd>
 </dl>
-<p class="kp-act"><a class="kp-pdf" href="{{ L.rel }}{{ site.cv }}" type="application/pdf" download>{{ T.cvLink }} <svg class="ic" aria-hidden="true"><use href="#i-d"/></svg></a><a class="kp-mail" href="#kontakt">{{ T.kontaktAufnehmen }}</a></p>
+<p class="kp-act"><a class="kp-pdf" href="{{ L.rel }}{{ site.cv }}" type="application/pdf" download>{{ T.cvLink }} <svg class="ic" aria-hidden="true"><use href="#i-d"/></svg></a><span class="sr"> </span><a class="kp-mail" href="#kontakt">{{ T.kontaktAufnehmen }}</a></p>
 </div>
 <div class="kp-r">
 {%- include "kp-tabellen.njk" %}
@@ -143,7 +143,7 @@
 <div class="wrap foot-in">
 <div>
 <h2 tabindex="-1">{{ T.kontakt }}</h2>
-<p class="mailrow"><a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a><button class="copy" type="button" data-copy="{{ site.email }}">{{ T.kopieren }}</button></p>
+<p class="mailrow"><a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a><span class="sr"> </span><button class="copy" type="button" data-copy="{{ site.email }}">{{ T.kopieren }}</button></p>
 {%- if site.hinweis %}
 <p class="note">{{ site.hinweis }}</p>
 {%- endif %}
@@ -158,7 +158,7 @@
 <summary>{{ T.spec }}</summary>
 <dl>
 {%- for e in spec %}
-<dt>{{ e.term }}<span class="sr">:</span></dt> <dd>{{ e.text }}</dd>
+<dt>{{ e.term }}<span class="sr">: </span></dt> <dd>{{ e.text }}</dd>
 {%- endfor %}
 </dl>
 </details>
