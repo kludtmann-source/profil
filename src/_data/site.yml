@@ -5,16 +5,16 @@ name: Knut Ludtmann
 url: https://www.knut-ludtmann.de/
 pageName: Profil
 cvName: Lebenslauf (PDF)
-description: "Knut Ludtmann: Frontend- & Plattform-Architekt (Raum Dortmund/Münster). Agentic SDLC & Harness Engineering (Spec/BDD, MCP, Quality Gates), Design-System- & Token-Architekturen (DTCG) und Barrierefreiheit (BFSG/WCAG 2.1 AA) bei SIGNAL IDUNA."
+description: "Knut Ludtmann: Frontend- & Plattform-Architekt (Raum Dortmund/Münster). Ich baue selbstverifizierende UI-Systeme – Harnesses, Design Tokens (DTCG) und Linting, die KI-Agenten beim Bauen den Rahmen geben und deterministisch zurückmelden, wann eine Aufgabe fehlerfrei erledigt ist. Erprobt bis in Multi-Stack-Landschaften und strenge Barrierefreiheit (WCAG 2.1 AA / EAA) bei SIGNAL IDUNA."
 
 # Unter dem Claim: ein Satz in deiner Stimme, darunter Rolle und Wohnort (ohne Anführungszeichen schreiben, die setzt das Design)
-quote: "Ein Mock zeigt, wie etwas aussieht, nicht was es ist. Seit Agenten mitbauen, entsteht Qualität woanders: in Regeln, Skills und Prüfungen, die im Code leben."
+quote: "Ein Mock zeigt, wie etwas aussieht, nicht was es ist. Seit Agenten mitbauen, entsteht Qualität woanders: in Regeln, Skills und Prüfungen, die im Code leben. Diese Leitplanken bremsen nicht – sie ersetzen manuelle Review-Schleifen und machen schnelle, sichere Iteration erst möglich."
 role: Frontend- & Plattform-Architektur · Agentic SDLC & Harness Engineering bei SIGNAL IDUNA
 home: Raum Dortmund / Münster
 # Kompakter Scope für den Schnellzugriff im Hero (harte Fakten auf einen Blick)
 scope: 94 Komponenten · Multi-Stack · DTCG · MCP · BFSG / WCAG 2.1 AA
 # Sachlicher Kurztext: steht im Kurzprofil, im Lebenslauf und in llms.txt für KI-Agenten
-lead: "Seit 2008 arbeite ich an der Schnittstelle, an der fachliche und gestalterische Konzepte zu belastbarer Software-Architektur werden – von internationalen E-Commerce-Plattformen für 28 Märkte bis zu geschäftskritischen Enterprise-Systemen im SAP- und Versicherungsumfeld. Heute entwerfe ich deterministische Entwicklungs-Harnesses (Spec-/BDD-Workflows, MCP, automatisierte Quality Gates) sowie unternehmensweite Design-System- und Token-Architekturen. Mein Fokus: Systeme so schneiden, dass Produktteams und Coding-Agenten innerhalb klarer Leitplanken schnell, wartbar und nachweisbar regulatorisch konform (u. a. BFSG / WCAG 2.1 AA) liefern."
+lead: "Seit 2008 arbeite ich an der Schnittstelle, an der fachliche und gestalterische Konzepte zu belastbarer Software-Architektur werden – von internationalen E-Commerce-Plattformen für 28 Märkte bis zu geschäftskritischen Enterprise-Systemen im SAP- und Versicherungsumfeld. Heute baue ich den Unterbau, mit dem Menschen und KI-Agenten schnell iterieren: Constraints, Design Tokens und Linting geben beim Bauen den Rahmen vor, automatisierte Verifikationen melden deterministisch zurück, wann eine Aufgabe fehlerfrei erledigt ist. Leitplanken bremsen dabei nicht – sie ersetzen manuelle Review-Schleifen. Dass dieser Unterbau trägt, zeigt sich im Belastungstest: Er deckt selbst komplexe Multi-Stack-Landschaften und strenge Barrierefreiheit (WCAG 2.1 AA / EAA) nebenbei ab."
 
 # Bereiche im Zeitstrahl: Überschrift beim Wechsel (Farbe: ich = rot, arbeit = petrol)
 bereiche:
@@ -51,9 +51,10 @@ region: Nordrhein-Westfalen
 knowsAbout:
   - Agentic SDLC & Harness Engineering
   - Spec- & Behavior-Driven Development (BDD)
+  - Selbstverifizierende UI-Systeme
   - Model Context Protocol (MCP)
+  - Design Tokens (DTCG) & Token-Verträge
+  - Deterministisches Feedback & automatisierte Quality Gates
   - Frontend- & Design-System-Architektur
-  - Design Tokens (DTCG)
-  - CI/CD Governance & Automated Quality Gates
-  - Barrierefreiheit (BFSG / WCAG 2.1 AA)
+  - Barrierefreiheit als Prüfbefund (WCAG 2.1 AA / EAA)
   - Web Standards (Web Components, TypeScript, CSS Architecture)
