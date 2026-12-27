@@ -6,7 +6,7 @@
    LAYOUT  Freies, natives Browser-Scrolling ohne Scroll-Snap; Tier 1 großzügig, Tier 2 kompakt, Tier 3 als Kompaktliste */
 
 @font-face{font-family:"Archivo";src:url(../fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-@font-face{font-family:"Doto";src:url(../fonts/doto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Doto";src:url(../fonts/doto.woff2) format("woff2");font-weight:100 900;font-display:optional}
 
 :root{
   color-scheme:light dark;
