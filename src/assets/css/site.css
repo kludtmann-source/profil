@@ -514,6 +514,7 @@ html:not(.js) .go{cursor:default;pointer-events:none}
 @starting-style{#station[open]{opacity:0}}
 #station::backdrop{background:transparent}
 #station[data-bereich=arbeit]{--field:var(--work-field);--line:var(--work)}
+@media (min-width:1300px){#station{right:calc(2 * var(--wl))}}
 .ap{position:absolute;inset:0;background:var(--field)}
 .st{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
 .st-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100%}
