@@ -25,12 +25,12 @@ KI-Agenten bauen schnell, aber ohne feste Leitplanken driften sie. Meine Aufgabe
 ## Architektur & Umsetzung
 
 - **Drei-Schichten-Tokens & Token-Verträge:** Code-First-Token-Architektur von Primitives über Semantik bis zum Komponenten-Tooling, flankiert von einem dreistufigen Konformitätsmodell (prinzipien-, token- und vollständig systemkonform) und einem Figma-Plugin für Komponenten-Migrationen.
-- **One Suite statt Produkt-Silos:** Zusammenführung getrennter Produktlinien in einer gemeinsamen Monorepo-Architektur mit offenem Contribution-Modell, unterstützt durch DS Open Lab, Hackathon-Formate und Lightning Talks für die Squads.
+- **Plattform-Konsolidierung statt Produkt-Silos:** Zusammenführung getrennter Produktlinien in einer gemeinsamen Monorepo-Architektur mit offenem Contribution-Modell, unterstützt durch Hackathon-Formate und Lightning Talks für die Squads.
 - **Agentic Harness & Spezifikationen:** Bereitstellung von Komponenten-Schemata, UI-Mustern und Design-Entscheidungen als maschinenlesbare Skills und Server-Schnittstellen für KI-gestützte Entwicklung, ergänzt durch einen spezialisierten Audit-Agenten für automatisierte Barrierefreiheitsprüfungen. Fachliches Verhalten wird dabei vorab als prüfbare Spezifikation (Spec-/BDD-Szenarien) geschnitten, bevor ein Agent implementiert – geprüft wird gegen diese Spezifikation statt gegen ein Mockup.
 
 ## Messbare Ergebnisse
 
-- **6 → 0 manuelle Korrekturschleifen je Screen** in einer Top-3-KI-Konzerninitiative durch Server-Driven UI und verpflichtende WCAG-2.1-AA-Prüfgates in der Pipeline.
-- **Go-Live in 6 Wochen statt 2 Monaten** bei der Internalisierung eines Versicherungsprodukts unter DORA-Zeitdruck – erreicht als Leiter der UX-Taskforce durch evidenzbasierte Validierung im Test Café direkt mit den Stakeholdern.
+- **6 → 0 manuelle Korrekturschleifen je Screen** durch Server-Driven UI und verpflichtende WCAG-2.1-AA-Prüfgates in der Pipeline.
+- **Go-Live in 6 Wochen statt 2 Monaten** bei der Internalisierung eines Versicherungsprodukts unter DORA-Zeitdruck – durch evidenzbasierte Usability-Validierung direkt mit den Stakeholdern.
 
 *Formale HR-Rolle: UI Design Engineer.*

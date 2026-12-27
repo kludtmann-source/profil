@@ -15,12 +15,12 @@ AI agents build fast, but without firm guardrails they drift. My responsibility 
 ## Architecture & implementation
 
 - **Three-tier tokens & token contracts:** Code-first token pipeline from primitives through semantic tokens to component tooling, paired with a three-stage conformance model (principle-, token- and full system conformance) plus a Figma plugin for component migrations.
-- **One Suite over product silos:** Consolidation of separate product lines into a shared monorepo architecture with an open inner-source contribution model, backed by a DS Open Lab, hackathons and lightning talks across squads.
+- **Platform consolidation over product silos:** Consolidation of separate product lines into a shared monorepo architecture with an open contribution model, supported by hackathons and lightning talks across squads.
 - **Agentic harness & specifications:** Delivery of component schemas, UI patterns and architectural rules as machine-readable skills and server interfaces for AI-assisted development, complemented by a dedicated audit agent automating accessibility compliance checks. Behaviour is cut into a verifiable specification (spec/BDD scenarios) before an agent implements – the harness checks the result against that specification instead of a mockup.
 
 ## Measurable outcomes
 
-- **6 → 0 manual correction loops per screen** in a top-3 corporate AI initiative through Server-Driven UI and mandatory WCAG 2.1 AA pipeline gates.
-- **Go-live in 6 weeks instead of 2 months** while insourcing an insurance product under DORA regulatory deadlines – achieved as UX task-force lead through evidence-based usability validation directly with stakeholders.
+- **6 → 0 manual correction loops per screen** through Server-Driven UI and mandatory WCAG 2.1 AA pipeline gates.
+- **Go-live in 6 weeks instead of 2 months** while insourcing an insurance product under DORA regulatory deadlines – through evidence-based usability validation directly with stakeholders.
 
 *Formal HR role: UI Design Engineer.*
