@@ -1,7 +1,7 @@
 {
   "$schema": "axds-registry/1",
   "version": "0.5.0",
-  "contentHash": "b034e0779b0d",
+  "contentHash": "0e42451a3bbd",
   "patterns": {
     "actions": {
       "pattern": "actions",
@@ -2708,6 +2708,30 @@
         "context": "Button-Beschriftung (Hover)"
       },
       {
+        "fg": "semantic.color.text.onaction",
+        "bg": "semantic.color.action.primary.bg.active",
+        "min": 4.5,
+        "context": "Button-Beschriftung (Active)"
+      },
+      {
+        "fg": "semantic.color.action.secondary.fg.hover",
+        "bg": "semantic.color.action.secondary.bg.hover",
+        "min": 4.5,
+        "context": "Sekundaer-Button (Hover)"
+      },
+      {
+        "fg": "semantic.color.action.secondary.fg.active",
+        "bg": "semantic.color.action.secondary.bg.active",
+        "min": 4.5,
+        "context": "Sekundaer-Button (Active)"
+      },
+      {
+        "fg": "semantic.color.action.secondary.border.hover",
+        "bg": "semantic.color.action.secondary.bg.hover",
+        "min": 3,
+        "context": "Sekundaer-Rahmen (Hover, non-text)"
+      },
+      {
         "fg": "semantic.color.text.onaccent",
         "bg": "semantic.color.surface.accent",
         "min": 4.5,
@@ -2826,6 +2850,30 @@
         "bg": "semantic.color.dark.action.primary.bg.hover",
         "min": 4.5,
         "context": "Neon-Button (Hover)"
+      },
+      {
+        "fg": "semantic.color.dark.text.onaction",
+        "bg": "semantic.color.dark.action.primary.bg.active",
+        "min": 4.5,
+        "context": "Neon-Button (Active)"
+      },
+      {
+        "fg": "semantic.color.dark.action.secondary.fg.hover",
+        "bg": "semantic.color.dark.action.secondary.bg.hover",
+        "min": 4.5,
+        "context": "Sekundaer-Button dark (Hover)"
+      },
+      {
+        "fg": "semantic.color.dark.action.secondary.fg.active",
+        "bg": "semantic.color.dark.action.secondary.bg.active",
+        "min": 4.5,
+        "context": "Sekundaer-Button dark (Active)"
+      },
+      {
+        "fg": "semantic.color.dark.action.secondary.border.hover",
+        "bg": "semantic.color.dark.action.secondary.bg.hover",
+        "min": 3,
+        "context": "Sekundaer-Rahmen dark (Hover, non-text)"
       },
       {
         "fg": "semantic.color.dark.text.accent",
@@ -3418,15 +3466,42 @@
                 "$type": "color",
                 "$value": "{primitive.color.teal.700}",
                 "$description": "Hover der Primäraktion: eine Stufe dunkler statt heller – der Kontrast zur Beschriftung steigt beim Interagieren (7.6:1), er sinkt nie (gated)."
+              },
+              "active": {
+                "$type": "color",
+                "$value": "{primitive.color.teal.900}",
+                "$description": "Active-Zustand der Primäraktion beim Drücken: Teal 900 (#06342B) gibt klaren taktilen Druckwiderstand, der Kontrast zur weißen Schrift steigt auf 13.5:1 (gated)."
               }
             }
           },
           "secondary": {
+            "bg": {
+              "hover": {
+                "$type": "color",
+                "$value": "{primitive.color.teal.50}",
+                "$description": "Hover-Fläche für Sekundär- und Ghost-Aktionen: zarte Markentönung Teal 50 signalisiert Klickbarkeit, ohne mit der vollflächigen Primäraktion zu konkurrieren (gated)."
+              },
+              "active": {
+                "$type": "color",
+                "$value": "{primitive.color.teal.100}",
+                "$description": "Active-Fläche für Sekundär- und Ghost-Aktionen beim Drücken: eine volle Stufe satter als Hover (Teal 100), klar spürbarer Druckpunkt bei über 10:1 Kontrast (gated)."
+              }
+            },
             "border": {
               "idle": {
                 "$type": "color",
                 "$value": "{primitive.color.teal.600}",
                 "$description": "Sekundäraktionen zeigen sich als Rahmen, nicht als Fläche – sichtbare Hierarchie unter der einen Primäraktion."
+              },
+              "hover": {
+                "$type": "color",
+                "$value": "{primitive.color.teal.700}",
+                "$description": "Hover-Rahmen von Sekundäraktionen: schärft von Teal 600 auf Teal 700 nach und hält über 6.5:1 Kontrast zur getönten Hover-Fläche (gated als UI-Komponente)."
+              },
+              "active": {
+                "$type": "color",
+                "$value": "{primitive.color.teal.900}",
+                "$description": "Active-Rahmen von Sekundäraktionen im Druckmoment: maximale Rahmentiefe in Teal 900 analog zur gedrückten Primäraktion."
               }
             },
             "fg": {
@@ -3434,6 +3509,16 @@
                 "$type": "color",
                 "$value": "{primitive.color.teal.700}",
                 "$description": "Beschriftung von Sekundär- und Ghost-Aktionen. Teal 700 aus demselben Grund wie text.accent: 4.5:1 auf hellen Flächen."
+              },
+              "hover": {
+                "$type": "color",
+                "$value": "{primitive.color.teal.900}",
+                "$description": "Hover-Beschriftung von Sekundär- und Ghost-Aktionen: dunkelt auf Teal 900 nach, damit der Kontrast trotz getönter Hover-Fläche steigt statt sinkt (12.2:1, gated)."
+              },
+              "active": {
+                "$type": "color",
+                "$value": "{primitive.color.teal.900}",
+                "$description": "Active-Beschriftung von Sekundär- und Ghost-Aktionen im Druckmoment: Teal 900 hält auf der satteren Teal-100-Fläche über 10.5:1 Kontrast (gated)."
               }
             }
           }
@@ -3617,15 +3702,42 @@
                   "$type": "color",
                   "$value": "{primitive.color.teal.neon-hover}",
                   "$description": "Hover wird HELLER (Glow-Logik): der Kontrast zur dunklen Beschriftung steigt auf 14.3:1 (gated), er sinkt nie."
+                },
+                "active": {
+                  "$type": "color",
+                  "$value": "{primitive.color.teal.300}",
+                  "$description": "Active-Zustand der Neon-Primäraktion beim Drücken: ruhigere OnDark-Teal (#7FD6C2) mit gebündeltem Glow für echten physischen Tastendruck bei 11.4:1 Kontrast (gated)."
                 }
               }
             },
             "secondary": {
+              "bg": {
+                "hover": {
+                  "$type": "color",
+                  "$value": "{primitive.color.teal.950}",
+                  "$description": "Hover-Fläche für Sekundär- und Ghost-Aktionen dark: opakes Tief-Teal (#0F231C) hebt die Schaltfläche spürbar vom dunklen Grund ab (Paar gated)."
+                },
+                "active": {
+                  "$type": "color",
+                  "$value": "{primitive.color.teal.900}",
+                  "$description": "Active-Fläche für Sekundär- und Ghost-Aktionen dark im Druckmoment: eine Stufe kräftigeres Teal 900 (#06342B) als klarer taktiler Anschlag (gated)."
+                }
+              },
               "border": {
                 "idle": {
                   "$type": "color",
                   "$value": "{primitive.color.teal.300}",
                   "$description": "Sekundäraktionen dark: ruhige OnDark-Teal als Rahmen — sichtbare Hierarchie unter der einen Neon-Aktion."
+                },
+                "hover": {
+                  "$type": "color",
+                  "$value": "{primitive.color.teal.neon}",
+                  "$description": "Hover-Rahmen von Sekundäraktionen dark: schaltet von ruhiger Teal 300 auf prägnante Neon-Kontur um (11.2:1 auf Hover-Fläche, gated)."
+                },
+                "active": {
+                  "$type": "color",
+                  "$value": "{primitive.color.teal.neon-hover}",
+                  "$description": "Active-Rahmen von Sekundäraktionen dark beim Drücken: hellste Neon-Stufe für unmittelbare Rückmeldung am Rahmenanschlag."
                 }
               },
               "fg": {
@@ -3633,6 +3745,16 @@
                   "$type": "color",
                   "$value": "{primitive.color.teal.300}",
                   "$description": "Beschriftung von Sekundär- und Ghost-Aktionen dark: 11.4:1 auf der Page."
+                },
+                "hover": {
+                  "$type": "color",
+                  "$value": "{primitive.color.teal.neon-hover}",
+                  "$description": "Hover-Beschriftung von Sekundär- und Ghost-Aktionen dark: steigt auf die helle Neon-Stufe mit 12.0:1 Kontrast zur dunklen Hover-Fläche (gated)."
+                },
+                "active": {
+                  "$type": "color",
+                  "$value": "{primitive.color.teal.neon-hover}",
+                  "$description": "Active-Beschriftung von Sekundär- und Ghost-Aktionen dark beim Drücken: hält auf Teal 900 über 10.2:1 Kontrast (gated)."
                 }
               }
             }
@@ -3870,6 +3992,11 @@
             "$value": "none",
             "$description": "Hover-Glow der Primäraktion, Light: aus. Dark weitet er sich von 24 auf 44px — Interaktion macht heller, nie dunkler."
           },
+          "action-active": {
+            "$type": "shadow",
+            "$value": "none",
+            "$description": "Active-Glow der Primäraktion, Light: aus. Im Dark-Skin zieht sich der Schein beim Drücken eng an die Kante zusammen."
+          },
           "statement": {
             "$type": "shadow",
             "$value": "none",
@@ -3892,6 +4019,11 @@
               "$type": "shadow",
               "$value": "0 0 44px rgba(53,241,195,.65)",
               "$description": "Hover-Glow: von 24 auf 44px, parallel wird die Fläche heller — der Kontrast der Beschriftung steigt dabei (gated)."
+            },
+            "action-active": {
+              "$type": "shadow",
+              "$value": "0 0 14px rgba(53,241,195,.45)",
+              "$description": "Active-Glow beim Drücken: zieht sich von 44px auf 14px zusammen — optischer Druckpunkt synchron zum 1px-Tastenhub."
             },
             "statement": {
               "$type": "shadow",
