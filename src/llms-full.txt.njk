@@ -43,7 +43,7 @@ Ja, als PDF: {{ site.url }}{{ site.cv }}
 
 ## Stationen (neueste zuerst)
 {% for s in collections.stationen %}
-### {{ s.data.title | safe }}{% if s.data.place %}, {{ s.data.place | safe }}{% endif %}{% if s.data.learning %}: {{ s.data.learning | safe }}{% endif %}
+### {{ s.data.title | safe }}{% if s.data.place %}, {{ s.data.place | safe }}{% endif %}{% if s.data.learning %}: {{ s.data.learning | safe }}{% endif %} (#{{ s | stationId }})
 
 {{ s.data.role | safe }}, {{ s | zeitraumLang | safe }}{% set d = s | dauer %}{% if d %} ({{ d }}){% endif %}{% if s.data.kategorie %} · {{ s.data.kategorie | safe }}{% endif %}
 {% if s.data.hook %}

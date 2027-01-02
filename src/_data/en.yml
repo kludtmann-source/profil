@@ -53,12 +53,12 @@ spec:
     text: Every entry is a Markdown file with front matter, with its English translation alongside it. Visual weight follows relevance for today across three tiers – Focus & proof (2023–present), Foundations and Origins.
   - term: Interaction
     # In Anführungszeichen: sonst liest YAML alles ab " #axds" als Kommentar und der Satz bricht ab.
-    text: "Deliberately built without scroll animations, scroll-snap or floating custom menus: native, free browser scrolling keeps control with the reader and supports fast scanning and find-in-page. Click, Enter or Space opens the detail dialog directly; Up and Down arrows switch entries, Escape returns focus to where you left off. Every entry has its own address, for example #axds or #signal-iduna."
+    text: "Deliberately built without scroll animations, scroll-snap or floating custom menus: native, free browser scrolling keeps control with the reader and supports fast scanning and find-in-page. Click, Enter or Space opens the detail dialog directly; Up and Down arrows switch entries, Escape returns focus to where you left off. Every entry has its own address, for example #axds or #signal-iduna; #skill opens the deterministic skill console in the same dialog layout."
   - term: Appearance
     text: Light and dark follow the system setting. The switch at the top overrides it and remembers the choice. DE and EN switch the language, the other version starts at the top.
   - term: Accessibility
     text: Native dialog element with clean focus management, contrast and touch targets (at least 44 pixels) following WCAG 2.2 AA in both colour schemes – deliberately beyond the EAA minimum of WCAG 2.1 AA – plus zero motion distraction by default.
   - term: For agents
-    text: All facts are already in the delivered HTML, including the profile and career as tables. Plus structured data following schema.org (ProfilePage and Person with roles), an llms.txt as a summary, an llms-full.txt with all entries and frequent questions, and the CV as a tagged PDF. No content lives only in the script.
+    text: All facts are already in the delivered HTML, including the profile and career as tables. Plus structured data following schema.org (ProfilePage and Person with roles), an llms.txt as a summary, an llms-full.txt with all entries and frequent questions, a portable SKILL.md (spec + audit) for coding agents, and the CV as a tagged PDF. No content lives only in the script.
   - term: Technology
     text: Eleventy 3 with zero animation libraries – native scrolling, minimal vanilla JS, fonts Archivo and Doto self-hosted. No tracking, no requests to third parties.

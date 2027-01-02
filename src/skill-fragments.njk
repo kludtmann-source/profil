@@ -1,0 +1,9 @@
+---
+pagination:
+  data: skill.fragments
+  size: 1
+  alias: fragment
+permalink: "{{ fragment.permalink }}"
+eleventyExcludeFromCollections: true
+---
+{{ fragment.html | safe }}

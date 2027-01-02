@@ -29,12 +29,14 @@ export default function (eleventyConfig) {
   // Eigene Assets plus Schriften aus node_modules, alles selbst gehostet
   eleventyConfig.addPassthroughCopy({
     "src/assets": "assets",
+    "src/SKILL.md": "SKILL.md",
     "node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2": "assets/fonts/archivo.woff2",
     "node_modules/@fontsource-variable/doto/files/doto-latin-full-normal.woff2": "assets/fonts/doto.woff2"
   });
 
-  // Vorlage für neue Stationen wird nicht gebaut
+  // Vorlage für neue Stationen und die rohe Agenten-Steuerdatei SKILL.md werden nicht zu HTML gerendert
   eleventyConfig.ignores.add("src/stationen/_*.md");
+  eleventyConfig.ignores.add("src/SKILL.md");
 
   // Alle Stationen, neueste zuerst: sortiert nach Start (oder Ende, wenn es keinen Start gibt)
   eleventyConfig.addCollection("stationen", api =>

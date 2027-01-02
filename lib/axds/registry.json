@@ -1,0 +1,3911 @@
+{
+  "$schema": "axds-registry/1",
+  "version": "0.5.0",
+  "contentHash": "b034e0779b0d",
+  "patterns": {
+    "actions": {
+      "pattern": "actions",
+      "version": "1.0.0",
+      "description": "Gruppe von Handlungsangeboten. Governance wie beim form: children ist auf link verengt – ein <button> gehoert in ein Formular, nicht in eine Marketing-Zeile, und die Registry kennt ihn hier schlicht nicht.",
+      "spec": {
+        "children": {
+          "allowed": [
+            "link"
+          ]
+        }
+      },
+      "a11y": {
+        "native": "p",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "p",
+        "attrs": {
+          "ds-actions": ""
+        },
+        "children": [
+          {
+            "slot": "children"
+          }
+        ]
+      }
+    },
+    "alert": {
+      "pattern": "alert",
+      "version": "1.0.0",
+      "description": "Statusmeldung. Das Tone-zu-Role-Binding ist Registry-Daten: info/success -> role=status (hoeflich), warning/danger -> role=alert (assertiv). Ein LLM kann diese Zuordnung nicht falsch treffen, weil es sie nie trifft.",
+      "spec": {
+        "attrs": {
+          "tone": {
+            "enum": [
+              "info",
+              "success",
+              "warning",
+              "danger"
+            ],
+            "default": "info"
+          }
+        },
+        "slots": {
+          "title": {
+            "type": "text"
+          },
+          "content": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "maps": {
+        "toneRole": {
+          "info": "status",
+          "success": "status",
+          "warning": "alert",
+          "danger": "alert"
+        }
+      },
+      "a11y": {
+        "native": "none (statische Region mit Live-Semantik)",
+        "constraints": [
+          {
+            "id": "alert.content.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.content",
+            "message": "Alert ohne Inhalt ist nicht zulaessig."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "div",
+        "attrs": {
+          "ds-alert": "{attrs.tone}",
+          "role": {
+            "map": "toneRole",
+            "key": "attrs.tone"
+          }
+        },
+        "children": [
+          {
+            "if": "slots.title",
+            "el": "p",
+            "attrs": {
+              "ds-title": ""
+            },
+            "text": "{slots.title}"
+          },
+          {
+            "el": "p",
+            "text": "{slots.content}"
+          }
+        ]
+      }
+    },
+    "aside": {
+      "pattern": "aside",
+      "version": "1.0.0",
+      "description": "Seitenkasten neben der Text-Achse eines Abschnitts: Illustration plus kurzer Kontext. Rendert bewusst als <div role=\"note\">, NICHT als <aside>-Element: Ein <aside> ist eine Complementary-Landmark, und geschachtelte Landmarks in jeder section wuerden das axe-Gate (best practice: Landmark-Struktur) reissen und Screenreader-Navigation vermuellen. role=\"note\" sagt genau das Richtige - ergaenzende Bemerkung - ohne Landmark-Gewicht.",
+      "spec": {
+        "slots": {
+          "title": {
+            "type": "text"
+          }
+        },
+        "parent": [
+          "section"
+        ],
+        "children": {
+          "allowed": [
+            "illustration",
+            "illustration-spark",
+            "prose",
+            "illustration-mark"
+          ],
+          "min": 1
+        }
+      },
+      "a11y": {
+        "native": "div[role=note] (ergaenzende Bemerkung ohne Landmark-Gewicht)",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "div",
+        "attrs": {
+          "ds-aside": "",
+          "role": "note"
+        },
+        "children": [
+          {
+            "if": "slots.title",
+            "el": "p",
+            "attrs": {
+              "ds-title": ""
+            },
+            "text": "{slots.title}"
+          },
+          {
+            "slot": "children"
+          }
+        ]
+      }
+    },
+    "button": {
+      "pattern": "button",
+      "version": "1.0.0",
+      "description": "Ausloesende Aktion als natives <button ds-button>. Kein Wrapper-Element, keine Klassen – das ds-Attribut traegt Variante und Styling-Hook.",
+      "spec": {
+        "attrs": {
+          "variant": {
+            "enum": [
+              "primary",
+              "secondary",
+              "ghost"
+            ],
+            "default": "secondary"
+          },
+          "type": {
+            "enum": [
+              "button",
+              "submit",
+              "reset"
+            ],
+            "default": "button"
+          },
+          "disabled": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "slots": {
+          "label": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "button",
+        "constraints": [
+          {
+            "id": "button.label.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.label",
+            "message": "Button braucht sichtbaren, nicht-leeren Text. Icon-only ist in diesem Pattern nicht zulaessig."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "button",
+        "attrs": {
+          "ds-button": "{attrs.variant}",
+          "type": "{attrs.type}",
+          "disabled": {
+            "if": "attrs.disabled"
+          }
+        },
+        "text": "{slots.label}"
+      }
+    },
+    "checkbox": {
+      "pattern": "checkbox",
+      "version": "1.0.0",
+      "description": "Einzelne Checkbox mit nativem <input type=checkbox> und verknuepftem Label.",
+      "spec": {
+        "attrs": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "sample": "beispiel-feld"
+          },
+          "required": {
+            "type": "boolean",
+            "default": false
+          },
+          "checked": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "slots": {
+          "label": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "input[type=checkbox]",
+        "constraints": [
+          {
+            "id": "checkbox.label.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.label",
+            "message": "Checkbox braucht ein sichtbares, verknuepftes Label."
+          },
+          {
+            "id": "checkbox.name.identifier",
+            "rule": "pattern",
+            "target": "attrs.name",
+            "value": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "message": "Feldname muss ein gueltiger Formular-Name sein: Buchstabe zuerst, dann Buchstaben/Ziffern/-/_ , keine Leerzeichen."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "div",
+        "attrs": {
+          "ds-checkbox": ""
+        },
+        "children": [
+          {
+            "el": "input",
+            "attrs": {
+              "id": "@id:input",
+              "type": "checkbox",
+              "name": "{attrs.name}",
+              "required": {
+                "if": "attrs.required"
+              },
+              "checked": {
+                "if": "attrs.checked"
+              }
+            }
+          },
+          {
+            "el": "label",
+            "attrs": {
+              "for": "@id:input"
+            },
+            "text": "{slots.label}"
+          }
+        ]
+      }
+    },
+    "code-sample": {
+      "pattern": "code-sample",
+      "version": "1.0.0",
+      "description": "Code als Text. Der Slot laeuft durch dasselbe Escaping wie jeder andere: Ein Code-Beispiel kann kein Markup injizieren, auch wenn es aus Markup besteht. Der Text steht direkt im <pre>, ohne eingerueckte Wrapper – sonst waere die Einrueckung des Templates Teil des angezeigten Codes.",
+      "spec": {
+        "attrs": {
+          "tone": {
+            "enum": [
+              "dark",
+              "light"
+            ],
+            "default": "dark"
+          }
+        },
+        "slots": {
+          "caption": {
+            "type": "text"
+          },
+          "code": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "figure + figcaption + pre",
+        "constraints": [
+          {
+            "id": "code-sample.code.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.code",
+            "message": "Leeres Code-Beispiel ist nicht zulaessig."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "figure",
+        "attrs": {
+          "ds-code-sample": "{attrs.tone}"
+        },
+        "children": [
+          {
+            "if": "slots.caption",
+            "el": "figcaption",
+            "text": "{slots.caption}"
+          },
+          {
+            "el": "pre",
+            "text": "{slots.code}"
+          }
+        ]
+      }
+    },
+    "combobox": {
+      "pattern": "combobox",
+      "version": "1.0.0",
+      "description": "Editierbare Combobox (ARIA 1.2). MARKIERTER CARVE-OUT und bewusst das EINZIGE Custom Element im System: Composite-Widget ohne natives Aequivalent, die Runtime managt Tastatur + ARIA-Zustand. Ohne JS degradiert das Markup zu einem bedienbaren Textfeld.",
+      "spec": {
+        "attrs": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "sample": "beispiel-feld"
+          },
+          "required": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "slots": {
+          "label": {
+            "type": "text",
+            "required": true
+          },
+          "description": {
+            "type": "text"
+          },
+          "options": {
+            "type": "options",
+            "required": true,
+            "min": 1
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": null,
+        "carveOut": {
+          "reason": "Composite-Widget ohne natives HTML-Aequivalent. ARIA-Pattern: W3C APG Combobox (editierbar, Listbox-Popup).",
+          "apg": {
+            "name": "Combobox (editierbar, Listbox-Popup)",
+            "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/"
+          },
+          "runtimeManaged": [
+            "aria-expanded",
+            "aria-activedescendant",
+            "aria-selected",
+            "hidden (listbox)",
+            "Tastatur: ArrowUp/ArrowDown/Enter/Escape",
+            "Filterung"
+          ],
+          "noJsFallback": "Bedienbares Textfeld mit Label – Freitext bleibt moeglich, nur die Vorschlagsliste entfaellt.",
+          "customElement": "ds-combobox – Custom Elements sind die Ausnahme fuer fehlende native Widgets, nicht das Muster."
+        },
+        "constraints": [
+          {
+            "id": "combobox.label.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.label",
+            "message": "Combobox ohne sichtbares Label ist nicht zulaessig."
+          },
+          {
+            "id": "combobox.name.identifier",
+            "rule": "pattern",
+            "target": "attrs.name",
+            "value": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "message": "Feldname muss ein gueltiger Formular-Name sein: Buchstabe zuerst, dann Buchstaben/Ziffern/-/_ , keine Leerzeichen."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "ds-combobox",
+        "children": [
+          {
+            "el": "label",
+            "attrs": {
+              "for": "@id:input"
+            },
+            "text": "{slots.label}"
+          },
+          {
+            "if": "slots.description",
+            "el": "p",
+            "attrs": {
+              "ds-hint": "",
+              "id": "@id:desc"
+            },
+            "text": "{slots.description}"
+          },
+          {
+            "el": "input",
+            "attrs": {
+              "id": "@id:input",
+              "name": "{attrs.name}",
+              "type": "text",
+              "role": "combobox",
+              "aria-expanded": "false",
+              "aria-controls": "@id:list",
+              "aria-autocomplete": "list",
+              "autocomplete": "off",
+              "required": {
+                "if": "attrs.required"
+              },
+              "aria-describedby": {
+                "joinIds": [
+                  {
+                    "key": "desc",
+                    "if": "slots.description"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "el": "ul",
+            "attrs": {
+              "id": "@id:list",
+              "role": "listbox",
+              "hidden": {
+                "if": "true"
+              },
+              "aria-label": "{slots.label}"
+            },
+            "children": [
+              {
+                "forEach": "slots.options",
+                "children": [
+                  {
+                    "el": "li",
+                    "attrs": {
+                      "id": "@id:opt",
+                      "role": "option",
+                      "data-value": "{item.value}"
+                    },
+                    "text": "{item.label}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "comparison-row": {
+      "pattern": "comparison-row",
+      "version": "1.0.0",
+      "description": "Kriteriums-Zeile innerhalb von comparison-table. Die erste Zelle wird deterministisch als <th scope=row> expandiert, damit Screenreader bei zellenweiser Navigation in jeder Spalte das Vergleichskriterium mitansagen.",
+      "spec": {
+        "slots": {
+          "criterion": {
+            "type": "text",
+            "required": true
+          },
+          "baseline": {
+            "type": "text",
+            "required": true
+          },
+          "target": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "parent": [
+          "comparison-table"
+        ],
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "tr + th[scope=row] + td",
+        "constraints": [
+          {
+            "id": "comparison-row.criterion.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.criterion",
+            "message": "Zeilenkriterium (th scope=row) darf nicht leer sein."
+          },
+          {
+            "id": "comparison-row.baseline.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.baseline",
+            "message": "Vergleichswert A darf nicht leer sein."
+          },
+          {
+            "id": "comparison-row.target.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.target",
+            "message": "Vergleichswert B darf nicht leer sein."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "tr",
+        "attrs": {
+          "ds-comparison-row": ""
+        },
+        "children": [
+          {
+            "el": "th",
+            "attrs": {
+              "scope": "row"
+            },
+            "text": "{slots.criterion}"
+          },
+          {
+            "el": "td",
+            "text": "{slots.baseline}"
+          },
+          {
+            "el": "td",
+            "text": "{slots.target}"
+          }
+        ]
+      }
+    },
+    "comparison-table": {
+      "pattern": "comparison-table",
+      "version": "1.0.0",
+      "description": "Strukturierte Gegenueberstellung auf nativer Datentabelle (<table>, <caption>, <th scope=col/row>). Spaltenkoepfe sind benannte Pflicht-Slots statt freier Zellen-Arrays: Ein Produzent kann keine verschobene Spaltenzahl (ragged rows) emittieren. Der Scroll-Container traegt role=region, tabindex=0 und aria-labelledby auf die Caption-ID, damit breite Tabellen auf schmalen Viewports per Tastatur horizontal scrollbar bleiben.",
+      "spec": {
+        "slots": {
+          "caption": {
+            "type": "text",
+            "required": true
+          },
+          "criterionHeader": {
+            "type": "text",
+            "required": true
+          },
+          "baselineHeader": {
+            "type": "text",
+            "required": true
+          },
+          "targetHeader": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "children": {
+          "allowed": [
+            "comparison-row"
+          ],
+          "min": 1
+        }
+      },
+      "a11y": {
+        "native": "table + caption + th[scope=col/row] in fokussierbarem Scroll-Container",
+        "constraints": [
+          {
+            "id": "comparison-table.caption.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.caption",
+            "message": "Vergleichstabelle braucht eine sichtbare caption als zugaenglichen Namen."
+          },
+          {
+            "id": "comparison-table.criterionHeader.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.criterionHeader",
+            "message": "Kriteriums-Spaltenkopf darf nicht leer sein."
+          },
+          {
+            "id": "comparison-table.baselineHeader.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.baselineHeader",
+            "message": "Vergleichs-Spaltenkopf A darf nicht leer sein."
+          },
+          {
+            "id": "comparison-table.targetHeader.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.targetHeader",
+            "message": "Vergleichs-Spaltenkopf B darf nicht leer sein."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "div",
+        "attrs": {
+          "ds-comparison-table": "",
+          "role": "region",
+          "aria-labelledby": "@id:caption",
+          "tabindex": "0"
+        },
+        "children": [
+          {
+            "el": "table",
+            "children": [
+              {
+                "el": "caption",
+                "attrs": {
+                  "id": "@id:caption"
+                },
+                "text": "{slots.caption}"
+              },
+              {
+                "el": "thead",
+                "children": [
+                  {
+                    "el": "tr",
+                    "children": [
+                      {
+                        "el": "th",
+                        "attrs": {
+                          "scope": "col"
+                        },
+                        "text": "{slots.criterionHeader}"
+                      },
+                      {
+                        "el": "th",
+                        "attrs": {
+                          "scope": "col"
+                        },
+                        "text": "{slots.baselineHeader}"
+                      },
+                      {
+                        "el": "th",
+                        "attrs": {
+                          "scope": "col"
+                        },
+                        "text": "{slots.targetHeader}"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "el": "tbody",
+                "children": [
+                  {
+                    "slot": "children"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "disclosure": {
+      "pattern": "disclosure",
+      "version": "1.0.0",
+      "description": "Aufklappbarer Vertiefungs- und Inspektionsbereich auf nativem <details>/<summary>. 0 Byte Runtime-JS: Tastatursteuerung (Enter/Space), Fokusring und Offenlegungszustand liefert die Browser-Engine nativ. Erlaubte Kinder sind auf ruhige Inhalts-, Tabellen-, Metadaten- und Code-Patterns begrenzt.",
+      "spec": {
+        "slots": {
+          "summary": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "children": {
+          "allowed": [
+            "prose",
+            "kv-list",
+            "code-sample",
+            "split",
+            "comparison-table",
+            "feature-grid",
+            "step-flow",
+            "actions",
+            "stack"
+          ],
+          "min": 1
+        }
+      },
+      "a11y": {
+        "native": "details + summary (0 KB JS)",
+        "constraints": [
+          {
+            "id": "disclosure.summary.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.summary",
+            "message": "Disclosure braucht ein sichtbares, nicht-leeres summary-Label."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "details",
+        "attrs": {
+          "ds-disclosure": ""
+        },
+        "children": [
+          {
+            "el": "summary",
+            "text": "{slots.summary}"
+          },
+          {
+            "el": "div",
+            "attrs": {
+              "ds-disclosure-body": ""
+            },
+            "children": [
+              {
+                "slot": "children"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "feature-grid": {
+      "pattern": "feature-grid",
+      "version": "1.0.0",
+      "description": "Raster gleichrangiger Punkte auf nativem <ul>. Governance: children ist auf feature verengt – ein <ul> kann strukturell keine Nicht-Listenelemente enthalten, weil die Registry sie dort nicht kennt. Die Spaltenzahl ist ein enum, kein freier Wert: kein 7-spaltiges Raster per Tippfehler.",
+      "spec": {
+        "attrs": {
+          "columns": {
+            "enum": [
+              "2",
+              "3",
+              "4"
+            ],
+            "default": "3"
+          }
+        },
+        "children": {
+          "allowed": [
+            "feature"
+          ]
+        }
+      },
+      "a11y": {
+        "native": "ul",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "ul",
+        "attrs": {
+          "ds-feature-grid": "{attrs.columns}"
+        },
+        "children": [
+          {
+            "slot": "children"
+          }
+        ]
+      }
+    },
+    "feature": {
+      "pattern": "feature",
+      "version": "1.0.0",
+      "description": "Einzelner Punkt im Raster: Icon, Titel, Text. Der Titel ist bewusst ein <p>, KEIN Heading – Karten in einem Raster sind gleichrangig und wuerden als h3/h4 eine Gliederungstiefe vortaeuschen, die es nicht gibt. Das Icon kommt als Kind (Pattern icon) und ist damit immer aria-hidden.",
+      "spec": {
+        "slots": {
+          "title": {
+            "type": "text",
+            "required": true
+          },
+          "text": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "parent": [
+          "feature-grid"
+        ],
+        "children": {
+          "allowed": [
+            "icon"
+          ]
+        }
+      },
+      "a11y": {
+        "native": "li",
+        "constraints": [
+          {
+            "id": "feature.title.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.title",
+            "message": "Feature ohne Titel ist nicht zulaessig."
+          },
+          {
+            "id": "feature.text.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.text",
+            "message": "Feature ohne Text ist nicht zulaessig – ein Icon allein traegt keine Bedeutung."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "li",
+        "attrs": {
+          "ds-feature": ""
+        },
+        "children": [
+          {
+            "slot": "children"
+          },
+          {
+            "el": "p",
+            "attrs": {
+              "ds-title": ""
+            },
+            "text": "{slots.title}"
+          },
+          {
+            "el": "p",
+            "text": "{slots.text}"
+          }
+        ]
+      }
+    },
+    "form": {
+      "pattern": "form",
+      "version": "1.0.0",
+      "description": "Formular als natives <form ds-form>. Erlaubte Kinder sind Registry-Governance: Ein LLM kann keinen Button mitten ins Formular streuen – der Submit wird vom Pattern selbst gestellt. aria-labelledby wird auf die Ueberschrift verdrahtet.",
+      "spec": {
+        "attrs": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "sample": "beispiel-feld"
+          }
+        },
+        "slots": {
+          "title": {
+            "type": "text",
+            "required": true
+          },
+          "submitLabel": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "children": {
+          "allowed": [
+            "text-field",
+            "textarea",
+            "select",
+            "radio-group",
+            "combobox",
+            "checkbox",
+            "stack",
+            "alert"
+          ],
+          "min": 1
+        }
+      },
+      "a11y": {
+        "native": "form",
+        "constraints": [
+          {
+            "id": "form.title.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.title",
+            "message": "Formular braucht eine sichtbare Ueberschrift als Accessible Name."
+          },
+          {
+            "id": "form.submit.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.submitLabel",
+            "message": "Submit-Button braucht sichtbaren Text."
+          },
+          {
+            "id": "form.name.identifier",
+            "rule": "pattern",
+            "target": "attrs.name",
+            "value": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "message": "Formularname muss ein gueltiger Formular-Name sein: Buchstabe zuerst, dann Buchstaben/Ziffern/-/_ , keine Leerzeichen."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "form",
+        "attrs": {
+          "ds-form": "",
+          "name": "{attrs.name}",
+          "aria-labelledby": "@id:title"
+        },
+        "children": [
+          {
+            "el": "h2",
+            "attrs": {
+              "id": "@id:title"
+            },
+            "text": "{slots.title}"
+          },
+          {
+            "slot": "children"
+          },
+          {
+            "el": "button",
+            "attrs": {
+              "ds-button": "primary",
+              "type": "submit"
+            },
+            "text": "{slots.submitLabel}"
+          }
+        ]
+      }
+    },
+    "hero": {
+      "pattern": "hero",
+      "version": "1.0.0",
+      "description": "Einstieg einer Seite. Die h1 ist nicht optional und nicht konfigurierbar: Ein Hero ohne Titel ist kein Warning, sondern ein ExpansionError – die Dokumentgliederung kann gar nicht erst ohne Wurzel entstehen. Der Untertitel ist ein <p>, kein herabgestuftes Heading.",
+      "spec": {
+        "attrs": {
+          "tone": {
+            "enum": [
+              "plain",
+              "accent",
+              "warm",
+              "plakat"
+            ],
+            "default": "plain"
+          }
+        },
+        "slots": {
+          "eyebrow": {
+            "type": "text"
+          },
+          "title": {
+            "type": "text",
+            "required": true
+          },
+          "lede": {
+            "type": "text"
+          }
+        },
+        "children": {
+          "allowed": [
+            "illustration",
+            "actions",
+            "split",
+            "code-sample",
+            "stat-row",
+            "statement",
+            "illustration-spark",
+            "illustration-mark"
+          ]
+        }
+      },
+      "a11y": {
+        "native": "h1 + p",
+        "constraints": [
+          {
+            "id": "hero.title.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.title",
+            "message": "Hero ohne Titel ist nicht zulaessig – die h1 traegt die Dokumentgliederung."
+          },
+          {
+            "id": "hero.title.maxlength",
+            "rule": "maxLength",
+            "target": "slots.title",
+            "value": 90,
+            "message": "Hero-Titel ueber 90 Zeichen ist keine Ueberschrift mehr, sondern ein Absatz."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "div",
+        "attrs": {
+          "ds-hero": "{attrs.tone}"
+        },
+        "children": [
+          {
+            "if": "slots.eyebrow",
+            "el": "p",
+            "attrs": {
+              "ds-eyebrow": ""
+            },
+            "text": "{slots.eyebrow}"
+          },
+          {
+            "el": "h1",
+            "text": "{slots.title}"
+          },
+          {
+            "if": "slots.lede",
+            "el": "p",
+            "attrs": {
+              "ds-lede": ""
+            },
+            "text": "{slots.lede}"
+          },
+          {
+            "slot": "children"
+          }
+        ]
+      }
+    },
+    "icon": {
+      "pattern": "icon",
+      "version": "1.0.0",
+      "description": "Erklaerendes Icon in Textnaehe. Die Pfaddaten sind REGISTRY-DATEN (maps.path), kein Icon-Font, kein Netz, kein Sprite-Build. Das Set ist per enum geschlossen: ein Konsument kann kein unbekanntes Icon anfordern, und weil das Icon immer aria-hidden ist, kann es nie alleiniger Bedeutungstraeger werden – die Bedeutung steht daneben im Text.",
+      "spec": {
+        "attrs": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "enum": [
+              "eye",
+              "browser",
+              "server",
+              "model",
+              "spec",
+              "shield",
+              "lock",
+              "arrow",
+              "code",
+              "layers",
+              "target",
+              "puzzle",
+              "check",
+              "bolt"
+            ]
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "maps": {
+        "path": {
+          "eye": "M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+          "browser": "M3 5h18v14H3z M3 9h18 M6 7h.01 M9 7h.01",
+          "server": "M3 4h18v6H3z M3 14h18v6H3z M7 7h.01 M7 17h.01",
+          "model": "M9 3h6 M12 3v3 M5 6h14v13H5z M9 11h.01 M15 11h.01 M9 15h6",
+          "spec": "M6 2h8l4 6v14H6z M14 2v6h4 M9 13h6 M9 17h4",
+          "shield": "M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z M9 12l2 2 4-4",
+          "lock": "M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4",
+          "arrow": "M4 12h15 M13 6l6 6-6 6",
+          "code": "M9 6 3 12l6 6 M15 6l6 6-6 6",
+          "layers": "m12 2 9 5-9 5-9-5 9-5Z M3 12l9 5 9-5 M3 17l9 5 9-5",
+          "target": "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z M12 11.25a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z",
+          "puzzle": "M10 4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H6v-4a2 2 0 1 1 0-4V4h4Z",
+          "check": "M4 12.5 9 17.5 20 6.5",
+          "bolt": "M13 2 4 14h7l-1 8 9-12h-7l1-8Z"
+        }
+      },
+      "a11y": {
+        "native": "svg[aria-hidden] (dekorativ, nie alleiniger Bedeutungstraeger)",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "svg",
+        "attrs": {
+          "ds-icon": "{attrs.name}",
+          "viewBox": "0 0 24 24",
+          "fill": "none",
+          "stroke": "currentColor",
+          "stroke-width": "1.75",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          "aria-hidden": "true",
+          "focusable": "false"
+        },
+        "children": [
+          {
+            "el": "path",
+            "attrs": {
+              "d": {
+                "map": "path",
+                "key": "attrs.name"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "illustration-mark": {
+      "pattern": "illustration-mark",
+      "version": "1.0.0",
+      "description": "Die Bildmarke als Illustration: das freigestellte x mit Achse im Favicon-Raster (viewBox 64, Strich 12, butt) - vier Teal-Punktsegmente, die solide Coral-Linie, die Ink-Achse. Dekorativ (aria-hidden). Die Landing choreografiert die Pfade per CSS (Segmente erscheinen, Coral zeichnet sich, Achse folgt) - null Runtime-JS, reduced-motion-bewacht. Segmentkoordinaten entsprechen der Favicon-Geometrie aus src/brand/mark.mjs.",
+      "spec": {
+        "attrs": {},
+        "slots": {},
+        "children": {
+          "allowed": false
+        },
+        "parent": [
+          "hero",
+          "section",
+          "aside"
+        ]
+      },
+      "a11y": {
+        "native": "svg[aria-hidden] (dekorativ, nie alleiniger Bedeutungstraeger)",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "svg",
+        "attrs": {
+          "ds-illustration-mark": "",
+          "viewBox": "0 0 64 64",
+          "fill": "none",
+          "aria-hidden": "true",
+          "focusable": "false"
+        },
+        "children": [
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "accent",
+              "d": "M10 4 L19.5 13.5",
+              "stroke-width": "12",
+              "stroke-linecap": "butt"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "accent",
+              "d": "M21.7 15.7 L31.2 25.2",
+              "stroke-width": "12",
+              "stroke-linecap": "butt"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "accent",
+              "d": "M33.4 27.4 L42.9 36.9",
+              "stroke-width": "12",
+              "stroke-linecap": "butt"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "accent",
+              "d": "M45.1 39.1 L54.6 48.6",
+              "stroke-width": "12",
+              "stroke-linecap": "butt"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "coral",
+              "d": "M10 48 L54 4",
+              "stroke-width": "12",
+              "stroke-linecap": "butt"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "ink",
+              "d": "M10 58 L54 58",
+              "stroke-width": "9",
+              "stroke-linecap": "butt"
+            }
+          }
+        ]
+      }
+    },
+    "illustration-spark": {
+      "pattern": "illustration-spark",
+      "version": "1.0.0",
+      "description": "Zweites emotionales Motiv: der Funke des Verstehens - eine Person, deren Satz als Sprechblase mit Haken bestaetigt wird, umgeben von Funken. Eigenes Pattern statt enum-Erweiterung von `illustration`, weil Expansions-Templates statisch sind: Ein Motiv = ein Template. Mehrere Motive in EINEM Pattern braeuchten maps-getriebene Geometrie - bewusst vertagt, Pattern-pro-Motiv ist die ehrliche Datenloesung. Dekorativ (aria-hidden), Farben nur ueber Token-Hooks.",
+      "spec": {
+        "attrs": {},
+        "parent": [
+          "hero",
+          "section",
+          "aside"
+        ],
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "svg[aria-hidden] (dekorativ, nie alleiniger Bedeutungstraeger)",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "svg",
+        "attrs": {
+          "ds-illustration-spark": "",
+          "viewBox": "0 0 320 210",
+          "fill": "none",
+          "aria-hidden": "true",
+          "focusable": "false"
+        },
+        "children": [
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "tint",
+              "cx": "120",
+              "cy": "116",
+              "r": "82"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-stroke": "soft",
+              "cx": "204",
+              "cy": "100",
+              "r": "80",
+              "stroke-width": "2.5"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "raised",
+              "ds-stroke": "ink",
+              "cx": "112",
+              "cy": "104",
+              "r": "26",
+              "stroke-width": "2.5"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "ink",
+              "cx": "103",
+              "cy": "100",
+              "r": "2.6"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "ink",
+              "cx": "121",
+              "cy": "100",
+              "r": "2.6"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "ink",
+              "d": "M102 112 q10 9 20 0",
+              "stroke-width": "2.5",
+              "stroke-linecap": "round"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-fill": "coral",
+              "d": "M80 178 q32 -30 64 0 l0 16 l-64 0 z"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-fill": "raised",
+              "ds-stroke": "ink",
+              "d": "M168 44 h84 a10 10 0 0 1 10 10 v40 a10 10 0 0 1 -10 10 h-58 l-18 18 v-18 h-8 a10 10 0 0 1 -10 -10 v-40 a10 10 0 0 1 10 -10 z",
+              "stroke-width": "2.5",
+              "stroke-linejoin": "round"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "success",
+              "d": "M192 76 l12 12 26 -28",
+              "stroke-width": "4",
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "coral",
+              "d": "M270 128 l0 18 M261 137 l18 0",
+              "stroke-width": "2.5",
+              "stroke-linecap": "round"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "coral",
+              "d": "M156 148 l0 14 M149 155 l14 0",
+              "stroke-width": "2.5",
+              "stroke-linecap": "round"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "warm",
+              "d": "M286 62 l0 12 M280 68 l12 0",
+              "stroke-width": "2.5",
+              "stroke-linecap": "round"
+            }
+          }
+        ]
+      }
+    },
+    "illustration": {
+      "pattern": "illustration",
+      "version": "1.0.0",
+      "description": "Dekorative Vektor-Illustration als Registry-Daten - dieselbe Idee wie beim icon-Pattern, eine Nummer groesser. Das Set ist per enum geschlossen, die Farben kommen ausschliesslich ueber ds-fill/ds-stroke-Hooks aus semantischen Tokens (components.css), und weil die Illustration immer aria-hidden ist, kann sie nie alleiniger Bedeutungstraeger werden. Nur unter hero/section zulaessig: Sie illustriert eine Ueberschrift, sie steht nie fuer sich.",
+      "spec": {
+        "attrs": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "enum": [
+              "happy-duo"
+            ]
+          }
+        },
+        "parent": [
+          "hero",
+          "section",
+          "aside"
+        ],
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "svg[aria-hidden] (dekorativ, nie alleiniger Bedeutungstraeger)",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "svg",
+        "attrs": {
+          "ds-illustration": "{attrs.name}",
+          "viewBox": "0 0 320 210",
+          "fill": "none",
+          "aria-hidden": "true",
+          "focusable": "false"
+        },
+        "children": [
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "tint",
+              "cx": "118",
+              "cy": "112",
+              "r": "86"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-stroke": "soft",
+              "cx": "205",
+              "cy": "108",
+              "r": "84",
+              "stroke-width": "2.5"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "warm",
+              "d": "M34 128 C58 100 86 148 112 118",
+              "stroke-width": "2.5",
+              "stroke-linecap": "round"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "warm",
+              "cx": "34",
+              "cy": "128",
+              "r": "3.2"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "warm",
+              "cx": "112",
+              "cy": "118",
+              "r": "3.2"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-fill": "accent",
+              "d": "M64 148 q32 -30 64 0 l0 16 l-64 0 z"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "raised",
+              "ds-stroke": "ink",
+              "cx": "96",
+              "cy": "78",
+              "r": "24",
+              "stroke-width": "2.5"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "ink",
+              "cx": "88",
+              "cy": "74",
+              "r": "2.6"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "ink",
+              "cx": "104",
+              "cy": "74",
+              "r": "2.6"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "ink",
+              "d": "M87 85 q9 8 18 0",
+              "stroke-width": "2.5",
+              "stroke-linecap": "round"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-fill": "info",
+              "d": "M194 148 q32 -30 64 0 l0 16 l-64 0 z"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "raised",
+              "ds-stroke": "ink",
+              "cx": "226",
+              "cy": "78",
+              "r": "24",
+              "stroke-width": "2.5"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "ink",
+              "cx": "218",
+              "cy": "74",
+              "r": "2.6"
+            }
+          },
+          {
+            "el": "circle",
+            "attrs": {
+              "ds-fill": "ink",
+              "cx": "234",
+              "cy": "74",
+              "r": "2.6"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "ink",
+              "d": "M217 85 q9 8 18 0",
+              "stroke-width": "2.5",
+              "stroke-linecap": "round"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "info",
+              "d": "M262 112 l-11 9 11 9 M284 112 l11 9 -11 9",
+              "stroke-width": "2.5",
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "info",
+              "d": "M276 108 l-6 26",
+              "stroke-width": "2.5",
+              "stroke-linecap": "round"
+            }
+          },
+          {
+            "el": "rect",
+            "attrs": {
+              "ds-fill": "raised",
+              "ds-stroke": "ink",
+              "x": "140",
+              "y": "96",
+              "width": "42",
+              "height": "54",
+              "rx": "6",
+              "stroke-width": "2"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "accent",
+              "d": "M152 112 l-7 9 7 9 M170 112 l7 9 -7 9",
+              "stroke-width": "2.5",
+              "stroke-linecap": "round",
+              "stroke-linejoin": "round"
+            }
+          },
+          {
+            "el": "path",
+            "attrs": {
+              "ds-stroke": "soft",
+              "d": "M150 140 l22 0",
+              "stroke-width": "2.5",
+              "stroke-linecap": "round"
+            }
+          }
+        ]
+      }
+    },
+    "kv-list": {
+      "pattern": "kv-list",
+      "version": "1.0.0",
+      "description": "Strukturierte Schluessel-Wert-Liste auf nativem <dl>. Nutzt denselben options-Datentyp wie select/radio-group (label = Begriff <dt>, value = Wert <dd>): Keine verwaisten <dt>-Elemente ohne <dd> moeglich, weil Paare als Daten statt als lose Kind-Knoten emittiert werden.",
+      "spec": {
+        "slots": {
+          "items": {
+            "type": "options",
+            "required": true,
+            "min": 1
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "dl + div + dt + dd",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "dl",
+        "attrs": {
+          "ds-kv-list": ""
+        },
+        "children": [
+          {
+            "forEach": "slots.items",
+            "children": [
+              {
+                "el": "div",
+                "attrs": {
+                  "ds-kv": ""
+                },
+                "children": [
+                  {
+                    "el": "dt",
+                    "text": "{item.label}"
+                  },
+                  {
+                    "el": "dd",
+                    "text": "{item.value}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "link": {
+      "pattern": "link",
+      "version": "1.0.0",
+      "description": "Nativer Anker. Die interessante Zeile ist die href-Constraint: Das Schema laesst nur https://, In-Page-Anker und relative Pfade zu. Ein javascript:- oder data:-href ist damit nicht emittierbar – weder von einem Menschen noch von einem Modell im Constrained Decoding. XSS-Prophylaxe als Registry-Daten, nicht als Code-Review-Disziplin.",
+      "spec": {
+        "attrs": {
+          "href": {
+            "type": "string",
+            "required": true,
+            "sample": "https://example.org/docs"
+          },
+          "variant": {
+            "enum": [
+              "primary",
+              "secondary",
+              "quiet"
+            ],
+            "default": "primary"
+          }
+        },
+        "slots": {
+          "label": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "a",
+        "constraints": [
+          {
+            "id": "link.href.scheme",
+            "rule": "pattern",
+            "target": "attrs.href",
+            "value": "^(https://[A-Za-z0-9.-]+(/[^\\s]*)?|#[A-Za-z0-9_-]+|\\./[^\\s]*)$",
+            "message": "href muss https://, ein In-Page-Anker (#…) oder ein relativer Pfad (./…) sein. javascript:, data: und http: sind strukturell ausgeschlossen."
+          },
+          {
+            "id": "link.label.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.label",
+            "message": "Link ohne Beschriftung ist nicht bedienbar – ein Anker braucht einen zugaenglichen Namen."
+          },
+          {
+            "id": "link.label.minlength",
+            "rule": "minLength",
+            "target": "slots.label",
+            "value": 4,
+            "message": "Linktext unter 4 Zeichen ist kein zugaenglicher Name (\"hier\", \">\" und Konsorten)."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "a",
+        "attrs": {
+          "ds-link": "{attrs.variant}",
+          "href": "{attrs.href}"
+        },
+        "text": "{slots.label}"
+      }
+    },
+    "page": {
+      "pattern": "page",
+      "version": "1.0.0",
+      "description": "Wurzel-Container einer Seite. Bewusst OHNE Landmark-Element: das <main> liefert die Dokument-Shell des Build-Skripts, damit ein Seiten-Fragment nie eine zweite Landmark in eine fremde Seite schmuggelt. Governance: Auf Seitenebene sind nur hero und section zulaessig – Fliesstext haengt nie direkt an der Wurzel.",
+      "spec": {
+        "children": {
+          "allowed": [
+            "hero",
+            "section"
+          ]
+        }
+      },
+      "a11y": {
+        "native": "div (reiner Layout-Container; die Landmark liefert das Dokument)",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "div",
+        "attrs": {
+          "ds-page": ""
+        },
+        "children": [
+          {
+            "slot": "children"
+          }
+        ]
+      }
+    },
+    "prose": {
+      "pattern": "prose",
+      "version": "1.0.0",
+      "description": "Fliesstext-Absatz. Bewusst ohne Inline-Markup-Slot: Text ist Text. Wer Auszeichnung braucht, wuenscht sich ein Pattern – sonst waere der Slot ein Einfallstor fuer beliebiges HTML und die Escaping-Garantie des Expanders waere geschenkt.",
+      "spec": {
+        "slots": {
+          "text": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "p",
+        "constraints": [
+          {
+            "id": "prose.text.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.text",
+            "message": "Leerer Absatz ist nicht zulaessig."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "p",
+        "attrs": {
+          "ds-prose": ""
+        },
+        "text": "{slots.text}"
+      }
+    },
+    "radio-group": {
+      "pattern": "radio-group",
+      "version": "1.0.0",
+      "description": "Radio-Gruppe mit nativem fieldset/legend als Gruppen-Semantik. Der gemeinsame name kommt EINMAL aus der Spec und wird per forEach auf jede Option verdrahtet – der Konsument kann die Gruppe nicht auseinanderreissen. Mindestens 2 Optionen (eine Radio-'Gruppe' mit einer Option ist ein Modellierungsfehler).",
+      "spec": {
+        "attrs": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "sample": "beispiel-feld"
+          },
+          "required": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "slots": {
+          "label": {
+            "type": "text",
+            "required": true
+          },
+          "description": {
+            "type": "text"
+          },
+          "error": {
+            "type": "text"
+          },
+          "options": {
+            "type": "options",
+            "required": true,
+            "min": 2
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "fieldset + input[type=radio]",
+        "constraints": [
+          {
+            "id": "radio-group.label.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.label",
+            "message": "Radio-Gruppe braucht eine sichtbare legend als Gruppen-Label."
+          },
+          {
+            "id": "radio-group.name.identifier",
+            "rule": "pattern",
+            "target": "attrs.name",
+            "value": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "message": "Feldname muss ein gueltiger Formular-Name sein: Buchstabe zuerst, dann Buchstaben/Ziffern/-/_ , keine Leerzeichen."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "fieldset",
+        "attrs": {
+          "ds-radio-group": "",
+          "invalid": {
+            "if": "slots.error"
+          },
+          "aria-describedby": {
+            "joinIds": [
+              {
+                "key": "desc",
+                "if": "slots.description"
+              },
+              {
+                "key": "err",
+                "if": "slots.error"
+              }
+            ]
+          }
+        },
+        "children": [
+          {
+            "el": "legend",
+            "text": "{slots.label}"
+          },
+          {
+            "if": "slots.description",
+            "el": "p",
+            "attrs": {
+              "ds-hint": "",
+              "id": "@id:desc"
+            },
+            "text": "{slots.description}"
+          },
+          {
+            "forEach": "slots.options",
+            "children": [
+              {
+                "el": "div",
+                "attrs": {
+                  "ds-option": ""
+                },
+                "children": [
+                  {
+                    "el": "input",
+                    "attrs": {
+                      "id": "@id:opt",
+                      "type": "radio",
+                      "name": "{attrs.name}",
+                      "value": "{item.value}",
+                      "required": {
+                        "if": "attrs.required"
+                      }
+                    }
+                  },
+                  {
+                    "el": "label",
+                    "attrs": {
+                      "for": "@id:opt"
+                    },
+                    "text": "{item.label}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "if": "slots.error",
+            "el": "p",
+            "attrs": {
+              "ds-error": "",
+              "id": "@id:err"
+            },
+            "text": "{slots.error}"
+          }
+        ]
+      }
+    },
+    "section": {
+      "pattern": "section",
+      "version": "1.0.0",
+      "description": "Abschnitt mit Pflicht-h2. Die Verdrahtung ist der Punkt: Das <section> bekommt aria-labelledby auf die ID der eigenen Ueberschrift und wird damit zur BENANNTEN Region – ein Screenreader kann die Seite abschnittsweise anspringen. Der Konsument kann das nicht vergessen, weil er es nie schreibt.",
+      "spec": {
+        "attrs": {
+          "tone": {
+            "enum": [
+              "plain",
+              "tint",
+              "sunken",
+              "accent",
+              "warm"
+            ],
+            "default": "plain"
+          }
+        },
+        "slots": {
+          "eyebrow": {
+            "type": "text"
+          },
+          "title": {
+            "type": "text",
+            "required": true
+          },
+          "lede": {
+            "type": "text"
+          }
+        },
+        "children": {
+          "allowed": [
+            "illustration",
+            "prose",
+            "feature-grid",
+            "step-flow",
+            "code-sample",
+            "split",
+            "stat-row",
+            "actions",
+            "alert",
+            "form",
+            "statement",
+            "aside",
+            "illustration-spark",
+            "illustration-mark",
+            "stack",
+            "comparison-table",
+            "kv-list",
+            "disclosure"
+          ]
+        }
+      },
+      "a11y": {
+        "native": "section + h2 (per aria-labelledby zur benannten Region verdrahtet)",
+        "constraints": [
+          {
+            "id": "section.title.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.title",
+            "message": "Abschnitt ohne Titel ist nicht zulaessig – sonst entsteht eine unbenannte Region."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "section",
+        "attrs": {
+          "ds-section": "{attrs.tone}",
+          "aria-labelledby": "@id:title"
+        },
+        "children": [
+          {
+            "if": "slots.eyebrow",
+            "el": "p",
+            "attrs": {
+              "ds-eyebrow": ""
+            },
+            "text": "{slots.eyebrow}"
+          },
+          {
+            "el": "h2",
+            "attrs": {
+              "id": "@id:title"
+            },
+            "text": "{slots.title}"
+          },
+          {
+            "if": "slots.lede",
+            "el": "p",
+            "attrs": {
+              "ds-lede": ""
+            },
+            "text": "{slots.lede}"
+          },
+          {
+            "slot": "children"
+          }
+        ]
+      }
+    },
+    "select": {
+      "pattern": "select",
+      "version": "1.0.0",
+      "description": "Auswahlfeld mit nativem <select>. Optionen sind Daten (options-Slot), keine Kind-Patterns – das LLM liefert value/label-Paare, das Markup entsteht per forEach deterministisch.",
+      "spec": {
+        "attrs": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "sample": "beispiel-feld"
+          },
+          "required": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "slots": {
+          "label": {
+            "type": "text",
+            "required": true
+          },
+          "description": {
+            "type": "text"
+          },
+          "error": {
+            "type": "text"
+          },
+          "options": {
+            "type": "options",
+            "required": true,
+            "min": 1
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "select",
+        "constraints": [
+          {
+            "id": "select.label.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.label",
+            "message": "Auswahlfeld ohne sichtbares Label ist nicht zulaessig."
+          },
+          {
+            "id": "select.name.identifier",
+            "rule": "pattern",
+            "target": "attrs.name",
+            "value": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "message": "Feldname muss ein gueltiger Formular-Name sein: Buchstabe zuerst, dann Buchstaben/Ziffern/-/_ , keine Leerzeichen."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "div",
+        "attrs": {
+          "ds-select": "",
+          "invalid": {
+            "if": "slots.error"
+          }
+        },
+        "children": [
+          {
+            "el": "label",
+            "attrs": {
+              "for": "@id:input"
+            },
+            "text": "{slots.label}"
+          },
+          {
+            "if": "slots.description",
+            "el": "p",
+            "attrs": {
+              "ds-hint": "",
+              "id": "@id:desc"
+            },
+            "text": "{slots.description}"
+          },
+          {
+            "el": "select",
+            "attrs": {
+              "id": "@id:input",
+              "name": "{attrs.name}",
+              "required": {
+                "if": "attrs.required"
+              },
+              "aria-invalid": {
+                "value": "true",
+                "if": "slots.error"
+              },
+              "aria-describedby": {
+                "joinIds": [
+                  {
+                    "key": "desc",
+                    "if": "slots.description"
+                  },
+                  {
+                    "key": "err",
+                    "if": "slots.error"
+                  }
+                ]
+              }
+            },
+            "children": [
+              {
+                "forEach": "slots.options",
+                "children": [
+                  {
+                    "el": "option",
+                    "attrs": {
+                      "value": "{item.value}"
+                    },
+                    "text": "{item.label}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "if": "slots.error",
+            "el": "p",
+            "attrs": {
+              "ds-error": "",
+              "id": "@id:err"
+            },
+            "text": "{slots.error}"
+          }
+        ]
+      }
+    },
+    "split": {
+      "pattern": "split",
+      "version": "1.0.0",
+      "description": "Zwei Flaechen nebeneinander, auf schmalen Viewports untereinander. Reines Layout, keine Semantik – deshalb ein <div> und kein <section>: Eine Landmark, die es nur wegen der Spaltenzahl gaebe, waere Laerm im Screenreader.",
+      "spec": {
+        "children": {
+          "allowed": [
+            "code-sample",
+            "prose",
+            "feature-grid",
+            "stat-row",
+            "kv-list",
+            "comparison-table"
+          ]
+        }
+      },
+      "a11y": {
+        "native": "div (Layout ohne Semantik)",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "div",
+        "attrs": {
+          "ds-split": ""
+        },
+        "children": [
+          {
+            "slot": "children"
+          }
+        ]
+      }
+    },
+    "stack": {
+      "pattern": "stack",
+      "version": "1.0.0",
+      "description": "Vertikales Layout. gap referenziert ausschliesslich semantische Space-Tokens (space.stack.*), nie Rohwerte.",
+      "spec": {
+        "attrs": {
+          "gap": {
+            "enum": [
+              "control",
+              "section"
+            ],
+            "default": "control"
+          }
+        },
+        "slots": {},
+        "children": {
+          "allowed": [
+            "*"
+          ],
+          "min": 1
+        }
+      },
+      "a11y": {
+        "native": "none (reines Layout, keine Semantik)",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "div",
+        "attrs": {
+          "ds-stack": "{attrs.gap}"
+        },
+        "children": [
+          {
+            "slot": "children"
+          }
+        ]
+      }
+    },
+    "stat-row": {
+      "pattern": "stat-row",
+      "version": "1.0.0",
+      "description": "Kennzahlen als native Liste. Auch hier ist die Listensemantik kein Zierrat: Ein Screenreader kuendigt die Anzahl an, statt vier zusammenhanglose Zahlen vorzulesen.",
+      "spec": {
+        "children": {
+          "allowed": [
+            "stat"
+          ]
+        }
+      },
+      "a11y": {
+        "native": "ul",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "ul",
+        "attrs": {
+          "ds-stat-row": ""
+        },
+        "children": [
+          {
+            "slot": "children"
+          }
+        ]
+      }
+    },
+    "stat": {
+      "pattern": "stat",
+      "version": "1.0.0",
+      "description": "Eine Kennzahl mit Bedeutung. Die Reihenfolge im Markup ist Zahl-dann-Label, weil das die Lesereihenfolge fuer Screenreader ist; dass die Zahl optisch gross oben steht, macht CSS. Wer beides tauschen will, tauscht es im CSS, nicht im Markup.",
+      "spec": {
+        "slots": {
+          "value": {
+            "type": "text",
+            "required": true
+          },
+          "label": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "parent": [
+          "stat-row"
+        ],
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "li",
+        "constraints": [
+          {
+            "id": "stat.value.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.value",
+            "message": "Kennzahl ohne Wert ist nicht zulaessig."
+          },
+          {
+            "id": "stat.label.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.label",
+            "message": "Eine nackte Zahl ohne Label bedeutet nichts."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "li",
+        "attrs": {
+          "ds-stat": ""
+        },
+        "children": [
+          {
+            "el": "p",
+            "attrs": {
+              "ds-value": ""
+            },
+            "text": "{slots.value}"
+          },
+          {
+            "el": "p",
+            "attrs": {
+              "ds-label": ""
+            },
+            "text": "{slots.label}"
+          }
+        ]
+      }
+    },
+    "statement": {
+      "pattern": "statement",
+      "version": "1.0.0",
+      "description": "XXL-Aussage als <p ds-statement> - bewusst KEIN Heading: Die Groesse traegt die Emotion, nicht die Gliederung. Ein Statement als h-Element wuerde die Dokument-Outline verbiegen (Ebenenspruenge, doppelte Wertigkeit neben der section-h2); als <p> bleibt die Outline-Invariante der Landing (genau eine h1, keine Spruenge) unantastbar. Die maxLength-Constraint ist Typografie-Governance: Ein Statement ueber 140 Zeichen ist ein Absatz, kein Statement.",
+      "spec": {
+        "attrs": {
+          "size": {
+            "enum": [
+              "mega",
+              "ultra"
+            ],
+            "default": "mega"
+          },
+          "tone": {
+            "enum": [
+              "ink",
+              "accent",
+              "warm"
+            ],
+            "default": "ink"
+          }
+        },
+        "slots": {
+          "text": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "parent": [
+          "hero",
+          "section"
+        ],
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "p (grosse Aussage, kein Heading - die Outline bleibt sauber)",
+        "constraints": [
+          {
+            "id": "statement.text.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.text",
+            "message": "Leeres Statement ist nicht zulaessig."
+          },
+          {
+            "id": "statement.text.maxlength",
+            "rule": "maxLength",
+            "target": "slots.text",
+            "value": 140,
+            "message": "Ueber 140 Zeichen ist es ein Absatz (prose), kein Statement - XXL-Typografie braucht kurze Aussagen."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "p",
+        "attrs": {
+          "ds-statement": "{attrs.size}",
+          "ds-tone": "{attrs.tone}"
+        },
+        "text": "{slots.text}"
+      }
+    },
+    "step-flow": {
+      "pattern": "step-flow",
+      "version": "1.0.0",
+      "description": "Abfolge mit Reihenfolge-Bedeutung auf nativem <ol>. Der Unterschied zu feature-grid ist keine Stilfrage: Bei einer Pipeline IST die Reihenfolge die Aussage, und ein Screenreader sagt \"Liste mit 5 Eintraegen, Eintrag 2 von 5\" nur, wenn das Element ein <ol> ist. Die Nummern kommen aus CSS-Countern, nicht als abgetippter Text.",
+      "spec": {
+        "children": {
+          "allowed": [
+            "step"
+          ]
+        }
+      },
+      "a11y": {
+        "native": "ol",
+        "constraints": []
+      },
+      "expansion": {
+        "el": "ol",
+        "attrs": {
+          "ds-step-flow": ""
+        },
+        "children": [
+          {
+            "slot": "children"
+          }
+        ]
+      }
+    },
+    "step": {
+      "pattern": "step",
+      "version": "1.0.0",
+      "description": "Ein Schritt in der Abfolge. Der Titel ist ein <p>, kein Heading – die Gliederung der Seite entsteht aus hero/section, nicht aus Listeneintraegen. Die sichtbare Nummer ist ein CSS-Counter: Sie kann nicht von der tatsaechlichen Reihenfolge abweichen, weil sie nicht getippt wird.",
+      "spec": {
+        "slots": {
+          "title": {
+            "type": "text",
+            "required": true
+          },
+          "text": {
+            "type": "text",
+            "required": true
+          }
+        },
+        "parent": [
+          "step-flow"
+        ],
+        "children": {
+          "allowed": [
+            "icon"
+          ]
+        }
+      },
+      "a11y": {
+        "native": "li",
+        "constraints": [
+          {
+            "id": "step.title.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.title",
+            "message": "Schritt ohne Titel ist nicht zulaessig."
+          },
+          {
+            "id": "step.text.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.text",
+            "message": "Schritt ohne Beschreibung ist nicht zulaessig."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "li",
+        "attrs": {
+          "ds-step": ""
+        },
+        "children": [
+          {
+            "slot": "children"
+          },
+          {
+            "el": "p",
+            "attrs": {
+              "ds-title": ""
+            },
+            "text": "{slots.title}"
+          },
+          {
+            "el": "p",
+            "text": "{slots.text}"
+          }
+        ]
+      }
+    },
+    "text-field": {
+      "pattern": "text-field",
+      "version": "1.0.0",
+      "description": "Einzeiliges Eingabefeld. Label-Verknuepfung, aria-describedby und aria-invalid werden vom Expander verdrahtet – ein Konsument kann sie nicht vergessen.",
+      "spec": {
+        "attrs": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "sample": "beispiel-feld"
+          },
+          "inputType": {
+            "enum": [
+              "text",
+              "email",
+              "tel",
+              "password"
+            ],
+            "default": "text"
+          },
+          "required": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "slots": {
+          "label": {
+            "type": "text",
+            "required": true
+          },
+          "description": {
+            "type": "text"
+          },
+          "error": {
+            "type": "text"
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "input",
+        "constraints": [
+          {
+            "id": "text-field.label.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.label",
+            "message": "Eingabefeld ohne sichtbares Label ist nicht zulaessig (kein Placeholder-als-Label)."
+          },
+          {
+            "id": "text-field.name.identifier",
+            "rule": "pattern",
+            "target": "attrs.name",
+            "value": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "message": "Feldname muss ein gueltiger Formular-Name sein: Buchstabe zuerst, dann Buchstaben/Ziffern/-/_ , keine Leerzeichen."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "div",
+        "attrs": {
+          "ds-text-field": "",
+          "invalid": {
+            "if": "slots.error"
+          }
+        },
+        "children": [
+          {
+            "el": "label",
+            "attrs": {
+              "for": "@id:input"
+            },
+            "text": "{slots.label}"
+          },
+          {
+            "if": "slots.description",
+            "el": "p",
+            "attrs": {
+              "ds-hint": "",
+              "id": "@id:desc"
+            },
+            "text": "{slots.description}"
+          },
+          {
+            "el": "input",
+            "attrs": {
+              "id": "@id:input",
+              "name": "{attrs.name}",
+              "type": "{attrs.inputType}",
+              "required": {
+                "if": "attrs.required"
+              },
+              "aria-invalid": {
+                "value": "true",
+                "if": "slots.error"
+              },
+              "aria-describedby": {
+                "joinIds": [
+                  {
+                    "key": "desc",
+                    "if": "slots.description"
+                  },
+                  {
+                    "key": "err",
+                    "if": "slots.error"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "if": "slots.error",
+            "el": "p",
+            "attrs": {
+              "ds-error": "",
+              "id": "@id:err"
+            },
+            "text": "{slots.error}"
+          }
+        ]
+      }
+    },
+    "textarea": {
+      "pattern": "textarea",
+      "version": "1.0.0",
+      "description": "Mehrzeiliges Eingabefeld. Identische A11y-Verdrahtung wie text-field: label[for], aria-describedby (Hint + Error gejoint), aria-invalid – alles vom Expander, nichts vom Konsumenten.",
+      "spec": {
+        "attrs": {
+          "name": {
+            "type": "string",
+            "required": true,
+            "sample": "beispiel-feld"
+          },
+          "required": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "slots": {
+          "label": {
+            "type": "text",
+            "required": true
+          },
+          "description": {
+            "type": "text"
+          },
+          "error": {
+            "type": "text"
+          }
+        },
+        "children": {
+          "allowed": false
+        }
+      },
+      "a11y": {
+        "native": "textarea",
+        "constraints": [
+          {
+            "id": "textarea.label.nonempty",
+            "rule": "nonEmptyText",
+            "target": "slots.label",
+            "message": "Eingabefeld ohne sichtbares Label ist nicht zulaessig (kein Placeholder-als-Label)."
+          },
+          {
+            "id": "textarea.name.identifier",
+            "rule": "pattern",
+            "target": "attrs.name",
+            "value": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "message": "Feldname muss ein gueltiger Formular-Name sein: Buchstabe zuerst, dann Buchstaben/Ziffern/-/_ , keine Leerzeichen."
+          }
+        ]
+      },
+      "expansion": {
+        "el": "div",
+        "attrs": {
+          "ds-textarea": "",
+          "invalid": {
+            "if": "slots.error"
+          }
+        },
+        "children": [
+          {
+            "el": "label",
+            "attrs": {
+              "for": "@id:input"
+            },
+            "text": "{slots.label}"
+          },
+          {
+            "if": "slots.description",
+            "el": "p",
+            "attrs": {
+              "ds-hint": "",
+              "id": "@id:desc"
+            },
+            "text": "{slots.description}"
+          },
+          {
+            "el": "textarea",
+            "attrs": {
+              "id": "@id:input",
+              "name": "{attrs.name}",
+              "required": {
+                "if": "attrs.required"
+              },
+              "aria-invalid": {
+                "value": "true",
+                "if": "slots.error"
+              },
+              "aria-describedby": {
+                "joinIds": [
+                  {
+                    "key": "desc",
+                    "if": "slots.description"
+                  },
+                  {
+                    "key": "err",
+                    "if": "slots.error"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "if": "slots.error",
+            "el": "p",
+            "attrs": {
+              "ds-error": "",
+              "id": "@id:err"
+            },
+            "text": "{slots.error}"
+          }
+        ]
+      }
+    }
+  },
+  "tokens": {
+    "$description": "AXDS Tokens. Schicht 1: primitive (roh, nie direkt konsumiert). Schicht 2: semantic (einzige erlaubte Konsum-Schicht). Volle Pfade werden ueberall erhalten – kein Strippen von idle/default-Segmenten. `contrast` deklariert WCAG-Pruefpaare: A11y als Daten, eine Schicht unter dem Markup – geprueft im Build-Gate (check:contrast) und live im Studio-Token-Editor.",
+    "contrast": [
+      {
+        "fg": "semantic.color.text.default",
+        "bg": "semantic.color.surface.page",
+        "min": 4.5,
+        "context": "Fliesstext auf Seitenhintergrund"
+      },
+      {
+        "fg": "semantic.color.text.default",
+        "bg": "semantic.color.surface.raised",
+        "min": 4.5,
+        "context": "Fliesstext auf Karten/Formularen"
+      },
+      {
+        "fg": "semantic.color.text.default",
+        "bg": "semantic.color.surface.tint",
+        "min": 4.5,
+        "context": "Fliesstext auf getoenten Abschnitten"
+      },
+      {
+        "fg": "semantic.color.text.muted",
+        "bg": "semantic.color.surface.page",
+        "min": 4.5,
+        "context": "Sekundaertext auf Seitenhintergrund"
+      },
+      {
+        "fg": "semantic.color.text.muted",
+        "bg": "semantic.color.surface.raised",
+        "min": 4.5,
+        "context": "Hints/Beschreibungen auf Karten"
+      },
+      {
+        "fg": "semantic.color.text.accent",
+        "bg": "semantic.color.surface.page",
+        "min": 4.5,
+        "context": "Akzenttext (Eyebrows, Links) auf Seite"
+      },
+      {
+        "fg": "semantic.color.text.accent",
+        "bg": "semantic.color.surface.tint",
+        "min": 4.5,
+        "context": "Akzenttext auf getoenten Flaechen"
+      },
+      {
+        "fg": "semantic.color.text.onaction",
+        "bg": "semantic.color.action.primary.bg.idle",
+        "min": 4.5,
+        "context": "Button-Beschriftung (Ruhezustand)"
+      },
+      {
+        "fg": "semantic.color.text.onaction",
+        "bg": "semantic.color.action.primary.bg.hover",
+        "min": 4.5,
+        "context": "Button-Beschriftung (Hover)"
+      },
+      {
+        "fg": "semantic.color.text.onaccent",
+        "bg": "semantic.color.surface.accent",
+        "min": 4.5,
+        "context": "Text auf Akzentflaechen (Hero)"
+      },
+      {
+        "fg": "semantic.color.border.accent",
+        "bg": "semantic.color.surface.accent",
+        "min": 4.5,
+        "context": "Lede/Prose auf Akzentflaechen (Landing)"
+      },
+      {
+        "fg": "semantic.color.text.oncode",
+        "bg": "semantic.color.surface.code",
+        "min": 4.5,
+        "context": "Code-Beispiele"
+      },
+      {
+        "fg": "semantic.color.danger.text",
+        "bg": "semantic.color.surface.raised",
+        "min": 4.5,
+        "context": "Fehlermeldungen an Feldern"
+      },
+      {
+        "fg": "semantic.color.feedback.info.fg",
+        "bg": "semantic.color.feedback.info.bg",
+        "min": 4.5,
+        "context": "Info-Alert"
+      },
+      {
+        "fg": "semantic.color.feedback.success.fg",
+        "bg": "semantic.color.feedback.success.bg",
+        "min": 4.5,
+        "context": "Success-Alert"
+      },
+      {
+        "fg": "semantic.color.feedback.warning.fg",
+        "bg": "semantic.color.feedback.warning.bg",
+        "min": 4.5,
+        "context": "Warning-Alert"
+      },
+      {
+        "fg": "semantic.color.feedback.danger.fg",
+        "bg": "semantic.color.feedback.danger.bg",
+        "min": 4.5,
+        "context": "Danger-Alert"
+      },
+      {
+        "fg": "semantic.color.border.strong",
+        "bg": "semantic.color.surface.raised",
+        "min": 3,
+        "context": "Feld-Rahmen (UI-Komponente, non-text)"
+      },
+      {
+        "fg": "semantic.color.focus.ring",
+        "bg": "semantic.color.surface.page",
+        "min": 3,
+        "context": "Fokus-Ring auf Seitenhintergrund (non-text)"
+      },
+      {
+        "fg": "semantic.color.text.onwarm",
+        "bg": "semantic.color.surface.warm",
+        "min": 4.5,
+        "context": "XXL-Statement/Text auf warmer Flaeche"
+      },
+      {
+        "fg": "semantic.color.border.warm",
+        "bg": "semantic.color.surface.warm",
+        "min": 4.5,
+        "context": "Lede/Eyebrow auf warmer Flaeche"
+      },
+      {
+        "fg": "semantic.color.text.warm",
+        "bg": "semantic.color.surface.page",
+        "min": 4.5,
+        "context": "Warmer Akzenttext auf Seitenhintergrund"
+      },
+      {
+        "fg": "semantic.color.dark.text.default",
+        "bg": "semantic.color.dark.surface.page",
+        "min": 4.5,
+        "context": "Fliesstext auf Dark-Page"
+      },
+      {
+        "fg": "semantic.color.dark.text.default",
+        "bg": "semantic.color.dark.surface.raised",
+        "min": 4.5,
+        "context": "Fliesstext auf dunklen Karten"
+      },
+      {
+        "fg": "semantic.color.dark.text.default",
+        "bg": "semantic.color.dark.surface.tint",
+        "min": 4.5,
+        "context": "Fliesstext auf dunkler Toenung"
+      },
+      {
+        "fg": "semantic.color.dark.text.muted",
+        "bg": "semantic.color.dark.surface.raised",
+        "min": 4.5,
+        "context": "Sekundaertext auf dunklen Karten"
+      },
+      {
+        "fg": "semantic.color.dark.text.muted",
+        "bg": "semantic.color.dark.surface.page",
+        "min": 4.5,
+        "context": "Sekundaertext auf Dark-Page"
+      },
+      {
+        "fg": "semantic.color.dark.text.onaction",
+        "bg": "semantic.color.dark.action.primary.bg.idle",
+        "min": 4.5,
+        "context": "Neon-Button (Ruhe)"
+      },
+      {
+        "fg": "semantic.color.dark.text.onaction",
+        "bg": "semantic.color.dark.action.primary.bg.hover",
+        "min": 4.5,
+        "context": "Neon-Button (Hover)"
+      },
+      {
+        "fg": "semantic.color.dark.text.accent",
+        "bg": "semantic.color.dark.surface.page",
+        "min": 4.5,
+        "context": "Akzenttext auf Dark-Page"
+      },
+      {
+        "fg": "semantic.color.dark.text.warm",
+        "bg": "semantic.color.dark.surface.page",
+        "min": 4.5,
+        "context": "Warmer Akzent auf Dark-Page"
+      },
+      {
+        "fg": "semantic.color.dark.text.onaccent",
+        "bg": "semantic.color.dark.surface.accent",
+        "min": 4.5,
+        "context": "Text auf Akzentflaeche dark"
+      },
+      {
+        "fg": "semantic.color.dark.border.accent",
+        "bg": "semantic.color.dark.surface.accent",
+        "min": 4.5,
+        "context": "Lede auf Akzentflaeche dark"
+      },
+      {
+        "fg": "semantic.color.dark.text.onwarm",
+        "bg": "semantic.color.dark.surface.warm",
+        "min": 4.5,
+        "context": "Statement auf warmer Flaeche dark"
+      },
+      {
+        "fg": "semantic.color.dark.border.warm",
+        "bg": "semantic.color.dark.surface.warm",
+        "min": 4.5,
+        "context": "Lede auf warmer Flaeche dark"
+      },
+      {
+        "fg": "semantic.color.dark.text.oncode",
+        "bg": "semantic.color.dark.surface.code",
+        "min": 4.5,
+        "context": "Code-Beispiele dark"
+      },
+      {
+        "fg": "semantic.color.dark.feedback.info.fg",
+        "bg": "semantic.color.dark.feedback.info.bg",
+        "min": 4.5,
+        "context": "Info-Alert dark"
+      },
+      {
+        "fg": "semantic.color.dark.feedback.success.fg",
+        "bg": "semantic.color.dark.feedback.success.bg",
+        "min": 4.5,
+        "context": "Success-Alert dark"
+      },
+      {
+        "fg": "semantic.color.dark.feedback.warning.fg",
+        "bg": "semantic.color.dark.feedback.warning.bg",
+        "min": 4.5,
+        "context": "Warning-Alert dark"
+      },
+      {
+        "fg": "semantic.color.dark.feedback.danger.fg",
+        "bg": "semantic.color.dark.feedback.danger.bg",
+        "min": 4.5,
+        "context": "Danger-Alert dark"
+      },
+      {
+        "fg": "semantic.color.dark.danger.text",
+        "bg": "semantic.color.dark.surface.raised",
+        "min": 4.5,
+        "context": "Fehlermeldungen an Feldern dark"
+      },
+      {
+        "fg": "semantic.color.dark.border.strong",
+        "bg": "semantic.color.dark.surface.raised",
+        "min": 3,
+        "context": "Feld-Rahmen dark (non-text)"
+      },
+      {
+        "fg": "semantic.color.dark.focus.ring",
+        "bg": "semantic.color.dark.surface.page",
+        "min": 3,
+        "context": "Fokus-Ring auf Dark-Page (non-text)"
+      }
+    ],
+    "primitive": {
+      "color": {
+        "teal": {
+          "50": {
+            "$type": "color",
+            "$value": "#E7F2EF"
+          },
+          "100": {
+            "$type": "color",
+            "$value": "#C9E7DF"
+          },
+          "300": {
+            "$type": "color",
+            "$value": "#7FD6C2"
+          },
+          "500": {
+            "$type": "color",
+            "$value": "#10836C"
+          },
+          "600": {
+            "$type": "color",
+            "$value": "#0C7A64"
+          },
+          "700": {
+            "$type": "color",
+            "$value": "#0A5F4F"
+          },
+          "900": {
+            "$type": "color",
+            "$value": "#06342B"
+          },
+          "950": {
+            "$type": "color",
+            "$value": "#0F231C",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          },
+          "neon": {
+            "$type": "color",
+            "$value": "#35F1C3",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          },
+          "neon-hover": {
+            "$type": "color",
+            "$value": "#5CF6D2",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          },
+          "border-dark": {
+            "$type": "color",
+            "$value": "#1C332C",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          }
+        },
+        "neutral": {
+          "0": {
+            "$type": "color",
+            "$value": "#FFFFFF"
+          },
+          "25": {
+            "$type": "color",
+            "$value": "#EAF4EE",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          },
+          "50": {
+            "$type": "color",
+            "$value": "#FAFBF9"
+          },
+          "100": {
+            "$type": "color",
+            "$value": "#EFF3F0"
+          },
+          "300": {
+            "$type": "color",
+            "$value": "#D7DED9"
+          },
+          "400": {
+            "$type": "color",
+            "$value": "#9BB0A6",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          },
+          "500": {
+            "$type": "color",
+            "$value": "#66746E"
+          },
+          "700": {
+            "$type": "color",
+            "$value": "#33413B"
+          },
+          "900": {
+            "$type": "color",
+            "$value": "#0E1A15"
+          },
+          "950": {
+            "$type": "color",
+            "$value": "#070E0B",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          },
+          "975": {
+            "$type": "color",
+            "$value": "#050A08",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          },
+          "990": {
+            "$type": "color",
+            "$value": "#04110C",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          }
+        },
+        "red": {
+          "100": {
+            "$type": "color",
+            "$value": "#FBE9E7"
+          },
+          "300": {
+            "$type": "color",
+            "$value": "#FF9B82",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          },
+          "700": {
+            "$type": "color",
+            "$value": "#A02015"
+          },
+          "900": {
+            "$type": "color",
+            "$value": "#2E120A",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          }
+        },
+        "amber": {
+          "100": {
+            "$type": "color",
+            "$value": "#FBF3E0"
+          },
+          "300": {
+            "$type": "color",
+            "$value": "#F1D75C",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          },
+          "700": {
+            "$type": "color",
+            "$value": "#7A5200"
+          },
+          "900": {
+            "$type": "color",
+            "$value": "#2A2208",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          }
+        },
+        "green": {
+          "100": {
+            "$type": "color",
+            "$value": "#E7F4EA"
+          },
+          "700": {
+            "$type": "color",
+            "$value": "#1D6431"
+          },
+          "900": {
+            "$type": "color",
+            "$value": "#0A2A21",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          }
+        },
+        "blue": {
+          "100": {
+            "$type": "color",
+            "$value": "#E8EFFB"
+          },
+          "300": {
+            "$type": "color",
+            "$value": "#7CC7F2",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          },
+          "700": {
+            "$type": "color",
+            "$value": "#1D4E9E"
+          },
+          "900": {
+            "$type": "color",
+            "$value": "#0D2331",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          }
+        },
+        "coral": {
+          "100": {
+            "$type": "color",
+            "$value": "#FBE7E0"
+          },
+          "300": {
+            "$type": "color",
+            "$value": "#F2A08F"
+          },
+          "500": {
+            "$type": "color",
+            "$value": "#E4573D"
+          },
+          "650": {
+            "$type": "color",
+            "$value": "#C6462F"
+          },
+          "800": {
+            "$type": "color",
+            "$value": "#B03A24"
+          },
+          "neon": {
+            "$type": "color",
+            "$value": "#FF7A5C",
+            "$extensions": {
+              "axds": {
+                "since": "neon-dark"
+              }
+            }
+          }
+        }
+      },
+      "space": {
+        "100": {
+          "$type": "dimension",
+          "$value": "0.25rem"
+        },
+        "200": {
+          "$type": "dimension",
+          "$value": "0.5rem"
+        },
+        "300": {
+          "$type": "dimension",
+          "$value": "0.75rem"
+        },
+        "400": {
+          "$type": "dimension",
+          "$value": "1rem"
+        },
+        "600": {
+          "$type": "dimension",
+          "$value": "1.5rem"
+        },
+        "800": {
+          "$type": "dimension",
+          "$value": "2rem"
+        },
+        "1000": {
+          "$type": "dimension",
+          "$value": "3rem"
+        },
+        "1200": {
+          "$type": "dimension",
+          "$value": "4rem"
+        },
+        "1600": {
+          "$type": "dimension",
+          "$value": "6rem"
+        }
+      },
+      "radius": {
+        "100": {
+          "$type": "dimension",
+          "$value": "0.25rem"
+        },
+        "200": {
+          "$type": "dimension",
+          "$value": "0.5rem"
+        },
+        "300": {
+          "$type": "dimension",
+          "$value": "1rem"
+        }
+      },
+      "font": {
+        "size": {
+          "100": {
+            "$type": "dimension",
+            "$value": "0.875rem"
+          },
+          "200": {
+            "$type": "dimension",
+            "$value": "1rem"
+          },
+          "300": {
+            "$type": "dimension",
+            "$value": "1.25rem"
+          },
+          "400": {
+            "$type": "dimension",
+            "$value": "1.5rem"
+          },
+          "500": {
+            "$type": "dimension",
+            "$value": "2rem"
+          },
+          "600": {
+            "$type": "dimension",
+            "$value": "3.25rem"
+          },
+          "700": {
+            "$type": "dimension",
+            "$value": "4.5rem"
+          },
+          "800": {
+            "$type": "dimension",
+            "$value": "6rem"
+          },
+          "900": {
+            "$type": "dimension",
+            "$value": "9rem"
+          }
+        },
+        "leading": {
+          "tight": {
+            "$type": "number",
+            "$value": "1.15"
+          },
+          "normal": {
+            "$type": "number",
+            "$value": "1.6"
+          }
+        },
+        "measure": {
+          "prose": {
+            "$type": "dimension",
+            "$value": "34rem"
+          },
+          "page": {
+            "$type": "dimension",
+            "$value": "64rem"
+          }
+        }
+      }
+    },
+    "semantic": {
+      "color": {
+        "surface": {
+          "page": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.50}",
+            "$description": "Grundfläche der Seite: Paper (#FAFBF9), ein grünstichig warmes Fast-Weiß aus der Marken-Triade. Bewusst getönt statt Reinweiß, damit sich raised-Flächen ohne Schatten abheben – Hierarchie entsteht über Fläche, nicht über Effekte."
+          },
+          "raised": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.0}",
+            "$description": "Karten, Formulare, Panels. Reinweiß über dem getönten page-Grund: eine Stufe „näher“ am Betrachter, ganz ohne Schlagschatten."
+          },
+          "sunken": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.100}",
+            "$description": "Vertiefte Flächen (eingeklappte/sekundäre Abschnitte). Eine Stufe dunkler als page – zurücktreten statt hervorheben."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "{primitive.color.teal.900}",
+            "$description": "Die dunkle Markenfläche (Hero, Akzent-Abschnitte). Text darauf kommt ausschließlich aus text.onaccent bzw. border.accent – beide Paare sind kontrastgeprüft."
+          },
+          "tint": {
+            "$type": "color",
+            "$value": "{primitive.color.teal.50}",
+            "$description": "Leichteste Markentönung für hervorgehobene Abschnitte, die weiter normalen Text tragen. Das Paar mit text.default ist im Kontrast-Gate."
+          },
+          "code": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.900}",
+            "$description": "Nahezu Schwarz für Codeflächen: Code ist eigenes Terrain und darf wie ein Terminal aussehen. Paar mit text.oncode gated."
+          },
+          "warm": {
+            "$type": "color",
+            "$value": "{primitive.color.coral.800}",
+            "$description": "Die warme Emotionsfläche (Manifest-Statement, Intent-Hero) in Marken-Coral. Eine gerechnete Stufe tiefer als die Zeichen-Coral 650, weil hier auch Sekundärtext (border.warm) 4.5:1 tragen muss – 650 schafft das nur für Weiß. EIN starker warmer Akzent pro Seite, beide Paare gated."
+          }
+        },
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.900}",
+            "$description": "Fließtextfarbe: Ink (#0E1A15) – dieselbe Farbe wie die Achse unter dem x der Wortmarke. Fast-Schwarz statt #000: wirkt auf hellen Flächen ruhiger, bleibt weit über 4.5:1 auf allen hellen Surfaces (gated)."
+          },
+          "muted": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.700}",
+            "$description": "Sekundärtext (Hints, Beschreibungen). Bewusst dunkel genug gewählt, dass auch „gedimmt“ nie unter 4.5:1 fällt – leiser heißt hier nicht unleserlich."
+          },
+          "onaction": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.0}",
+            "$description": "Beschriftung auf Primäraktionen. Weiß; das Paar mit action.primary.bg (idle UND hover) ist im Kontrast-Gate."
+          },
+          "onaccent": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.0}",
+            "$description": "Text auf der dunklen Markenfläche. Weiß; Paar mit surface.accent gated."
+          },
+          "oncode": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.100}",
+            "$description": "Text auf Codeflächen. Helles Grau statt Reinweiß – blendet auf dunklem Grund weniger, Kontrast bleibt gated."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "{primitive.color.teal.700}",
+            "$description": "Markenfarbe im Text (Eyebrows, Akzente, quiet-Links). Teal 700 statt der Markenstufe 600: 600 stünde auf tint nur bei 4.6:1 – 700 hält auf allen hellen Flächen komfortablen Abstand zur 4.5er-Grenze (gated)."
+          },
+          "onwarm": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.0}",
+            "$description": "Text auf der warmen Fläche. Weiß; das Paar mit surface.warm ist im Kontrast-Gate – XXL-Statements dürfen niemals unter 4.5:1 fallen."
+          },
+          "warm": {
+            "$type": "color",
+            "$value": "{primitive.color.coral.650}",
+            "$description": "Warmer Akzenttext auf hellen Flächen – DIE Marken-Coral (#C6462F), dieselbe wie die steigende Linie im x. Auf Paper 4.69:1 (gated); tiefer muss sie nicht, dunkler wäre nicht mehr die Marke."
+          }
+        },
+        "border": {
+          "subtle": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.300}",
+            "$description": "Ruhige Trennlinien und Kartenränder. Bewusst dekorativ und NICHT kontrastpflichtig – sie strukturieren, sie tragen keine Bedienung."
+          },
+          "strong": {
+            "$type": "color",
+            "$value": "{primitive.color.neutral.700}",
+            "$description": "Rahmen bedienbarer Felder (Inputs, Selects). Als UI-Komponente mit min. 3:1 auf raised im Kontrast-Gate – man muss das Feld finden können."
+          },
+          "accent": {
+            "$type": "color",
+            "$value": "{primitive.color.teal.100}",
+            "$description": "Helle Markentönung. Doppelrolle: Rahmenakzent auf hellen Flächen UND Textfarbe für Lede/Prose auf accent-Flächen – deshalb ist ihr Paar mit surface.accent auf 4.5:1 gated."
+          },
+          "warm": {
+            "$type": "color",
+            "$value": "{primitive.color.coral.100}",
+            "$description": "Helle Coral-Tönung. Doppelrolle wie border.accent: Rahmen-/Eyebrow-Akzent auf warmer Fläche UND Textfarbe für Lede/Prose dort – deshalb auf 4.5:1 gegen surface.warm gated (5.06:1 auf Coral 800)."
+          }
+        },
+        "action": {
+          "primary": {
+            "bg": {
+              "idle": {
+                "$type": "color",
+                "$value": "{primitive.color.teal.600}",
+                "$description": "Die eine Primäraktion pro Ansicht – in der Markenstufe Teal 600 (#0C7A64), derselben wie die fallende Linie im x. Weiße Beschriftung trägt 5.27:1 (gated); die Marke selbst ist der Knopf."
+              },
+              "hover": {
+                "$type": "color",
+                "$value": "{primitive.color.teal.700}",
+                "$description": "Hover der Primäraktion: eine Stufe dunkler statt heller – der Kontrast zur Beschriftung steigt beim Interagieren (7.6:1), er sinkt nie (gated)."
+              }
+            }
+          },
+          "secondary": {
+            "border": {
+              "idle": {
+                "$type": "color",
+                "$value": "{primitive.color.teal.600}",
+                "$description": "Sekundäraktionen zeigen sich als Rahmen, nicht als Fläche – sichtbare Hierarchie unter der einen Primäraktion."
+              }
+            },
+            "fg": {
+              "idle": {
+                "$type": "color",
+                "$value": "{primitive.color.teal.700}",
+                "$description": "Beschriftung von Sekundär- und Ghost-Aktionen. Teal 700 aus demselben Grund wie text.accent: 4.5:1 auf hellen Flächen."
+              }
+            }
+          }
+        },
+        "feedback": {
+          "info": {
+            "bg": {
+              "$type": "color",
+              "$value": "{primitive.color.blue.100}",
+              "$description": "Hintergrund neutraler Hinweise. Helles Blau (100er-Stufe) – informiert, alarmiert nicht."
+            },
+            "fg": {
+              "$type": "color",
+              "$value": "{primitive.color.blue.700}",
+              "$description": "Text auf Info-Flächen. 700er-Stufe desselben Blaus: Ton-in-Ton, Paar auf 4.5:1 gated."
+            }
+          },
+          "success": {
+            "bg": {
+              "$type": "color",
+              "$value": "{primitive.color.green.100}",
+              "$description": "Hintergrund für Erfolgsmeldungen. Helles Grün, gleiche 100er-Logik wie alle Feedback-Flächen."
+            },
+            "fg": {
+              "$type": "color",
+              "$value": "{primitive.color.green.700}",
+              "$description": "Text auf Erfolgsflächen. 700er-Grün, Paar gated."
+            }
+          },
+          "warning": {
+            "bg": {
+              "$type": "color",
+              "$value": "{primitive.color.amber.100}",
+              "$description": "Hintergrund für Warnungen – und im Studio zugleich Markierungsfläche für Annahmen/Carve-outs. Helles Amber."
+            },
+            "fg": {
+              "$type": "color",
+              "$value": "{primitive.color.amber.700}",
+              "$description": "Text auf Warnflächen. Sehr dunkles Amber (kein „Gelb auf Gelb“): erst diese Tiefe erreicht 4.5:1 auf der 100er-Fläche (gated)."
+            }
+          },
+          "danger": {
+            "bg": {
+              "$type": "color",
+              "$value": "{primitive.color.red.100}",
+              "$description": "Hintergrund für Fehlermeldungen als Fläche (Alerts). Helles Rot."
+            },
+            "fg": {
+              "$type": "color",
+              "$value": "{primitive.color.red.700}",
+              "$description": "Text auf Fehlerflächen. 700er-Rot, Paar gated."
+            }
+          }
+        },
+        "focus": {
+          "ring": {
+            "$type": "color",
+            "$value": "{primitive.color.teal.500}",
+            "$description": "DIE Fokus-Signatur des Systems: überall derselbe 3px-Ring. Teal 500 – kräftig genug für 3:1 auf page (gated als UI-Komponente), markant genug zum Wiedererkennen."
+          }
+        },
+        "danger": {
+          "text": {
+            "$type": "color",
+            "$value": "{primitive.color.red.700}",
+            "$description": "Fehlertext direkt am Feld (ds-error) und invalid-Rahmen. Dunkles Rot mit 4.5:1 auf raised (gated) – Fehler müssen die bestlesbare Stelle der Seite sein."
+          }
+        },
+        "dark": {
+          "$description": "Der Neon-Dark-Skin: ein zweites Semantics-Mapping auf dieselben Primitives. build:css emittiert ihn als [data-theme=dark]-Block mit denselben Variablennamen — components.css bleibt unverändert. Neon ist rationiert: nur die eine Primäraktion, der Fokus-Ring und der eine warme Akzent glühen.",
+          "surface": {
+            "page": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral.950}",
+              "$description": "Dark-Seitengrund #070E0B: eine gerechnete Stufe unter Ink, damit raised sich ohne Schatten abhebt (gated gegen text.default)."
+            },
+            "raised": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral.900}",
+              "$description": "Karten und Panels im Dark-Skin sind Ink selbst — die Marke wird zur Fläche, Hierarchie entsteht über eine Stufe Helligkeit."
+            },
+            "sunken": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral.975}",
+              "$description": "Vertiefte Flächen dark: eine Stufe tiefer als die Page — zurücktreten statt hervorheben, gespiegelt."
+            },
+            "accent": {
+              "$type": "color",
+              "$value": "{primitive.color.teal.900}",
+              "$description": "Die dunkle Markenfläche funktioniert auch im Dark-Skin — auf der 950er-Page hebt sie sich als tiefes Teal ab (Paare gated)."
+            },
+            "tint": {
+              "$type": "color",
+              "$value": "{primitive.color.teal.950}",
+              "$description": "Leichteste Markentönung dark: hervorgehobene Abschnitte mit normalem Text, 14.6:1 gegen text.default (gated)."
+            },
+            "code": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral.975}",
+              "$description": "Code noch eine Stufe tiefer als die Page — eigenes Terrain, wie im Light-System (Paar mit oncode gated)."
+            },
+            "warm": {
+              "$type": "color",
+              "$value": "{primitive.color.coral.800}",
+              "$description": "Die warme Emotionsfläche bleibt Coral 800 — sie trägt auf hell wie dunkel dieselben gated-Paare (Weiß 6.0:1, Tönung 5.1:1)."
+            }
+          },
+          "text": {
+            "default": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral.25}",
+              "$description": "Fließtext dark: grünstichiges Fast-Weiß, 17.3:1 auf der Page (gated) — kein Reinweiß, das blendet."
+            },
+            "muted": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral.400}",
+              "$description": "Sekundärtext dark: 7.8:1 auf raised (gated) — gedimmt, nie unleserlich."
+            },
+            "onaction": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral.990}",
+              "$description": "Beschriftung der Neon-Aktion: fast-schwarz, 13.3:1 idle und 14.3:1 hover (beide gated) — der Knopf glüht, die Schrift bleibt AAA."
+            },
+            "onaccent": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral.25}",
+              "$description": "Text auf der Akzentfläche dark: 12.2:1 (gated)."
+            },
+            "oncode": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral.100}",
+              "$description": "Text auf Codeflächen dark: 17.8:1 (gated)."
+            },
+            "accent": {
+              "$type": "color",
+              "$value": "{primitive.color.teal.300}",
+              "$description": "Markenfarbe im Text dark: die ruhige OnDark-Teal (11.4:1 auf der Page, gated) — Neon bleibt der Aktion vorbehalten."
+            },
+            "onwarm": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral.0}",
+              "$description": "Text auf der warmen Fläche: Weiß, 6.0:1 (gated) — identisch zum Light-System."
+            },
+            "warm": {
+              "$type": "color",
+              "$value": "{primitive.color.coral.neon}",
+              "$description": "Der EINE warme Akzent pro Seite, dark als Neon-Coral: 7.6:1 auf der Page (gated) — die steigende Linie, leuchtend."
+            }
+          },
+          "border": {
+            "subtle": {
+              "$type": "color",
+              "$value": "{primitive.color.teal.border-dark}",
+              "$description": "Ruhige Trennlinien dark: Teal bei niedriger Helligkeit, opak — dekorativ, nicht kontrastpflichtig, wie im Light-System."
+            },
+            "strong": {
+              "$type": "color",
+              "$value": "{primitive.color.neutral.400}",
+              "$description": "Rahmen bedienbarer Felder dark: 7.8:1 auf raised (gated als UI-Komponente) — man muss das Feld finden können."
+            },
+            "accent": {
+              "$type": "color",
+              "$value": "{primitive.color.teal.300}",
+              "$description": "Helle Markentönung dark, Doppelrolle wie im Light-System: 8.0:1 als Text auf der Akzentfläche (gated)."
+            },
+            "warm": {
+              "$type": "color",
+              "$value": "{primitive.color.coral.100}",
+              "$description": "Helle Coral-Tönung, Doppelrolle auf der warmen Fläche: 5.1:1 (gated) — identisch zum Light-System."
+            }
+          },
+          "action": {
+            "primary": {
+              "bg": {
+                "idle": {
+                  "$type": "color",
+                  "$value": "{primitive.color.teal.neon}",
+                  "$description": "Die eine Primäraktion glüht: Neon-Teal, Beschriftung fast-schwarz bei 13.3:1 (gated). Neon ist rationiert — nur sie, der Fokus-Ring und der warme Akzent."
+                },
+                "hover": {
+                  "$type": "color",
+                  "$value": "{primitive.color.teal.neon-hover}",
+                  "$description": "Hover wird HELLER (Glow-Logik): der Kontrast zur dunklen Beschriftung steigt auf 14.3:1 (gated), er sinkt nie."
+                }
+              }
+            },
+            "secondary": {
+              "border": {
+                "idle": {
+                  "$type": "color",
+                  "$value": "{primitive.color.teal.300}",
+                  "$description": "Sekundäraktionen dark: ruhige OnDark-Teal als Rahmen — sichtbare Hierarchie unter der einen Neon-Aktion."
+                }
+              },
+              "fg": {
+                "idle": {
+                  "$type": "color",
+                  "$value": "{primitive.color.teal.300}",
+                  "$description": "Beschriftung von Sekundär- und Ghost-Aktionen dark: 11.4:1 auf der Page."
+                }
+              }
+            }
+          },
+          "feedback": {
+            "info": {
+              "bg": {
+                "$type": "color",
+                "$value": "{primitive.color.blue.900}",
+                "$description": "Info-Fläche dark, opak statt Alpha."
+              },
+              "fg": {
+                "$type": "color",
+                "$value": "{primitive.color.blue.300}",
+                "$description": "Info-Text dark: 8.7:1 Ton-in-Ton (gated)."
+              }
+            },
+            "success": {
+              "bg": {
+                "$type": "color",
+                "$value": "{primitive.color.green.900}",
+                "$description": "Erfolgs-Fläche dark, opak statt Alpha."
+              },
+              "fg": {
+                "$type": "color",
+                "$value": "{primitive.color.teal.neon-hover}",
+                "$description": "Erfolgs-Text dark: 11.4:1 (gated) — bewusst die helle Neon-Stufe, Erfolg darf leuchten."
+              }
+            },
+            "warning": {
+              "bg": {
+                "$type": "color",
+                "$value": "{primitive.color.amber.900}",
+                "$description": "Warn-Fläche dark, opak statt Alpha."
+              },
+              "fg": {
+                "$type": "color",
+                "$value": "{primitive.color.amber.300}",
+                "$description": "Warn-Text dark: 11.0:1 (gated) — kein Gelb auf Gelb, gespiegelt."
+              }
+            },
+            "danger": {
+              "bg": {
+                "$type": "color",
+                "$value": "{primitive.color.red.900}",
+                "$description": "Fehler-Fläche dark, opak statt Alpha."
+              },
+              "fg": {
+                "$type": "color",
+                "$value": "{primitive.color.red.300}",
+                "$description": "Fehler-Text dark: 8.5:1 (gated)."
+              }
+            }
+          },
+          "focus": {
+            "ring": {
+              "$type": "color",
+              "$value": "{primitive.color.teal.neon}",
+              "$description": "DIE Fokus-Signatur, dark in Neon: 13.5:1 auf der Page (gated als UI-Komponente) — durch die Farbe automatisch die Glow-Signatur."
+            }
+          },
+          "danger": {
+            "text": {
+              "$type": "color",
+              "$value": "{primitive.color.red.300}",
+              "$description": "Fehlertext direkt am Feld, dark: 8.7:1 auf raised (gated) — Fehler bleiben die bestlesbare Stelle."
+            }
+          }
+        }
+      },
+      "space": {
+        "inset": {
+          "control": {
+            "$type": "dimension",
+            "$value": "{primitive.space.300}",
+            "$description": "Innenabstand bedienbarer Elemente (Buttons, Inputs, Alerts): 12px. Klickfläche schlägt Kompaktheit."
+          },
+          "region": {
+            "$type": "dimension",
+            "$value": "{primitive.space.600}",
+            "$description": "Innenabstand von Regionen (Formulare, Panels): 24px – Inhalt bekommt Luft zum Rand, ohne die Region aufzublähen."
+          },
+          "card": {
+            "$type": "dimension",
+            "$value": "{primitive.space.800}",
+            "$description": "Innenabstand großer Karten und Codeflächen: 32px. Landing-Maßstab, nicht Formular-Maßstab."
+          },
+          "band": {
+            "$type": "dimension",
+            "$value": "{primitive.space.1200}",
+            "$description": "Horizontales Inset ganzer Farbbänder: 64px. Definiert zusammen mit measure.page den Weißraum links/rechts der Landing."
+          }
+        },
+        "inline": {
+          "control": {
+            "$type": "dimension",
+            "$value": "{primitive.space.200}",
+            "$description": "Kleiner horizontaler wie vertikaler Grundabstand (Label→Feld, Chip-Lücken): 8px – die kleinste sichtbare Einheit des Rasters."
+          },
+          "icon": {
+            "$type": "dimension",
+            "$value": "{primitive.space.300}",
+            "$description": "Abstand Icon→Text: 12px. Nah genug, dass das Icon dem Text zugeordnet bleibt, frei genug, dass es nicht klebt."
+          }
+        },
+        "stack": {
+          "control": {
+            "$type": "dimension",
+            "$value": "{primitive.space.400}",
+            "$description": "Vertikaler Rhythmus zwischen Formular-Elementen: 16px. Eng genug für Zusammengehörigkeit, weit genug für Scanbarkeit."
+          },
+          "section": {
+            "$type": "dimension",
+            "$value": "{primitive.space.800}",
+            "$description": "Abstand zwischen inhaltlichen Abschnitten: 32px – doppelter control-Rhythmus, klare Gruppengrenze."
+          },
+          "band": {
+            "$type": "dimension",
+            "$value": "{primitive.space.1600}",
+            "$description": "Vertikales Padding ganzer Farbbänder auf Seiten: 96px. Der große Weißraum ist das wichtigste Gestaltungsmittel der Landing – als Token, nicht als Zufall."
+          }
+        },
+        "gap": {
+          "grid": {
+            "$type": "dimension",
+            "$value": "{primitive.space.800}",
+            "$description": "Lücke in Rastern (Features, Kennzahlen, Split): 32px – Spalten bleiben Nachbarn, keine Inseln."
+          },
+          "flow": {
+            "$type": "dimension",
+            "$value": "{primitive.space.1000}",
+            "$description": "Abstand zwischen Abschnitts-Kopf (Headline/Lede) und seinem Inhalt: 48px. Größer als jede Binnenlücke, damit die Hierarchie sichtbar bleibt."
+          }
+        }
+      },
+      "radius": {
+        "control": {
+          "$type": "dimension",
+          "$value": "{primitive.radius.100}",
+          "$description": "Rundung bedienbarer Elemente: 4px – erkennbar gerundet, nicht verspielt. Eine Rundung für alles Bedienbare."
+        },
+        "region": {
+          "$type": "dimension",
+          "$value": "{primitive.radius.200}",
+          "$description": "Rundung von Regionen und Panels: 8px, eine Stufe weicher als Controls."
+        },
+        "card": {
+          "$type": "dimension",
+          "$value": "{primitive.radius.300}",
+          "$description": "Rundung großer Landing-Karten und Codeflächen: 16px – der großzügige Maßstab der Marketingebene."
+        }
+      },
+      "font": {
+        "size": {
+          "label": {
+            "$type": "dimension",
+            "$value": "{primitive.font.size.100}",
+            "$description": "Labels, Hints, Fehlermeldungen: 14px. Die Untergrenze des Systems – kleiner wird nichts gesetzt."
+          },
+          "body": {
+            "$type": "dimension",
+            "$value": "{primitive.font.size.200}",
+            "$description": "Fließtext und Eingaben: 16px = Browser-Default. Bewusst nie darunter, auch verhindert es iOS-Auto-Zoom in Feldern."
+          },
+          "title": {
+            "$type": "dimension",
+            "$value": "{primitive.font.size.300}",
+            "$description": "Formular- und Kartentitel: 20px – eine klare Stufe über dem Fließtext, ohne Headline-Anspruch."
+          },
+          "lede": {
+            "$type": "dimension",
+            "$value": "{primitive.font.size.400}",
+            "$description": "Einleitungstexte unter Überschriften: 24px – lesbarer Großtext, kein Heading (semantisch bleibt es ein <p>)."
+          },
+          "headline": {
+            "$type": "dimension",
+            "$value": "{primitive.font.size.500}",
+            "$description": "Abschnittsüberschriften (h2) und große Kennzahlen: 32px."
+          },
+          "display": {
+            "$type": "dimension",
+            "$value": "{primitive.font.size.600}",
+            "$description": "Hero-Headline (h1): 52px als Obergrenze – das CSS clampt auf kleinen Viewports darunter."
+          },
+          "mega": {
+            "$type": "dimension",
+            "$value": "{primitive.font.size.700}",
+            "$description": "XXL-Stufe für Statements: 4.5rem als Obergrenze, das CSS clampt darunter. Statements sind Aussagen, keine Headings – die Größe trägt die Emotion, nicht die Gliederung."
+          },
+          "ultra": {
+            "$type": "dimension",
+            "$value": "{primitive.font.size.800}",
+            "$description": "Die größte Stufe des Systems: 6rem für das eine Manifest-Statement pro Seite. Bewusst knapp über mega – Superlative verbrauchen sich, es gibt genau zwei XXL-Stufen."
+          },
+          "giga": {
+            "$type": "dimension",
+            "$value": "{primitive.font.size.900}",
+            "$description": "Die plakative Stufe der Startseite: ein bis drei Worte als Obergrenze 9rem, das CSS clampt per Viewport darunter. Über ultra hinaus gibt es genau diese eine Stufe – sie gehört dem einen Plakat-Satz ganz oben, sonst niemandem."
+          }
+        },
+        "leading": {
+          "tight": {
+            "$type": "number",
+            "$value": "{primitive.font.leading.tight}",
+            "$description": "Zeilenhöhe für Headlines: 1.15. Große Grade brauchen enge Zeilen, sonst zerfallen sie."
+          },
+          "normal": {
+            "$type": "number",
+            "$value": "{primitive.font.leading.normal}",
+            "$description": "Zeilenhöhe für Fließtext: 1.6 – bewusst über dem WCAG-1.4.12-Minimum von 1.5."
+          }
+        },
+        "measure": {
+          "prose": {
+            "$type": "dimension",
+            "$value": "{primitive.font.measure.prose}",
+            "$description": "Maximale Zeilenlänge für Fließtext: 34rem ≈ 65–75 Zeichen. Lesbarkeit schlägt Flächennutzung."
+          },
+          "page": {
+            "$type": "dimension",
+            "$value": "{primitive.font.measure.page}",
+            "$description": "Breite der Inhaltsspur ganzer Seiten: 64rem. Alles Full-Bleed-Farbige läuft durch, der Inhalt bleibt in dieser Spur."
+          }
+        }
+      },
+      "effect": {
+        "glow": {
+          "action": {
+            "$type": "shadow",
+            "$value": "none",
+            "$description": "Der Glow der einen Primäraktion — im Light-System bewusst aus (Flächen statt Effekte), der Dark-Zweig überschreibt ihn mit Neon. Nur sie glüht: Neon ist rationiert wie der warme Akzent."
+          },
+          "action-hover": {
+            "$type": "shadow",
+            "$value": "none",
+            "$description": "Hover-Glow der Primäraktion, Light: aus. Dark weitet er sich von 24 auf 44px — Interaktion macht heller, nie dunkler."
+          },
+          "statement": {
+            "$type": "shadow",
+            "$value": "none",
+            "$description": "Text-Glow des einen Akzent-Statements pro Seite, Light: aus. Kein box-shadow — Statements leuchten als Schrift."
+          },
+          "warm": {
+            "$type": "shadow",
+            "$value": "none",
+            "$description": "Text-Glow des einen warmen Akzents (CTA), Light: aus. Rationiert wie surface.warm: einmal pro Seite."
+          }
+        },
+        "dark": {
+          "glow": {
+            "action": {
+              "$type": "shadow",
+              "$value": "0 0 24px rgba(53,241,195,.35)",
+              "$description": "Der Glow der einen Neon-Primäraktion. Nur sie glüht — Neon ist rationiert wie der warme Akzent im Light-System: einmal pro Ansicht."
+            },
+            "action-hover": {
+              "$type": "shadow",
+              "$value": "0 0 44px rgba(53,241,195,.65)",
+              "$description": "Hover-Glow: von 24 auf 44px, parallel wird die Fläche heller — der Kontrast der Beschriftung steigt dabei (gated)."
+            },
+            "statement": {
+              "$type": "shadow",
+              "$value": "0 0 40px rgba(53,241,195,.5)",
+              "$description": "Text-Glow des Akzent-Statements (lingua franca) — Schrift leuchtet, Fläche bleibt ruhig."
+            },
+            "warm": {
+              "$type": "shadow",
+              "$value": "0 0 32px rgba(255,122,92,.5)",
+              "$description": "Glow des einen warmen Akzents (Statement/CTA). Text-shadow, kein box-shadow."
+            }
+          }
+        }
+      }
+    }
+  }
+}

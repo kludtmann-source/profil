@@ -4,6 +4,7 @@
 {%- set skala = L.skala %}
 {%- set spec = L.spec %}
 {%- set T = L.t %}
+{%- set SK = skill[lang] %}
 {%- set stationen = collections[L.coll] %}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-r" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -50,6 +51,7 @@
 {%- endif %}
 <p class="jump">
 <a class="primary" href="#verlauf">{{ T.fokusCta }} <svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a><span class="sr"> </span>
+<a href="{{ L.rel }}SKILL.md" data-open-skill aria-haspopup="dialog">{{ T.skillCta }} <svg class="ic" aria-hidden="true"><use href="#i-r"/></svg></a><span class="sr"> </span>
 <a href="#kontakt">{{ T.austausch }}</a>
 </p>
 </div>
@@ -155,6 +157,8 @@
 {%- for l in site.links %}
 <li><a href="{{ l.url }}">{{ l.text }} <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a></li>
 {%- endfor %}
+<li><a href="{{ L.rel }}SKILL.md" data-open-skill aria-haspopup="dialog">{{ T.skillCta }} <svg class="ic" aria-hidden="true"><use href="#i-r"/></svg></a></li>
+<li><a href="{{ L.rel }}SKILL.md">{{ T.skillFile }}</a></li>
 <li class="llm"><a href="llms.txt">{{ T.llm }}</a></li>
 </ul>
 </div>
@@ -174,7 +178,7 @@
 </footer>
 </div>
 
-<dialog id="station" aria-labelledby="st-title">
+<dialog id="station" aria-labelledby="st-title" data-close-default="{{ T.zurueck }}" data-close-skill="{{ T.zurueckSkill }}">
 <div class="ap" aria-hidden="true"></div>
 <button class="close" type="button" autofocus>{{ T.zurueck }}</button>
 <div class="st">
@@ -200,4 +204,44 @@
 </div>
 </div>
 <p class="live sr" aria-live="polite"></p>
+</dialog>
+
+<dialog id="skill" aria-labelledby="sk-title" data-error="{{ T.skillFehler }}">
+<div class="ap" aria-hidden="true"></div>
+<button class="close" type="button" autofocus>{{ T.zurueck }}</button>
+<div class="st">
+<div class="st-in">
+<div class="side">
+<p class="count">knut-skill · AXDS v{{ skill.axdsVersion }}</p>
+<div class="mid">
+<p class="big" aria-hidden="true">{{ T.skillBig }}</p>
+<h2 class="zl" id="sk-title">{{ T.skillSub }}</h2>
+<p class="pl">{{ T.skillLead }}</p>
+<p class="sk-art"><a class="sk-dl" href="{{ L.rel }}SKILL.md">{{ T.skillFile }} <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a></p>
+</div>
+<ol class="strip sk-strip" aria-label="{{ T.skillStrip }}">
+{%- for p in SK.featured %}
+<li><button type="button" data-skill-target="{{ p.id }}"><span class="dot" aria-hidden="true"></span><span class="sn">{{ p.query }}</span></button></li>
+{%- endfor %}
+</ol>
+</div>
+<div class="main">
+<div class="sk-start" id="sk-start">
+<p class="sk-eye">{{ T.skillStartEyebrow }}</p>
+<h3 class="sk-h" id="sk-start-h" tabindex="-1">{{ T.skillStartTitle }}</h3>
+<p class="sk-lead">{{ T.skillStartLead }}</p>
+<ul class="sk-cards">
+{%- for p in SK.featured %}
+<li><button type="button" class="sk-card" data-skill-target="{{ p.id }}"><span class="sk-tag">{{ p.tag }}</span><span class="sk-cq">{{ p.query }}</span></button></li>
+{%- endfor %}
+</ul>
+</div>
+<div class="sk-surface" id="sk-surface" hidden></div>
+<div class="sk-foot" id="sk-foot" hidden>
+<button type="button" class="sk-reset">{{ T.skillBackOverview }}</button>
+</div>
+</div>
+</div>
+</div>
+<p class="live sr" role="status" aria-live="polite"></p>
 </dialog>

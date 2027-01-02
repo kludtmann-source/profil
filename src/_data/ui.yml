@@ -29,6 +29,18 @@ de:
   spaeter: Später
   frueher: Früher
   zurueck: Zurück zur Linie
+  zurueckSkill: Zurück zur Skill-Antwort
+  skillCta: Architektur-Skill testen
+  skillBig: Spec
+  skillSub: Deterministische Skill-Konsole
+  skillLead: "Kein Freitext-Bot: Jede Antwort durchläuft vier Laufzeit-Gates und wird vom echten AXDS-Expander in ARIA-verdrahtetes HTML übersetzt."
+  skillFile: "SKILL.md (spec + audit)"
+  skillStrip: Leitfragen im Prüfstand
+  skillStartEyebrow: Zero-Search-Prüfstand · 0 externe Requests
+  skillStartTitle: Architektur-Prinzipien am lebenden Harness prüfen
+  skillStartLead: "Wähle eine Leitfrage. Jede Oberfläche entsteht deterministisch aus einer typisierten A2UI-Spec über vier Prüf-Gates und AXDS – das Prüfprotokoll lässt sich unter jeder Antwort aufklappen."
+  skillBackOverview: Alle vier Leitfragen
+  skillFehler: Antwort konnte nicht geladen werden. Alle Fakten stehen in llms-full.txt.
   von: von
   dunkel: Dunkles Design
   werkzeuge: Sprache und Darstellung
@@ -79,6 +91,18 @@ en:
   spaeter: Later
   frueher: Earlier
   zurueck: Back to the line
+  zurueckSkill: Back to skill answer
+  skillCta: Test architecture skill
+  skillBig: Spec
+  skillSub: Deterministic skill console
+  skillLead: "Not a freeform chatbot: every answer passes four runtime gates and compiles into ARIA-wired HTML through the real AXDS expander."
+  skillFile: "SKILL.md (spec + audit)"
+  skillStrip: Core architecture questions
+  skillStartEyebrow: Zero-search testbench · 0 external requests
+  skillStartTitle: Inspect architecture principles on a live harness
+  skillStartLead: "Pick a core question. Every response surface compiles deterministically from a typed A2UI spec through four runtime gates and AXDS – expand the inspector below each answer to verify the raw spec."
+  skillBackOverview: All four core questions
+  skillFehler: Could not load response fragment. All facts remain available in llms-full.txt.
   von: of
   dunkel: Dark mode
   werkzeuge: Language and appearance
