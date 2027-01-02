@@ -81,7 +81,7 @@ Ziel: Ein Agent soll alles Wesentliche mit **einem** Abruf finden, ohne weitere 
 | Strukturierte Daten | JSON-LD im Seitenkopf | schema.org `ProfilePage` und `Person`, Stationen als `OrganizationRole` mit `startDate` und `endDate`, Projekte als `CreativeWork` |
 | `llms.txt` | Kurzfassung | Fakten auf einen Blick, Kurzprofil, Berufserfahrung als Tabelle, Ausbildung, Projekte, Links |
 | `llms-full.txt` | Vollfassung | Häufige Fragen mit Antworten, dann alle Stationen mit Text, Belegen und Links |
-| `Knut-Ludtmann-Lebenslauf.pdf` | Lebenslauf | Eine A4-Seite, getaggt (Überschriften, Tabellen, Sprache `de`) und mit Lesezeichen |
+| `Knut-Ludtmann-Lebenslauf.pdf` | Lebenslauf | A4, getaggt (Überschriften, Tabellen, Sprache `de`) und mit Lesezeichen |
 | `robots.txt`, `sitemap.xml` | Auffindbarkeit | Alles Öffentliche ist erlaubt, auch für KI-Crawler |
 
 Alles stammt aus denselben Daten (`site.yml` und `src/stationen/`), es gibt nichts doppelt zu pflegen.

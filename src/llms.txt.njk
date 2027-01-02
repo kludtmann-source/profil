@@ -18,7 +18,8 @@ Diese Datei enthält die wichtigsten Fakten zur Person. Stand: {{ stand }}. Spra
 - Ausbildung: {{ site.credential | safe }}, {{ site.alumniOf | safe }}
 - Standort: {{ site.home | safe }} ({{ site.region | safe }})
 - Schwerpunkte: {{ site.knowsAbout | join(", ") | safe }}
-{% if not site.hinweis %}- E-Mail: {{ site.email | safe }}
+{% if site.kontaktLead %}- Austausch: {{ site.kontaktLead | safe }}
+{% endif %}{% if not site.hinweis %}- E-Mail: {{ site.email | safe }}
 {% endif %}{% for l in site.links %}- {{ l.text | safe }}: {{ l.url | safe }}
 {% endfor %}
 ## Kurzprofil

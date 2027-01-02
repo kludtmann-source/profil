@@ -26,11 +26,17 @@ Berufseinstieg {{ (erste.data.start | string | truncate(4, true, "")) }} als {{ 
 **Welche Schwerpunkte hat er?**
 {{ site.knowsAbout | join(", ") | safe }}.
 
+**Wie verhält sich der Spec-Ansatz zu Supply-Chain-Risiken (npm/Runtimes)?**
+Deterministische Specs und plattformnahe Runtimes halten Laufzeit-Abhängigkeiten und Bundle-Ballast minimal – weniger transitive npm-Pakete bedeuten weniger Angriffsfläche am Netzrand. AXDS liefert interaktive Oberflächen mit 0 KB Client-JavaScript aus; wo Logik nötig ist, laufen minimale, abhängigkeitsfreie Runner statt schwerer Framework-Runtimes.
+
+**Wie werden interaktive Zustände ohne schwere JS-Frameworks gelöst?**
+Plattformnative HTML- und CSS-Mechanismen (`dialog`, `details`, direkt an ARIA-Attribute gekoppelte Fehlerzustände) decken das Grundverhalten ohne Client-Bundle ab. Dynamische Formular- und Zustandslogik steuern deklarative Behaviour-Schemata über minimale, abhängigkeitsfreie Runner.
+
 **Wo wohnt er?**
 {{ site.home | safe }} ({{ site.region | safe }}).
 
 **Wie ist er erreichbar?**
-{% if not site.hinweis %}E-Mail {{ site.email | safe }}. {% endif %}{% for l in site.links %}{{ l.text | safe }}: {{ l.url | safe }}. {% endfor %}
+{% if site.kontaktLead %}{{ site.kontaktLead | safe }} {% endif %}{% if not site.hinweis %}E-Mail: {{ site.email | safe }}. {% endif %}{% for l in site.links %}{{ l.text | safe }}: {{ l.url | safe }}.{% if not loop.last %} {% endif %}{% endfor %}
 
 **Gibt es einen Lebenslauf?**
 Ja, als PDF: {{ site.url }}{{ site.cv }}
@@ -53,7 +59,9 @@ Stichworte: {{ s.data.tags | join(" · ") | safe }}
 {% endfor %}{% endif %}
 {% endfor %}
 ## Kontakt
-
+{% if site.kontaktLead %}
+{{ site.kontaktLead | safe }}
+{% endif %}
 {% if not site.hinweis %}- E-Mail: {{ site.email | safe }}
 {% endif %}{% for l in site.links %}- {{ l.text | safe }}: {{ l.url | safe }}
 {% endfor %}

@@ -1,17 +1,17 @@
 # English version: everything not listed here comes from site.yml, skala.yml (German).
 # The English stations live in src/en/stationen/ (same file name as the German one).
-# ENTWURF, bitte prüfen: Übersetzung von Claude
 
 site:
-  description: "Knut Ludtmann: Frontend & platform architect (Dortmund/Münster area). I build self-verifying UI systems—harnesses, design tokens (DTCG) and linting that set the boundaries for AI agents while building and signal deterministically when a task is actually done. Proven across multi-stack landscapes and strict accessibility (WCAG 2.1 AA / EAA) at SIGNAL IDUNA."
+  description: "Knut Ludtmann: Design systems & UI platform architect (Dortmund/Münster area). I build self-verifying UI systems—harnesses, design tokens (DTCG) and linting that set the boundaries for AI agents while building and signal deterministically when a task is actually done. Proven across multi-stack landscapes and strict accessibility (EAA / WCAG 2.1 AA) at SIGNAL IDUNA."
   pageName: Profile
   cvName: CV (PDF)
   quote: "A mock shows what something looks like, not what it is. Now that agents help build, quality comes from somewhere else: from rules, skills and checks that live in the code. These guardrails aren't bureaucracy—they replace manual review loops and make fast, safe iteration possible."
-  jobTitle: Frontend & Platform Architect
-  role: Frontend & Platform Architecture · Agentic SDLC & Harness Engineering at SIGNAL IDUNA
+  jobTitle: Design Systems & UI Platform Architect
+  role: Design Systems & UI Platform Architecture · Agentic SDLC & Harness Engineering at SIGNAL IDUNA
   home: Dortmund / Münster area, Germany
   scope: 94 components · multi-stack · DTCG · MCP · EAA / WCAG 2.1 AA
-  lead: "Since 2008 I have worked at the intersection where domain and design concepts become resilient software architecture—from international e-commerce platforms across 28 markets to business-critical enterprise systems in SAP and insurance environments. Today I build the foundation that lets people and AI agents iterate fast: constraints, design tokens and linting set the boundaries while building, and automated verification signals deterministically when a task is actually done. Guardrails don't slow this down—they replace manual review loops. That it holds shows under stress: it covers even complex multi-stack landscapes and strict accessibility (WCAG 2.1 AA / EAA) out of the box."
+  kontaktLead: "Conversations at architecture level – on agentic SDLC, deterministic design systems, technical talks, or selected platform engagements."
+  lead: "Since 2008 I have worked at the intersection where domain and design concepts become resilient software architecture—from international e-commerce platforms across 28 markets to business-critical enterprise systems in SAP and insurance environments. Today I build the foundation that lets people and AI agents iterate fast: constraints, design tokens and linting set the boundaries while building, and automated verification signals deterministically when a task is actually done. Guardrails don't slow this down—they replace manual review loops and keep runtime dependencies minimal. Under stress this foundation holds across heterogeneous multi-stack landscapes, reduces supply-chain risk at the network edge and locks in strict accessibility (European Accessibility Act / EAA, WCAG 2.1 AA) deterministically."
   bereiche:
     ich: Personal
     arbeit: Work
@@ -24,14 +24,14 @@ site:
   region: North Rhine-Westphalia
   knowsAbout:
     - Agentic SDLC & harness engineering
-    - Spec- & behavior-driven development (BDD)
+    - Spec- and behaviour-driven development (BDD, declarative state contracts)
     - Self-verifying UI systems
     - Model Context Protocol (MCP)
     - Design tokens (DTCG) & token contracts
     - Deterministic feedback & automated quality gates
-    - Frontend & design-system architecture
-    - Accessibility as a build check (WCAG 2.1 AA / EAA)
-    - Web Standards (Web Components, TypeScript, CSS Architecture)
+    - Design systems & UI platform architecture (staff / principal level)
+    - Accessibility as a build check (European Accessibility Act / EAA, WCAG 2.1 AA)
+    - Platform-native web architecture (SSR-capable templates, Web Components, TypeScript, CSS architecture, minimal JS runtimes)
 
 skala:
   titel: Takeaways

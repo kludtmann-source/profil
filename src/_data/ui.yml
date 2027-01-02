@@ -7,7 +7,7 @@ de:
   verlauf: Die Erkenntnisse
   verlaufNav: Erkenntnisse
   kurzprofil: Kurzprofil
-  profilCta: Kurzprofil & CV
+  fokusCta: Fokus & Beweis
   kontakt: Kontakt
   themen: Themen
   details: Details ansehen
@@ -18,6 +18,7 @@ de:
   standort: Standort
   cvLink: Lebenslauf als PDF
   kontaktAufnehmen: Kontakt aufnehmen
+  austausch: Austausch starten
   kopieren: Adresse kopieren
   llm: Profil als Text für KI-Agenten
   llmFull: Profil vollständig als Text für KI-Agenten
@@ -56,7 +57,7 @@ en:
   verlauf: The Lessons
   verlaufNav: Lessons
   kurzprofil: Profile
-  profilCta: Profile & CV
+  fokusCta: Focus & proof
   kontakt: Contact
   themen: Topics
   details: View details
@@ -67,6 +68,7 @@ en:
   standort: Location
   cvLink: CV as PDF
   kontaktAufnehmen: Get in touch
+  austausch: Start a conversation
   kopieren: Copy address
   llm: Profile as text for AI agents
   llmFull: Full profile as text for AI agents

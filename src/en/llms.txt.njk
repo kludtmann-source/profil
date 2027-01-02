@@ -21,7 +21,8 @@ This file contains the key facts about the person. As of: {{ stand }}. Language:
 - Education: {{ site.credential | safe }}, {{ site.alumniOf | safe }}
 - Location: {{ site.home | safe }} ({{ site.region | safe }})
 - Focus areas: {{ site.knowsAbout | join(", ") | safe }}
-{% if not site.hinweis %}- Email: {{ site.email | safe }}
+{% if site.kontaktLead %}- Inquiries: {{ site.kontaktLead | safe }}
+{% endif %}{% if not site.hinweis %}- Email: {{ site.email | safe }}
 {% endif %}{% for l in site.links %}- {{ l.text | safe }}: {{ l.url | safe }}
 {% endfor %}
 ## Profile

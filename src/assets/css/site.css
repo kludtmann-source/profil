@@ -103,9 +103,9 @@ html:not(.js) .theme{display:none}
 .jump{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(18px,2.2vw,28px) 0 0}
 .jump a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border:1px solid color-mix(in oklab,var(--ink) 42%,transparent);border-radius:10px;font-size:15px;font-weight:600;text-decoration:none;color:var(--ink);transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease}
 .jump a:hover{background:color-mix(in oklab,var(--ink) 7%,transparent);border-color:var(--ink);text-decoration:none}
-.jump a.primary{background:var(--line);border-color:var(--line);color:var(--on)}
-.jump a.primary:hover{background:color-mix(in oklab,var(--line) 86%,#000);border-color:color-mix(in oklab,var(--line) 86%,#000)}
-.jump a.primary .ic{color:var(--on)}
+.jump a.primary{background:var(--line);border-color:var(--line);color:var(--b-text)}
+.jump a.primary:hover{background:color-mix(in oklab,var(--line) 86%,light-dark(#000,#fff));border-color:color-mix(in oklab,var(--line) 86%,light-dark(#000,#fff))}
+.jump a.primary .ic{color:var(--b-text)}
 
 /* Die Erkenntnisse – Statischer Zeitstrahl & 3-Tier-Gewichtung */
 .route{position:relative;isolation:isolate;padding-bottom:clamp(3.5rem,7vw,6.5rem)}
@@ -466,6 +466,7 @@ html:not(.js) .go{cursor:default;pointer-events:none}
 .foot :focus-visible{outline-color:var(--on)}
 .foot-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
 .foot h2{margin:0 0 20px;font-size:var(--t);line-height:1.05;letter-spacing:-.02em;font-weight:750}
+.foot-lead{margin:0 0 24px;max-width:40em;font-size:clamp(16px,1.5vw,19px);line-height:1.5}
 .mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0}
 .mail{font-size:clamp(22px,2.4vw,30px);font-weight:700;overflow-wrap:anywhere}
 .copy{min-height:44px;padding:0 16px;border:2px solid var(--on);border-radius:10px;background:none;color:var(--on);font:650 15px/1 var(--f);cursor:pointer;transition:background-color 140ms ease,color 140ms ease}

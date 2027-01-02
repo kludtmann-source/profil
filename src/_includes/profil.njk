@@ -8,6 +8,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
 <symbol id="i-r" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-d" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-dn" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-u" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 {% symbole skala.dimensionen %}
@@ -48,8 +49,8 @@
 <p class="scope">{{ site.scope }}</p>
 {%- endif %}
 <p class="jump">
-<a class="primary" href="#kurzprofil">{{ T.profilCta }} <svg class="ic" aria-hidden="true"><use href="#i-d"/></svg></a><span class="sr"> </span>
-<a href="#kontakt">{{ T.kontaktAufnehmen }}</a>
+<a class="primary" href="#verlauf">{{ T.fokusCta }} <svg class="ic" aria-hidden="true"><use href="#i-dn"/></svg></a><span class="sr"> </span>
+<a href="#kontakt">{{ T.austausch }}</a>
 </p>
 </div>
 </section>
@@ -143,6 +144,9 @@
 <div class="wrap foot-in">
 <div>
 <h2 tabindex="-1">{{ T.kontakt }}</h2>
+{%- if site.kontaktLead %}
+<p class="foot-lead">{{ site.kontaktLead }}</p>
+{%- endif %}
 <p class="mailrow"><a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a><span class="sr"> </span><button class="copy" type="button" data-copy="{{ site.email }}">{{ T.kopieren }}</button></p>
 {%- if site.hinweis %}
 <p class="note">{{ site.hinweis }}</p>

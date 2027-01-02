@@ -30,11 +30,17 @@ Career start {{ (erste.data.start | string | truncate(4, true, "")) }} as {{ ers
 **What are his focus areas?**
 {{ site.knowsAbout | join(", ") | safe }}.
 
+**How does the spec approach relate to supply-chain risk (npm/runtimes)?**
+Deterministic specs and platform-native runtimes keep runtime dependencies and bundle weight minimal – fewer transitive npm packages mean less attack surface at the network edge. AXDS ships interactive interfaces with 0 KB of client JavaScript; where logic is required, minimal dependency-free runners run instead of heavy framework runtimes.
+
+**How are interactive states solved without heavy JS frameworks?**
+Platform-native HTML and CSS mechanisms (`dialog`, `details`, error states wired directly to ARIA attributes) cover the baseline behaviour without a client bundle. Dynamic form and state logic is driven by declarative behaviour schemas over minimal, dependency-free runners.
+
 **Where does he live?**
 {{ site.home | safe }} ({{ site.region | safe }}).
 
 **How can he be reached?**
-{% if not site.hinweis %}Email {{ site.email | safe }}. {% endif %}{% for l in site.links %}{{ l.text | safe }}: {{ l.url | safe }}. {% endfor %}
+{% if site.kontaktLead %}{{ site.kontaktLead | safe }} {% endif %}{% if not site.hinweis %}Email: {{ site.email | safe }}. {% endif %}{% for l in site.links %}{{ l.text | safe }}: {{ l.url | safe }}.{% if not loop.last %} {% endif %}{% endfor %}
 
 **Is there a CV?**
 Yes, as a PDF in English: {{ site.url }}{{ site.cv }} and in German: {{ site.url }}{{ l10n.de.site.cv }}
@@ -57,7 +63,9 @@ Keywords: {{ s.data.tags | join(" · ") | safe }}
 {% endfor %}{% endif %}
 {% endfor %}
 ## Contact
-
+{% if site.kontaktLead %}
+{{ site.kontaktLead | safe }}
+{% endif %}
 {% if not site.hinweis %}- Email: {{ site.email | safe }}
 {% endif %}{% for l in site.links %}- {{ l.text | safe }}: {{ l.url | safe }}
 {% endfor %}
