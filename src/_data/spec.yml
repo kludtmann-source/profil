@@ -6,12 +6,12 @@
   text: Jede Station ist eine Markdown-Datei mit Front Matter, der englische Text liegt in einer Übersetzungsdatei daneben. Die Gewichtung folgt der Relevanz für heute in drei Stufen – Fokus & Beweis (ab 2023), Fundamente und Herkunft.
 - term: Bedienung
   # In Anführungszeichen: sonst liest YAML alles ab " #axds" als Kommentar und der Satz bricht ab.
-  text: "Bewusst ohne Scroll-Animationen, ohne scroll-snap und ohne schwebende Spezialmenüs: natives, freies Scrollen lässt die Kontrolle beim Nutzer und erleichtert schnelles Querlesen sowie die Volltextsuche. Klick, Enter oder Leertaste öffnet direkt die Detailansicht, Pfeil hoch und runter wechselt dort die Station, Escape führt zurück an die Ausgangsstelle. Jede Station hat eine eigene Adresse, zum Beispiel #axds oder #signal-iduna; unter #skill öffnet sich die deterministische Skill-Konsole im selben Dialog-Raster."
+  text: "Bewusst ohne Scroll-Animationen, ohne scroll-snap und ohne schwebende Spezialmenüs: natives, freies Scrollen lässt die Kontrolle beim Nutzer und erleichtert schnelles Querlesen sowie die Volltextsuche. Klick, Enter oder Leertaste öffnet direkt die Detailansicht, Pfeil hoch und runter wechselt dort die Station, Escape führt zurück an die Ausgangsstelle. Jede Station hat eine eigene Adresse, zum Beispiel #axds oder #signal-iduna; unter #ui-harness öffnet sich das deterministische UI-Harness im selben Dialog-Raster."
 - term: Darstellung
   text: Hell und dunkel folgen der Einstellung des Systems. Der Schalter oben überstimmt sie und merkt sich die Wahl. DE und EN wechseln die Sprache, die andere Fassung beginnt oben.
 - term: Barrierefreiheit
   text: Natives dialog-Element mit sauberer Fokusführung, Kontraste und Klickflächen (ab 44 Pixeln) nach WCAG 2.2 AA in beiden Farbschemata – bewusst über die BFSG-/EAA-Mindestanforderung WCAG 2.1 AA hinaus – sowie Verzicht auf bewegte Ablenkung als Grundhaltung.
 - term: Für Agenten
-  text: Alle Fakten stehen schon im ausgelieferten HTML, auch Kurzprofil und Werdegang als Tabellen. Dazu strukturierte Daten nach schema.org (ProfilePage und Person mit Rollen), eine llms.txt als Kurzfassung, eine llms-full.txt mit allen Stationen und häufigen Fragen, eine portable SKILL.md (spec + audit) für Coding-Agenten sowie der Lebenslauf als getaggtes PDF. Kein Inhalt steckt nur im Script.
+  text: Alle Fakten stehen schon im ausgelieferten HTML, auch Kurzprofil und Werdegang als Tabellen. Dazu strukturierte Daten nach schema.org (ProfilePage und Person mit Rollen), eine llms.txt als Kurzfassung, eine llms-full.txt mit allen Stationen und häufigen Fragen, eine portable SKILL.md (ui-harness) für Coding-Agenten sowie der Lebenslauf als getaggtes PDF. Kein Inhalt steckt nur im Script.
 - term: Technik
   text: Eleventy 3 ohne Animations-Bibliothek – natives Scrollen, minimales Vanilla-JS, Schriften Archivo und Doto selbst gehostet. Kein Tracking, keine Requests an Dritte.

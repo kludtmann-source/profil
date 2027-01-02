@@ -494,8 +494,8 @@ html:not(.js) .go{cursor:default;pointer-events:none}
 .legal h2{margin:32px 0 8px;font-size:18px;font-weight:700}
 .legal p,.legal address{margin:0 0 12px;font-style:normal}
 
-/* Natives <dialog>-Detailpanel (#station & #skill teilen das 5:7-Architektur-Raster) */
-#station,#skill{
+/* Natives <dialog>-Detailpanel (#station & #ui-harness teilen das 5:7-Architektur-Raster) */
+#station,#ui-harness{
   position:fixed;
   inset:0 0 0 auto;
   width:min(980px,78vw);
@@ -511,11 +511,11 @@ html:not(.js) .go{cursor:default;pointer-events:none}
   container-type:inline-size;
   box-shadow:-12px 0 0 color-mix(in oklab,var(--ink) 9%,transparent);
 }
-:is(#station,#skill)[open]{opacity:1;transition:opacity 140ms ease-out}
-@starting-style{:is(#station,#skill)[open]{opacity:0}}
-:is(#station,#skill)::backdrop{background:transparent}
+:is(#station,#ui-harness)[open]{opacity:1;transition:opacity 140ms ease-out}
+@starting-style{:is(#station,#ui-harness)[open]{opacity:0}}
+:is(#station,#ui-harness)::backdrop{background:transparent}
 #station[data-bereich=arbeit]{--field:var(--work-field);--line:var(--work)}
-@media (min-width:1300px){#station,#skill{right:calc(2 * var(--wl))}}
+@media (min-width:1300px){#station,#ui-harness{right:calc(2 * var(--wl))}}
 .ap{position:absolute;inset:0;background:var(--field)}
 .st{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
 .st-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:100%}
@@ -554,8 +554,8 @@ html:not(.js) .go{cursor:default;pointer-events:none}
 .close:hover{background:var(--line);color:#fff}
 .close:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg)}
 
-/* Skill-Konsole (#skill) & kontrastgeprüfte AXDS-Token-Brücke (WCAG 2.2 AA in Light & Dark) */
-#skill{
+/* UI-Harness (#ui-harness) & kontrastgeprüfte AXDS-Token-Brücke (WCAG 2.2 AA in Light & Dark) */
+#ui-harness{
   --ax-color-surface-page:var(--bg);
   --ax-color-surface-raised:var(--z1);
   --ax-color-surface-sunken:var(--z2);
@@ -584,7 +584,7 @@ html:not(.js) .go{cursor:default;pointer-events:none}
   --ax-radius-region:10px;
   --ax-radius-card:10px;
 }
-#skill h2.zl{margin:14px 0 0;font-size:18px;font-weight:700;line-height:1.25}
+#ui-harness h2.zl{margin:14px 0 0;font-size:18px;font-weight:700;line-height:1.25}
 .sk-art{margin:18px 0 0}
 .sk-dl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--on);border-radius:10px;font-size:14px;font-weight:700;text-decoration:none;color:var(--on);transition:background-color 140ms ease,color 140ms ease}
 .sk-dl:hover{background:var(--on);color:var(--field);text-decoration:none}
@@ -698,7 +698,7 @@ html:not(.js) .go{cursor:default;pointer-events:none}
   .foot-in{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
-  #station,#skill{inset:auto 0 0 0;width:100%;height:calc(100% - 44px);box-shadow:0 -10px 0 color-mix(in oklab,var(--ink) 9%,transparent)}
+  #station,#ui-harness{inset:auto 0 0 0;width:100%;height:calc(100% - 44px);box-shadow:0 -10px 0 color-mix(in oklab,var(--ink) 9%,transparent)}
   .cv,.cv tbody{display:block;table-layout:auto}
   .cv colgroup{display:none}
   .cv tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"r r" "z o";gap:2px 16px;padding:14px 0;border-top:1px solid var(--rule)}
@@ -736,7 +736,7 @@ html:not(.js) .go{cursor:default;pointer-events:none}
   html,body{background:#fff!important;color:#16120f!important}
   #world{opacity:1!important}
   a{color:#16120f!important;text-decoration:none}
-  .tools,.theme,.lang,.jump,.rail-lead,.stoerer,.pic,.cta,.cta-inline,.copy,.totop,.node,#station,#skill{display:none!important}
+  .tools,.theme,.lang,.jump,.rail-lead,.stoerer,.pic,.cta,.cta-inline,.copy,.totop,.node,#station,#ui-harness{display:none!important}
   .halt::before,.halt::after,.tier-hd::after,.meta::before{display:none!important}
   .hero{padding:0 0 12pt!important}
   .claim-wrap,:lang(en) .claim-wrap{font-size:28pt!important}

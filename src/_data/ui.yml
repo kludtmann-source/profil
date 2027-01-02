@@ -29,12 +29,13 @@ de:
   spaeter: Später
   frueher: Früher
   zurueck: Zurück zur Linie
-  zurueckSkill: Zurück zur Skill-Antwort
-  skillCta: Architektur-Skill testen
+  zurueckSkill: Zurück zum UI-Harness
+  skillCta: UI-Harness testen
+  skillCount: ui-harness · Prüfstand
   skillBig: Spec
-  skillSub: Deterministische Skill-Konsole
+  skillSub: Deterministisches UI-Harness
   skillLead: "Kein Freitext-Bot: Jede Antwort durchläuft vier Laufzeit-Gates und wird vom echten AXDS-Expander in ARIA-verdrahtetes HTML übersetzt."
-  skillFile: "SKILL.md (spec + audit)"
+  skillFile: "SKILL.md · ui-harness"
   skillStrip: Leitfragen im Prüfstand
   skillStartEyebrow: Zero-Search-Prüfstand · 0 externe Requests
   skillStartTitle: Architektur-Prinzipien am lebenden Harness prüfen
@@ -91,12 +92,13 @@ en:
   spaeter: Later
   frueher: Earlier
   zurueck: Back to the line
-  zurueckSkill: Back to skill answer
-  skillCta: Test architecture skill
+  zurueckSkill: Back to UI harness
+  skillCta: Test UI harness
+  skillCount: ui-harness · Testbench
   skillBig: Spec
-  skillSub: Deterministic skill console
+  skillSub: Deterministic UI harness
   skillLead: "Not a freeform chatbot: every answer passes four runtime gates and compiles into ARIA-wired HTML through the real AXDS expander."
-  skillFile: "SKILL.md (spec + audit)"
+  skillFile: "SKILL.md · ui-harness"
   skillStrip: Core architecture questions
   skillStartEyebrow: Zero-search testbench · 0 external requests
   skillStartTitle: Inspect architecture principles on a live harness

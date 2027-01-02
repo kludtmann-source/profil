@@ -1,5 +1,5 @@
 /**
- * Deterministisches Verifikations-Harness für knut-skill (Stufe 1):
+ * Deterministisches Verifikations-Harness für ui-harness (Stufe 1):
  *   1. Positiv-Prüfung aller 16 Presets (DE/EN) gegen die 4 Domain-Gates + AXDS-Expander.
  *   2. Negativ-Prüfung (Adversarial): Halluzinierte Stationen, HTML-Injektion, Fremd-URLs,
  *      Dichte-Überschreitung und kontextabhängige Anschlussfragen müssen hart abgewiesen werden.
@@ -110,7 +110,7 @@ console.log(`[verify] 2/4 Mathematisches WCAG-AA-Kontrast-Gate (${CONTRAST_PAIRS
 const siteDir = resolve(root, "_site");
 assert.ok(existsSync(resolve(siteDir, "SKILL.md")), "_site/SKILL.md fehlt.");
 const rawSkill = readFileSync(resolve(siteDir, "SKILL.md"), "utf8");
-assert.ok(rawSkill.startsWith("---\nname: ui-harness-architect\n"), "_site/SKILL.md muss das unveränderte YAML-Frontmatter behalten.");
+assert.ok(rawSkill.startsWith("---\nname: ui-harness\n"), "_site/SKILL.md muss das unveränderte YAML-Frontmatter mit name: ui-harness behalten.");
 
 const llmsFullDe = readFileSync(resolve(siteDir, "llms-full.txt"), "utf8");
 const llmsFullEn = readFileSync(resolve(siteDir, "en/llms-full.txt"), "utf8");
@@ -162,9 +162,9 @@ try {
   await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle" });
   assert.ok(requests.every(h => h === "127.0.0.1"), "Null Requests an Dritte beim Seitenaufruf verletzt.");
 
-  // 1. Konsole über Hero-Button öffnen
+  // 1. UI-Harness über Hero-Button öffnen
   await page.click('.jump [data-open-skill]');
-  await page.waitForSelector('#skill[open]');
+  await page.waitForSelector('#ui-harness[open]');
 
   // 2. Erste Zero-Search-Karte klicken -> HTML-over-the-Wire + Fokus auf Antwort-h2 + 0 Klassen im kanonischen AXDS-DOM
   await page.click('#sk-start .sk-card[data-skill-target="wildwuchs"]');
@@ -176,36 +176,36 @@ try {
 
   // 3. Kurz warten und Screenreader-Statuszeile prüfen
   await page.waitForTimeout(60);
-  const liveText = await page.textContent('#skill .live');
+  const liveText = await page.textContent('#ui-harness .live');
   assert.ok(liveText && liveText.includes("Antwort geladen"), "Statuszeile (role=status) muss screenreaderSummary melden.");
 
   // 4. Klick auf Beleg-Link #signal-iduna -> nahtloser Wechsel zu #station mit Rücksprung-Label
   await page.click('#sk-surface a[href="#signal-iduna"]');
   await page.waitForSelector('#station[open]');
-  const skillStillOpen = await page.$eval('#skill', el => el.open);
+  const skillStillOpen = await page.$eval('#ui-harness', el => el.open);
   assert.equal(skillStillOpen, false, "Es darf immer nur ein modaler Dialog im Top-Layer offen sein.");
   const backLabel = await page.textContent('#station .close');
-  assert.equal(backLabel?.trim(), "Zurück zur Skill-Antwort", "Schließen-Button in #station muss Rücksprung zur Skill-Antwort anzeigen.");
+  assert.equal(backLabel?.trim(), "Zurück zum UI-Harness", "Schließen-Button in #station muss Rücksprung zum UI-Harness anzeigen.");
 
-  // 5. Escape in #station -> kehrt zurück in #skill und stellt Fokus auf den geklickten Beleg-Link wieder her
+  // 5. Escape in #station -> kehrt zurück in #ui-harness und stellt Fokus auf den geklickten Beleg-Link wieder her
   await page.keyboard.press("Escape");
-  await page.waitForSelector('#skill[open]');
+  await page.waitForSelector('#ui-harness[open]');
   const restoredHref = await page.evaluate(() => document.activeElement?.getAttribute("href"));
-  assert.equal(restoredHref, "#signal-iduna", "Escape aus #station muss den Fokus exakt auf den auslösenden Beleg-Link in #skill zurückgeben.");
+  assert.equal(restoredHref, "#signal-iduna", "Escape aus #station muss den Fokus exakt auf den auslösenden Beleg-Link in #ui-harness zurückgeben.");
 
-  // 6. Escape in #skill -> schließt Konsole und gibt Fokus an den Hero-Button zurück
+  // 6. Escape in #ui-harness -> schließt Konsole und gibt Fokus an den Hero-Button zurück
   await page.keyboard.press("Escape");
   const returnedToHero = await page.evaluate(() => document.activeElement?.hasAttribute("data-open-skill"));
-  assert.equal(returnedToHero, true, "Escape aus #skill muss den Fokus an den auslösenden Button im Hero zurückgeben.");
+  assert.equal(returnedToHero, true, "Escape aus #ui-harness muss den Fokus an den auslösenden Button im Hero zurückgeben.");
 
-  // 7. Englische Fassung (/en/) Kurzprüfung inkl. Deep-Link #skill:mandat-grenze (scope-boundary)
-  await page.goto(`http://127.0.0.1:${port}/en/#skill:mandat-grenze`, { waitUntil: "networkidle" });
-  await page.waitForSelector('#skill[open] #sk-surface [ds-aside][role="note"]');
+  // 7. Englische Fassung (/en/) Kurzprüfung inkl. Deep-Link #ui-harness:mandat-grenze (scope-boundary)
+  await page.goto(`http://127.0.0.1:${port}/en/#ui-harness:mandat-grenze`, { waitUntil: "networkidle" });
+  await page.waitForSelector('#ui-harness[open] #sk-surface [ds-aside][role="note"]');
   const enFocusedTag = await page.evaluate(() => document.activeElement?.tagName);
-  assert.equal(enFocusedTag, "H2", "Deep-Link /en/#skill:mandat-grenze muss Fokus auf Antwort-h2 setzen.");
+  assert.equal(enFocusedTag, "H2", "Deep-Link /en/#ui-harness:mandat-grenze muss Fokus auf Antwort-h2 setzen.");
 
-  assert.ok(requests.every(h => h === "127.0.0.1"), "Auch während der gesamten Skill-Interaktion dürfen in Stufe 1 keine Dritt-Requests fließen.");
-  console.log("[verify] 4/4 Chromium-APG-Protokoll (Fokus, role=status, #skill <-> #station Handoff, 0 externe Requests) bestanden.");
+  assert.ok(requests.every(h => h === "127.0.0.1"), "Auch während der gesamten Interaktion dürfen in Stufe 1 keine Dritt-Requests fließen.");
+  console.log("[verify] 4/4 Chromium-APG-Protokoll (Fokus, role=status, #ui-harness <-> #station Handoff, 0 externe Requests) bestanden.");
 } finally {
   await browser.close();
   server.close();

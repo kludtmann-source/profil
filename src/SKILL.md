@@ -1,5 +1,5 @@
 ---
-name: ui-harness-architect
+name: ui-harness
 description: >
   Two-phase UI platform and accessibility harness skill (1. Spec Cut before code,
   2. Deterministic Architecture & WCAG/BFSG Audit on existing code). Enforces
@@ -8,11 +8,11 @@ description: >
 license: MIT
 metadata:
   author: Knut Ludtmann
-  source: https://www.knut-ludtmann.de/#skill
+  source: https://www.knut-ludtmann.de/#ui-harness
   version: 1.0.0
 ---
 
-# UI Harness Architect (`spec` + `audit`)
+# UI Harness (`spec` + `audit`)
 
 Quality in agent-assisted UI engineering is created before code review: in machine-readable contracts, token layers, and deterministic build checks. Apply **truth before pleasantries** — state architectural risks directly, avoid filler praise, and translate every soft guideline into a verifiable invariant.
 

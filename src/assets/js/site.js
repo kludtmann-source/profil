@@ -184,7 +184,7 @@ if (dlg) {
     const h = location.hash.slice(1);
     const i = byId(h);
     if (i > -1 && !dlg.open) {
-      if ($('#skill')?.open) $('#skill').close();
+      if ($('#ui-harness')?.open) $('#ui-harness').close();
       open(i);
     }
   });
@@ -192,8 +192,8 @@ if (dlg) {
   if (initIdx > -1) open(initIdx);
 }
 
-/* Deterministische Skill-Konsole (#skill): HTML-over-the-Wire aus vorvalidierten AXDS-Fragmenten */
-const skDlg = $('#skill');
+/* Deterministisches UI-Harness (#ui-harness): HTML-over-the-Wire aus vorvalidierten AXDS-Fragmenten */
+const skDlg = $('#ui-harness');
 if (skDlg) {
   const sc = $('.st', skDlg), closeBtn = $('.close', skDlg), live = $('.live', skDlg);
   const startView = $('#sk-start', skDlg), surface = $('#sk-surface', skDlg), foot = $('#sk-foot', skDlg);
@@ -204,19 +204,21 @@ if (skDlg) {
 
   const parseSkillHash = () => {
     const h = location.hash.slice(1);
-    if (h === 'skill') return {open: true, id: null};
+    if (h === 'ui-harness' || h === 'skill') return {open: true, id: null};
+    if (h.startsWith('ui-harness:')) return {open: true, id: h.slice(11) || null};
     if (h.startsWith('skill:')) return {open: true, id: h.slice(6) || null};
     return {open: false, id: null};
   };
 
   function setSkillHash(id = null) {
-    const next = id ? `#skill:${id}` : '#skill';
+    const next = id ? `#ui-harness:${id}` : '#ui-harness';
     try { if (location.hash !== next) history.replaceState(null, '', next); } catch (e) {}
   }
 
   function clearSkillHash() {
     try {
-      if (location.hash === '#skill' || location.hash.startsWith('#skill:')) {
+      const h = location.hash;
+      if (h === '#ui-harness' || h.startsWith('#ui-harness:') || h === '#skill' || h.startsWith('#skill:')) {
         history.replaceState(null, '', location.pathname + location.search);
       }
     } catch (e) {}
